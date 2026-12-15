@@ -48,7 +48,7 @@ GTPC-25-12-D dorazil, ale je na volné místo příliš velký a připojování 
 
 | Díl | Ks | Poznámka |
 |---|---|---|
-| **LED zdroj 12 V 6 W IP67 TLPS-12-6** | 1 | Nestmívatelný, malý a zalitý. Zátěž 2× 1,9 W ≈ 63 % výkonu. |
+| **LED zdroj 12 V 6 W IP67 TLPS-12-6** | 1 | Nestmívatelný, malý a zalitý. Zátěž 2× 1,9 W ≈ 63 % výkonu. Rozměr těla 36 × 26 × 23 mm (d × š × v), na obou koncích úchyt 10 mm s dírou Ø ~3,8 mm, celková délka s úchyty 56 mm. |
 | **Odrušovač blikání LED** | 4 | Holý kondenzátor **0,1 µF X2 275 V~** (potisk „40/110/21/C“ je jen klimatická kategorie). Zapojeny všechny 4 paralelně. |
 | **Páčková svorka KS413 (3×)** | 2 | Uzly L′ a N na vstupu zdroje. |
 | **Páčková svorka KS412 (2×)** | 1 | Na výstup 12 V jsou potřeba 2 spoje, takže chybí ještě jedna, nebo spoj zapájet. |
@@ -90,6 +90,25 @@ Interaktivní simulace: <https://claude.ai/artifact/DWTekKRZ6fz2Qa57h8zobM>. Zdr
    - Potom kondenzátorem teče 50Hz proud I = 2πf·C·U: amplituda ~10 mA u 100 nF, ~22 mA u 220 nF. Ten triak podrží co nejdéle. Do vrcholu to často nevydrží, ale zdroj mezitím vyprázdní svůj kondenzátor níž a začne si brát dřív, takže dostane proud zhruba každou třetí půlvlnu. Rezerva je tenká: se 100 nF, nebo s triakem s I<sub>H</sub> 30 mA, to v simulaci nestačí.
    - Ve vypnutém stavu tvoří RC se snubberem desky kapacitní dělič. U této digestoře má snubber ~100 nF a na blikání stačily až 4× 100 nF (viz Výsledek zkoušky).
 4. **Co RC nespraví:** zdroj zůstane nestmívatelný. Během zhasínání svítí naplno a v posledních ~15–20 % průběhu (α ≈ 145–160°) krátce zabliká, případně úplně na konci ještě jednou blikne. Pak zhasne. Plynulé dojetí umí jen zdroj stmívatelný triakem. Záblesky skryje volitelné zpožděné zapnutí (viz níže).
+
+### Proč na hodnotě odporů nezáleží: ztrátu určuje kondenzátor
+
+Odpor v RC členu nespálí „kolik chce“. Spálí přesně tolik energie, kolik se při každém sepnutí triaku ztratí při přebíjení kondenzátoru, a to je dáno jen kapacitou a skokem napětí.
+
+1. Před sepnutím drží kondenzátor napětí z minulé půlvlny (až ~325 V). Když triak sepne, síť má jiné napětí, často opačné polarity. Na kondenzátoru tak vznikne skok ΔU, typicky 350–620 V.
+2. Kondenzátor se na nové napětí přebije přes odpor. Proud začne na ΔU/R a klesá s časovou konstantou τ = R·C.
+3. Energie, která se v odporu přemění na teplo, je
+
+   W = ∫ i²·R dt = ½ · C · ΔU²
+
+   a **R se z výsledku vykrátí**. Větší odpor znamená menší proud, ale delší dobu; menší odpor velký proud, ale kratší dobu. Plocha pod i²·R vyjde pokaždé stejně.
+4. Sepnutí je 100 za sekundu, takže výkon je P = 100 · ½ · C · ΔU². Pro 400 nF a ΔU ≈ 330–380 V to dává ~2–3 W; simulace se snubberem desky ~2,2 W.
+
+Z toho plyne:
+
+- **Výkon zmenší jen menší C** (nebo menší skok, tj. deska, která drží gate). Jenže C potřebujeme velké kvůli blikání ve vypnutém stavu (musí být ~4× větší než snubber desky), takže ~2 W jsou daň za řešení.
+- **Více odporů v sérii výkon nezmenší, ale rozdělí.** Všemi teče stejný proud, takže se ztráta dělí v poměru hodnot: 220 + 150 Ω → 59 % a 41 %; 4× 100 Ω → po 25 %. Čtyři stejné odpory proto hřejí každý zhruba na polovinu oproti 220 Ω v dvojici, i když dohromady spálí totéž.
+- **Hodnota R má smysl jen ve dvou mezích.** Musí být mnohem větší než odpor vedení a triaku, jinak se ta energie spálí v triaku (proto C nikdy bez R). A τ = R·C musí být mnohem kratší než půlvlna (10 ms), aby se C stihl přebít: 400 Ω · 400 nF = 0,16 ms, rezerva obrovská. Uvnitř těchto mezí R mění jen špičku proudu (ΔU/R) a rozložení napětí pulzu mezi odpory.
 
 ### Dimenzování
 
@@ -158,7 +177,7 @@ Odpory mají na povrchu ustáleně ~80 °C (220 Ω) a ~69 °C (150 Ω), viz Výs
 
 ### Tištěná krabička
 
-**PETG nestačí**: měkne kolem 75–80 °C, u odporu by se časem zdeformoval. PLA ještě dřív (~55–60 °C). Použitelné jen tehdy, když odpory budou mimo krabičku, nebo aspoň 10–15 mm od stěn s větracími otvory nahoře i dole.
+**PETG nestačí pro dva odpory 220 + 150 Ω**: měkne kolem 75–80 °C, u odporu s 80 °C by se časem zdeformoval. **Se 4× 100 Ω (~0,5 W na kus, ~50 °C) PETG stačí**, viz Finální provedení. PLA ještě dřív (~55–60 °C). Použitelné jen tehdy, když odpory budou mimo krabičku, nebo aspoň 10–15 mm od stěn s větracími otvory nahoře i dole.
 
 **Lepší je ASA** (měkne kolem 100 °C, ABS podobně, ASA se ale tiskne snáz a méně se kroutí). Bambu Lab X1 ji tiskne dobře, protože má uzavřenou komoru:
 
@@ -171,62 +190,83 @@ Odpory mají na povrchu ustáleně ~80 °C (220 Ω) a ~69 °C (150 Ω), viz Výs
 
 Alternativa bez tisku: hotová elektroinstalační krabice z PC nebo ABS (např. KOPOS), odpory na keramické svorkovnici.
 
-## Finální provedení (plán): pájená deska
+## Finální provedení (plán): pájená deska v krabičce z PETG
 
-Místo páčkových svorek a čtyř odrušovačů jedna malá pájená deska: dva odpory v sérii (bezpečnější než jeden), jeden kondenzátor X2 a vybíjecí odpor. Uložená v krabičce z ASA.
+Místo páčkových svorek jedna malá pájená deska: **čtyři stejné odpory 100 Ω / 5 W v sérii** (ztráta ~2 W se rozdělí po ~0,5 W, odpory mají jen ~50 °C, takže stačí krabička z PETG), stávající **4× odrušovač 100 nF** a **vybíjecí odpor**. Zdroj TLPS zůstává mimo krabičku.
 
 ### Schéma
 
 ```
-L′ z desky ──●──────────────────────────────── L  TLPS-12-6
-             │
-        R1 [220 Ω 5 W]
-             │
-        R2 [150 Ω 5 W]
-             │
-             ●────────────┐
-             │            │
-        C1 [470 nF X2] R3 [470 kΩ]
-             │            │
-             │         R4 [470 kΩ]
-             │            │
-N z desky ───●────────────┴──────────────────── N  TLPS-12-6
+L′ z desky ─[X1]─●──────────────────────────────[X2]─ L  TLPS-12-6
+                 │
+            R1 [100 Ω 5 W]
+            R2 [100 Ω 5 W]
+            R3 [100 Ω 5 W]
+            R4 [100 Ω 5 W]
+                 │
+                 ●──────┬─────┬─────┬──────┐
+                 │      │     │     │      │
+                C1     C2    C3    C4   R5 [470 kΩ]
+              (4× 100 nF X2 275 V~)     R6 [470 kΩ]
+                 │      │     │     │      │
+N z desky ──[X1]─●──────┴─────┴─────┴──────┴────[X2]─ N  TLPS-12-6
 ```
+
+X1, X2 = dvoupólové šroubovací svorkovnice do DPS (vstup z desky digestoře, výstup do zdroje).
 
 ### Nákup v GME
 
-| Pozice | Součástka | GME | Poznámka |
+| Pozice | Součástka | GME | Ks |
 |---|---|---|---|
-| C1 | Faratronic CFAC 470 nF / 275 V~ X2, MKP, rozteč 22,5 mm | [gme.cz/v/1492303](https://www.gme.cz/v/1492303/faratronic-cfac-470n-275vac-m-rm225-mkp62-foliovy-kondenzator) (kód 121-271) | Nahrazuje 4× 100 nF. |
-| R3, R4 | 470 kΩ 0,6 W metalizovaný, 0207 | [gme.cz/v/1493083](https://www.gme.cz/v/1493083/gym-cym-rm-470k-06w-1-0207-metalizovany-rezistor) | 2 ks. Vybíjecí odpor. |
-| R1, R2 | 220 Ω a 150 Ω 5 W | už jsou | |
-| deska | univerzální plošný spoj, nejlépe **FR4 (sklotextit)** | | Pertinax (FR2) teplem tmavne. |
+| R1–R4 | 100 Ω 5 W, GYM/CYM RMO (22 × 9,5 × 9 mm) | [gme.cz/v/1494139](https://www.gme.cz/v/1494139/gym-cym-rmo-100r-5w-5-keramicky-rezistor) | 4 |
+| R5, R6 | 470 kΩ 0,6 W metalizovaný, 0207 | [gme.cz/v/1493083](https://www.gme.cz/v/1493083/gym-cym-rm-470k-06w-1-0207-metalizovany-rezistor) | 2 |
+| X1, X2 | svorkovnice 2pól, rozteč 5 mm, 250 V, šroubová, např. PTR AK500/2DS-5.0-V | [gme.cz/v/1496622](https://www.gme.cz/v/1496622/ptr-ak500-2ds-50-v-grey-svorkovnica-2pol-rozstup-5mm-175a-250v-vstup-90-skrutka) | 2 |
+| C1–C4 | odrušovač 0,1 µF X2 275 V~ | už jsou | 4 |
+| deska | univerzální plošný spoj **FR4 (sklotextit)**, nařezat na 80 × 64 mm | | 1 |
+| šrouby | samořezné 3 × 8 mm (deska), 3 × 12 mm (víko), 4 mm do digestoře | | 4 + 2 + 2–4 |
 
-**C1 470 nF místo 4× 100 nF:**
+Původní 220 Ω a 150 Ω zůstanou jako rezerva.
 
-- **Ve vypnutém stavu** zbude na zdroji ~40 V místo 46 V, tedy o něco víc rezervy proti blikání.
-- **Ztráta v odporech** vzroste úměrně kapacitě, o ~17 % na ~2,3 W. 220 Ω bude mít odhadem ~88 °C místo 80 °C.
-- **Tolerance kondenzátoru je ±20 % (M).** Skutečná kapacita může být 376–564 nF. Po zapojení proto znovu změřit napětí ve vypnutém stavu (má být do ~46 V) a teplotu odporů.
-- **Kdyby blikalo,** přidat jeden ze starých odrušovačů paralelně.
+**Kondenzátor 470 nF (Faratronic CFAC, [gme.cz/v/1492303](https://www.gme.cz/v/1492303/faratronic-cfac-470n-275vac-m-rm225-mkp62-foliovy-kondenzator)) místo 4× 100 nF:** dal by o něco víc rezervy proti blikání (~40 V místo 46 V ve vypnutém stavu), ale ztráta vzroste úměrně kapacitě o ~17 % a tolerance ±20 % (M) znamená skutečných 376–564 nF. Pro PETG krabičku proto zůstat u 4× 100 nF.
 
 **Vybíjecí odpor R3 + R4:**
 
-- Odrušovače ani CFAC vybíjecí odpor nemají. Po vypnutí jističe při rozsvíceném světle může na kondenzátoru zůstat až ~325 V, protože cestu přes desku blokuje kondenzátor snubberu.
-- 2× 470 kΩ v sérii (0,6W odpor 0207 snese ~250 V, proto dva) vybije C1 pod 34 V asi za 1 s (τ = 940 kΩ · 470 nF ≈ 0,44 s).
-- **Ztráta** ~0,1 W, nehřeje. Na funkci vliv nemá: reaktance C1 je ~7 kΩ, proti tomu je 940 kΩ zanedbatelných.
+- Odrušovače vybíjecí odpor nemají. Po vypnutí jističe při rozsvíceném světle může na kondenzátoru zůstat až ~325 V, protože cestu přes desku blokuje kondenzátor snubberu.
+- 2× 470 kΩ v sérii (0,6W odpor 0207 snese ~250 V, proto dva) vybije kondenzátory pod 34 V asi za 1 s (τ = 940 kΩ · 400 nF ≈ 0,38 s).
+- **Ztráta** ~0,1 W, nehřeje. Na funkci vliv nemá: reaktance 400 nF je ~8 kΩ, proti tomu je 940 kΩ zanedbatelných.
 - **Do té doby:** nejdřív zhasnout tlačítkem, pak vypnout jistič, a před sáhnutím změřit na kondenzátorech stejnosměrné napětí.
 
 ### Deska
 
 - **Odstup L′ a N** na desce aspoň 5 mm, tedy nechat mezi nimi aspoň jednu prázdnou řadu. Na páskové desce (stripboard) měděné pásky mezi uzly přerušit.
-- **R1, R2 zvednout 5–10 mm nad desku**, vývody s bužírkou. C1 a ostatní dát na opačný konec desky, co nejdál od nich.
+- **R1–R4 zvednout ~10 mm nad desku**, vedle sebe s mezerou ~3,5 mm (rozteč 13 mm), rozteč děr pro vývody ~30 mm. Kondenzátory a svorkovnice na opačný konec desky.
 - **Přívody** (L′, N, L a N zdroje) do šroubovací svorkovnice do DPS s roztečí 5 mm na 250 V~, nebo připájet a odlehčit stahovací páskou provlečenou deskou, aby tah za kabel nešel na pájené spoje.
-- **Desku na distančních sloupcích** v krabičce. Odpory nahoře, větrací otvory nahoře i dole.
-- **Pojistka není potřeba:** při zkratu C1 by se odpory 370 Ω přetížily (~140 W) a cementové odpory se nehořlavě přepálí. Kondenzátory X2 navíc zpravidla selhávají rozpojením.
+- **Přívody odlehčit:** na kabel těsně za vstupním otvorem dát stahovací pásku, která otvorem neprojde.
+- **Pojistka není potřeba:** při zkratu kondenzátoru by se odpory 400 Ω přetížily (~130 W) a cementové odpory se nehořlavě přepálí. Kondenzátory X2 navíc zpravidla selhávají rozpojením.
 
 ### Stárnutí
 
-Kondenzátorům X2 za roky pomalu klesá kapacita. Kdyby se po čase vrátilo blikání ve vypnutém stavu, je to první známka, že C1 stárne. Pak ho vyměnit. Kondenzátor by se také nikdy neměl hřát sám od sebe (ztráty má zanedbatelné, teplý může být jen od odporů). Kdyby hřál, vyměnit ho.
+Kondenzátorům X2 za roky pomalu klesá kapacita. Kdyby se po čase vrátilo blikání ve vypnutém stavu, je to první známka, že kondenzátory stárnou. Pak je vyměnit. Kondenzátor by se také nikdy neměl hřát sám od sebe (ztráty má zanedbatelné, teplý může být jen od odporů). Kdyby hřál, vyměnit ho.
+
+### Krabička (PETG)
+
+Soubory ve složce [`krabicka/`](krabicka/):
+
+- `krabicka.scad`: parametrický model pro OpenSCAD (rozměr desky, výšky, průměry děr nahoře v souboru),
+- `krabicka-telo.stl`, `krabicka-viko.stl`: hotové díly pro Bambu Studio.
+
+Rozměry: vnitřek 84 × 68 × 37,6 mm, tělo zvenku 88,8 × 72,8 × 40 mm (se sloupky na víko a úchyty ~107 × 103 mm).
+
+- Deska 80 × 64 mm leží na 4 sloupcích 6 mm (díry do desky Ø 3,2 mm, 3,5 mm od okrajů), přišroubovaná samořeznými šrouby 3 mm.
+- **Levá stěna:** 2 otvory Ø 7 mm pro kabely, u svorkovnic X1 (vstup z desky digestoře) a X2 (do zdroje).
+- **Pravá stěna, delší stěny u odporů a víko nad odpory:** větrací štěrbiny; vzduch jde zespodu kolem odporů ven víkem.
+- Víko s osazením, 2 šrouby 3 × 12 mm do sloupků na kratších stranách.
+- 4 úchyty Ø 4,2 mm na přišroubování do digestoře.
+- Rozmístění součástek (náhled v OpenSCADu): svorkovnice vlevo, kondenzátory a vybíjecí odpory uprostřed, odpory vpravo ~10 mm nad deskou, ~10 mm od stěn i víka.
+
+Tisk z PETG: tělo dnem dolů, víko vnější plochou dolů, bez podpěr. 3–4 perimetry, výplň ~25 %. Rozměry odrušovačů v modelu jsou odhad (18 × 8,5 × 14 mm); do volného místa uprostřed se vejdou i větší.
+
+Po sestavení: 30 minut svícení se zavřeným víkem, pak (jistič vypnout, změřit napětí na kondenzátorech) zkontrolovat, že krabička nikde nezměkla a odpory nemají víc než ~65 °C.
 
 ## Postup výměny
 
