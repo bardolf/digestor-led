@@ -6,13 +6,14 @@
 <title>RC člen u triaku</title>
 <meta name="claude:search" content="Interaktivní simulace triakové regulace s malým spínaným LED zdrojem a sériovým RC členem na jeho vstupu. Posuvníkem se mění úhel zapálení triaku a volí odpor a kondenzátor; osciloskopový graf ukazuje napětí a proud triakem, pruhy porovnávají průběh zhasínání s RC členem a bez něj. Vysvětlení přídržného proudu triaku, dimenzování odporu a schéma zapojení.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0b0b10,#e8ecff);--mut:light-dark(#545a70,#9aa3c4);
---cob:light-dark(#1240e0,#7b93ff);--zone:light-dark(#eef2ff,#121a33);--zone2:light-dark(#dfe6ff,#1b2650);
---red:light-dark(#d92d33,#ff6b70);--amb:light-dark(#a35f00,#f0a540);--grid:light-dark(#cfd6ee,#2a3358);--line:light-dark(#9aa0b4,#5d6688);
---on:light-dark(#ffcf33,#ffd24d);--off:light-dark(#1d2236,#05070e)}
+--cob:light-dark(#1240e0,#7b93ff);--strip:light-dark(#1240e0,#2a3fb0);--zone:light-dark(#eef2ff,#121a33);--zone2:light-dark(#c9d5ff,#2a3a7a);
+--red:light-dark(#c4242a,#ff6b70);--amb:light-dark(#8f5200,#f0a540);--grid:light-dark(#cfd6ee,#2a3358);--line:light-dark(#7d849c,#6d76a0);
+--on:light-dark(#ffcf33,#ffd24d);--off:light-dark(#1d2236,#3a4266)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
@@ -24,7 +25,7 @@ h3{font-size:19px;margin-bottom:6px}
 p{margin:0 0 12px;max-width:68ch}
 .band{padding-block:clamp(26px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
-.strip{background:var(--cob);color:#fff}
+.strip{background:var(--strip);color:#fff}
 .strip p{color:#dfe6ff;font-size:17px;margin-top:14px}
 .strip .tag{font-size:14px;color:#c7d3ff;margin-bottom:10px}
 .hero{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:24px;align-items:start}
@@ -35,8 +36,8 @@ p{margin:0 0 12px;max-width:68ch}
 label{font-size:14px;color:var(--mut);display:block;margin-bottom:4px}
 input[type=range]{width:100%;height:44px;accent-color:var(--cob)}
 .seg{display:flex;flex-wrap:wrap;gap:6px}
-.seg button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 14px;border-radius:8px;border:1.5px solid var(--grid);background:var(--bg);color:var(--ink);cursor:pointer}
-.seg button[aria-pressed=true]{background:var(--cob);border-color:var(--cob);color:#fff}
+.seg button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 14px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--strip);border-color:var(--strip);color:#fff}
 button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .val{font:600 22px "Space Grotesk",sans-serif;color:var(--ink)}
 .figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
@@ -45,7 +46,10 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid
 .fig span{font-size:13px;color:var(--mut)}
 .fig.bad b{color:var(--red)}
 details{border-top:1px solid var(--grid);padding-top:8px}
-summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px;font-weight:600;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"▸";transition:transform .15s}
+details[open] summary::before{transform:rotate(90deg)}
 .note{font-size:14px;color:var(--mut)}
 .zone{background:var(--zone)}
 .tl{display:grid;gap:12px;margin-top:8px}
@@ -57,7 +61,8 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
 .bar i.fl{background:repeating-linear-gradient(90deg,var(--on) 0 3px,var(--off) 3px 6px)}
 .axis{display:grid;grid-template-columns:12.5% 50% 37.5%;font-size:13px;color:var(--mut);margin-left:162px}
 @media(max-width:600px){.axis{margin-left:0}}
-.axis span{border-left:1px solid var(--line);padding-left:6px}
+.axis span{border-left:1px solid var(--line);padding-left:6px;white-space:nowrap}
+@media(max-width:600px){.axis{font-size:12px}}
 .rl b{display:block;font-weight:600}
 .rl span{font-size:13px;color:var(--mut)}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px 28px}
@@ -70,7 +75,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
 .lt i{display:block;height:100%;background:var(--red)}
 .lt i.lo{background:var(--cob)}
 .scroll{overflow-x:auto}
-.sch{min-width:600px;width:100%;height:auto;display:block}
+.sch{min-width:600px;width:100%;max-width:900px;height:auto;display:block}
 ul{margin:0 0 12px;padding-left:20px;max-width:68ch}
 li{margin-bottom:6px}
 .warn{border-left:4px solid var(--red);padding:4px 0 4px 14px;margin-top:14px}
@@ -96,25 +101,25 @@ li{margin-bottom:6px}
 </div>
 <div class="ctl">
 <div>
-<label for="a">Úhel zapálení triaku α: 0° plný výkon, 180° vypnuto</label>
+<label for="a" id="la">Úhel zapálení triaku α: 0° plný výkon, 180° vypnuto</label>
 <div class="val" id="av">10°</div>
-<input type="range" id="a" min="0" max="180" step="1" value="10">
+<input type="range" id="a" min="0" max="180" step="1" value="10" aria-valuetext="10°">
 </div>
 <div>
-<label>RC člen na vstupu zdroje</label>
-<div class="seg" id="rc"><button data-v="0">bez RC</button><button data-v="1" aria-pressed="true">s RC</button></div>
+<label id="lrc">RC člen na vstupu zdroje</label>
+<div class="seg" id="rc" role="group" aria-labelledby="lrc"><button data-v="0">bez RC</button><button data-v="1" aria-pressed="true">s RC</button></div>
 </div>
 <div>
-<label>Odpor R</label>
-<div class="seg" id="r"><button data-v="100">100 Ω</button><button data-v="150">150 Ω</button><button data-v="220" aria-pressed="true">220 Ω</button></div>
+<label id="lr">Odpor R</label>
+<div class="seg" id="r" role="group" aria-labelledby="lr"><button data-v="100">100 Ω</button><button data-v="150">150 Ω</button><button data-v="220" aria-pressed="true">220 Ω</button></div>
 </div>
 <div>
-<label>Kondenzátor C (odrušovač X2)</label>
-<div class="seg" id="c"><button data-v="100">100 nF</button><button data-v="220" aria-pressed="true">220 nF</button><button data-v="470">470 nF</button></div>
+<label id="lc">Kondenzátor C (odrušovač X2)</label>
+<div class="seg" id="c" role="group" aria-labelledby="lc"><button data-v="100">100 nF</button><button data-v="220" aria-pressed="true">220 nF</button><button data-v="470">470 nF</button></div>
 </div>
-<div class="figs">
+<div class="figs" aria-live="polite">
 <div class="fig" id="f1"><b>–</b><span>LED</span></div>
-<div class="fig" id="f2"><b>–</b><span>půlvln, kdy triak sepnul</span></div>
+<div class="fig" id="f2"><b>–</b><span>půlvln, kdy zdroj dostal proud</span></div>
 <div class="fig" id="f3"><b>–</b><span>průměrná ztráta v odporu</span></div>
 <div class="fig" id="f4"><b>–</b><span>špička proudu odporem</span></div>
 </div>
@@ -122,20 +127,20 @@ li{margin-bottom:6px}
 <summary>Neznámé vlastnosti desky a zdroje</summary>
 <div class="ctl" style="margin-top:8px">
 <div>
-<label>Jak deska budí gate triaku</label>
-<div class="seg" id="g"><button data-v="pulse" aria-pressed="true">krátký pulz 100 µs</button><button data-v="hold">drží do konce půlvlny</button></div>
+<label id="lg">Jak deska budí gate triaku</label>
+<div class="seg" id="g" role="group" aria-labelledby="lg"><button data-v="pulse" aria-pressed="true">krátký pulz 100 µs</button><button data-v="hold">drží do konce půlvlny</button></div>
 </div>
 <div>
-<label>Přídržný proud triaku I<sub>H</sub> (zapínací I<sub>L</sub> = 2 × I<sub>H</sub>)</label>
-<div class="seg" id="ih"><button data-v="5">5 mA</button><button data-v="15" aria-pressed="true">15 mA</button><button data-v="30">30 mA</button></div>
+<label id="lih">Přídržný proud triaku I<sub>H</sub> (zapínací I<sub>L</sub> = 2 × I<sub>H</sub>)</label>
+<div class="seg" id="ih" role="group" aria-labelledby="lih"><button data-v="5">5 mA</button><button data-v="15" aria-pressed="true">15 mA</button><button data-v="30">30 mA</button></div>
 </div>
 <div>
-<label>RC snubber přes triak na desce (47 nF + 470 Ω)</label>
-<div class="seg" id="sn"><button data-v="0" aria-pressed="true">není</button><button data-v="1">je</button></div>
+<label id="lsn">RC snubber přes triak na desce (47 nF + 470 Ω)</label>
+<div class="seg" id="sn" role="group" aria-labelledby="lsn"><button data-v="0" aria-pressed="true">není</button><button data-v="1">je</button></div>
 </div>
 <div>
-<label>Vstupní rozsah zdroje</label>
-<div class="seg" id="vi"><button data-v="w" aria-pressed="true">100–240 V</button><button data-v="n">180–240 V</button></div>
+<label id="lvi">Vstupní rozsah zdroje</label>
+<div class="seg" id="vi" role="group" aria-labelledby="lvi"><button data-v="w" aria-pressed="true">100–240 V</button><button data-v="n">180–240 V</button></div>
 </div>
 </div>
 </details>
@@ -146,11 +151,11 @@ li{margin-bottom:6px}
 <section class="band zone">
 <div class="wrap">
 <h2>Zhasínání: RC zabrání výpadkům a zábleskům, stmívání ale nepřidá</h2>
-<p>Simulace 4 s: půl sekundy plně zapnuto, pak deska během 2 s posune zapálení z 5° na 180° a nakonec je 1,5 s vypnuto. Pruhy se přepočítají podle nastavení nahoře.</p>
-<div class="tl">
+<p>Simulace 4 s: půl sekundy plně zapnuto, pak deska během 2 s posune zapálení z 5° na 175° a od 2,5 s už triak nezapaluje. Skutečnou délku zhasínání desky neznáme, proto berte časy poměrově. Pruhy se přepočítají podle nastavení nahoře.</p>
+<div class="tl" aria-live="polite">
 <div class="row"><div class="rl"><b>bez RC</b><span id="s0">–</span></div><div class="bar" id="b0"></div></div>
 <div class="row"><div class="rl"><b id="l1">s RC</b><span id="s1">–</span></div><div class="bar" id="b1"></div></div>
-<div class="axis"><span>zapnuto</span><span>zhasínání 5° → 180°</span><span>vypnuto</span></div>
+<div class="axis"><span>0 s</span><span>0,5 s · zhasínání</span><span>2,5 s · vypnuto</span></div>
 </div>
 <p class="note" style="margin-top:12px">Žlutě: LED svítí. Šrafovaně: v daném úseku 50 ms bliká. Tmavě: nesvítí.</p>
 </div>
@@ -161,9 +166,9 @@ li{margin-bottom:6px}
 <h2>Proč to funguje</h2>
 <div class="steps">
 <div><h3>Triak drží jen s proudem</h3><p>Impulz do gate triak otevře. Aby zůstal otevřený i po skončení impulzu, musí jím v tu chvíli téct aspoň zapínací proud I<sub>L</sub>. Pak vede, dokud proud neklesne pod přídržný proud I<sub>H</sub> (typicky 5–30 mA). Pod ním se zavře až do dalšího impulzu.</p></div>
-<div><h3>Malý zdroj bere proud jen ve špičce</h3><p>Zdroj má za usměrňovačem kondenzátor nabitý zhruba na 300 V. Proud teče jen tehdy, když je síť výš, tedy asi mezi 70° a 100° každé půlvlny. Když deska zapálí triak na začátku půlvlny (α ≈ 5°), nic proud nebere, triak se zavře a půlvlna propadne. Zdroj pak hladoví a cyklicky vypíná.</p></div>
-<div><h3>RC dodá proud na zapálení i na držení</h3><p>Při zapálení napětí na vstupu skočí a kondenzátor se nabíjí přes odpor. Špička je ΔU/R, u 220 Ω 1,5–3 A, a trvá desítky µs. Triak tedy sepne vždy. Potom teče kondenzátorem 50Hz proud I = 2πf·C·U, amplitudou 10 mA u 100 nF a 22 mA u 220 nF. Ten triak podrží, dokud si nezačne brát proud zdroj.</p></div>
-<div><h3>Ve vypnutém stavu svod zkratuje</h3><p>Deska často propouští i vypnutá pár mA: přes snubber u triaku nebo optotriak. Samotný zdroj si z toho pomalu nabije kondenzátor, naskočí a blikne, a pak znovu. RC člen tvoří s tím svodem dělič, na zdroji zůstane jen pár desítek voltů a zdroj nenaskočí. V detailech nahoře zapni snubber a uvidíš záblesky v pruhu bez RC.</p></div>
+<div><h3>Malý zdroj bere proud jen ve špičce</h3><p>Zdroj má za usměrňovačem kondenzátor nabitý zhruba na 300 V. Proud teče jen tehdy, když je síť výš, tedy asi mezi 65° a 95° každé půlvlny. Když deska zapálí triak na začátku půlvlny (α ≈ 5°), nic proud nebere, triak se zavře a půlvlna propadne. Zdroj pak hladoví a cyklicky vypíná.</p></div>
+<div><h3>RC dodá proud na zapálení i na držení</h3><p>Při zapálení napětí na vstupu skočí a kondenzátor se nabíjí přes odpor. Špička je ΔU/R, u 220 Ω 1,5–3 A, a trvá desítky µs. Triak tedy sepne vždy. Potom teče kondenzátorem 50Hz proud I = 2πf·C·U, amplitudou 10 mA u 100 nF a 22 mA u 220 nF. Ten triak podrží co nejdéle. Úplně do vrcholu to často nevydrží, ale zdroj mezitím vyprázdní svůj kondenzátor níž a začne si brát dřív. Rezerva je tenká: se 100 nF, nebo s triakem s I<sub>H</sub> 30 mA, to v simulaci nestačí.</p></div>
+<div><h3>Ve vypnutém stavu RC svede svodový proud</h3><p>Má-li deska přes triak snubber (RC člen), propouští i vypnutá pár mA. Samotný zdroj si z toho pomalu nabije kondenzátor, naskočí a blikne, a pak znovu. RC člen na vstupu zdroje tvoří se snubberem kapacitní dělič. U snubberu 47 nF zbude na zdroji asi 57 V a zdroj nenaskočí. U většího snubberu už to tak jisté není. V detailech nahoře zapni snubber a uvidíš záblesky v pruhu bez RC.</p></div>
 </div>
 </div>
 </section>
@@ -172,18 +177,25 @@ li{margin-bottom:6px}
 <div class="wrap cols">
 <div>
 <h2>Co RC nespraví</h2>
-<p>TLPS-12-6 není stmívatelný. Dokud je za triakem dost napětí na nabití jeho kondenzátoru, drží 12 V a LED svítí naplno. Zhasínání tak vypadá jako plný jas a potom rychlý konec. Asi v posledních 10–15 % průběhu (α ≈ 140–160°) zdroj na hraně napětí krátce zabliká, v simulaci zhruba 0,1–0,3 s. RC to nezmění. Plynulé dojetí by dal jen zdroj stmívatelný triakem, a ten je ten velký, co zůstal v šuplíku.</p>
+<p>TLPS-12-6 není stmívatelný. Dokud je za triakem dost napětí na nabití jeho kondenzátoru, drží 12 V a LED svítí naplno. Zhasínání tak vypadá jako plný jas a potom rychlý konec. Asi v posledních 15–20 % průběhu (α ≈ 145–160°) zdroj na hraně napětí krátce zabliká a úplně na konci může ještě jednou bliknout. RC to nezmění. Plynulé dojetí by dal jen zdroj stmívatelný triakem, a ten je ten velký, co zůstal v šuplíku.</p>
 <p>Když deska drží gate po celou půlvlnu, kondenzátor triak „přenese“ přes průchod nulou. Triak pak vede skoro celou půlvlnu i při velkém α, LED svítí až téměř do konce a pak zhasne čistě. Jak to deska dělá, nevíme, proto je to v detailech jako volba.</p>
 </div>
 <div>
 <h2>Dimenzování</h2>
-<p><b>Ztrátu určuje C, ne R.</b> Při každém zapálení se do odporu vybije energie ½·C·ΔU², ať má odpor 100 nebo 220 Ω. Skok může mít až ~650 V: kondenzátor drží napětí minulé půlvlny a nová má opačnou polaritu. Průměrná ztráta v odporu při krátkých pulzech do gate:</p>
+<p><b>Nejdřív zkus zdroj bez RC.</b> Svítí-li stabilně, deska drží gate dlouho a RC je jen volitelný (proti zábleskům), se ztrátou pod 0,1 W. Nesvítí-li nebo bliká, pálí triak krátkými pulzy a RC je potřeba.</p>
+<p><b>Ztrátu určuje C, ne R.</b> Při každém zapálení se do odporu vybije energie ½·C·ΔU², ať má odpor 100 nebo 220 Ω. Skok má při zhasínání až ~620 V, při přepětí v síti ~690 V: kondenzátor drží napětí minulé půlvlny a nová má opačnou polaritu. Průměrná ztráta v odporu podle aktuálního nastavení nahoře:</p>
 <div class="loss" id="loss"></div>
-<p class="note">Červeně: během zhasínání (α = 90°, trvá zlomek sekundy). Modře: trvale zapnuto (α = 5°). Když deska drží gate celou půlvlnu, je ztráta pod 0,1 W.</p>
+<p class="note">Modře: trvale zapnuto (α = 5°). Červeně: během zhasínání (α = 90°, trvá zlomek sekundy). Plně zapnutý stav s větším α (10–30°) dává víc: u 220 nF 1,2–2 W.</p>
 <ul>
-<li><b>C:</b> začni s jedním odrušovačem. Přečti si potisk: 104 = 100 nF, 224 = 220 nF, musí tam být X2 a 275 V~. Když LED nenaběhne nebo bliká, dej dva paralelně. 470 nF už topí.</li>
-<li><b>R:</b> 220 Ω, protože hodnota R nastavuje jen špičku proudu (100 Ω až 6 A, 220 Ω do 3 A). Kup <b>metaloxidový 2 W</b>, ne malý 0,25W. Snese pulzy kolem 500 V a ztrátu ~1 W trvale. 100 Ω a 150 Ω nepotřebuješ.</li>
-<li>Po instalaci nech světlo 10 minut svítit, odpoj digestoř ze zásuvky a sáhni na odpor. Pálí-li, je C zbytečně velký, nebo deska pálí krátkými pulzy. Zkus menší C.</li>
+<li><b>C:</b> začni s jedním odrušovačem. Přečti si potisk: 104 = 100 nF, 224 = 220 nF, musí tam být X2 a 275 V~. Dva paralelně dej <b>jen u 104</b>. U 224 by to bylo 440 nF a ~3 W v odporu. Když nestačí 220 nF, je řešením zdroj stmívatelný triakem.</li>
+<li><b>R:</b> 2× 100 Ω / 2 W metaloxidový <b>do série</b>, nebo jeden 220 Ω / 5 W cementový. Dva v sérii si rozdělí teplo i pulzy ~620 V, na které je jeden 2W odpor na hraně. Metaloxid je nehořlavý a při zkratu kondenzátoru se přepálí.</li>
+<li><b>Teplo:</b> 1–2 W trvale znamená, že odpor bude mít přes 100 °C. To je u něj normální, ale nesmí se dotýkat plastu ani kabelů. Smršťovací bužírku dej jen na spoje, ne natěsno přes tělo odporu.</li>
+</ul>
+<h3 style="margin-top:18px">Rizika navíc</h3>
+<ul>
+<li><b>Napětí na triaku desky:</b> při zhasínání s krátkými pulzy RC zdvojí napětí, které triak blokuje, až na ~620–690 V. Triaky v deskách mívají 600–800 V. Krátkodobě to nejspíš vydrží, ale je to další důvod zkusit nejdřív bez RC.</li>
+<li><b>Stmívaná úroveň světla:</b> má-li digestoř trvale ztlumené světlo, běží α ≈ 90° pořád a odpor dostane ~4 W. Pak RC nepoužívat.</li>
+<li><b>Rušení desky:</b> proudové špičky 1,5–3 A jdou přes triak a cesty desky. Kdyby po zapojení zlobila tlačítka nebo motor, RC odpoj.</li>
 </ul>
 </div>
 </div>
@@ -194,13 +206,13 @@ li{margin-bottom:6px}
 <h2>Zapojení</h2>
 <p>RC člen patří <b>paralelně ke vstupu zdroje</b>, tedy mezi L′ za triakem a N. Nikdy ne přes triak: tam by naopak pouštěl proud do vypnutého světla.</p>
 <div class="scroll">
-<svg class="sch" viewBox="0 0 760 270" role="img" aria-label="Schéma: deska s triakem, svorky, RC člen paralelně ke vstupu LED zdroje, zdroj, dvě LED">
+<svg class="sch" viewBox="0 0 760 270" role="img" aria-label="Schéma: deska s triakem, svorky, RC člen (dva odpory v sérii a kondenzátor) paralelně ke vstupu LED zdroje, zdroj, dvě LED">
 <g fill="none" stroke="currentColor" stroke-width="2">
 <rect x="10" y="40" width="150" height="170" rx="8"/>
 <rect x="500" y="50" width="140" height="150" rx="8"/>
 <path d="M160 85H500M160 175H500"/>
-<path d="M400 85V110M400 150V160M386 160H414M386 168H414M400 168V175"/>
-<rect x="392" y="110" width="16" height="40"/>
+<path d="M380 85V100M380 128V132M380 158V162M366 162H394M366 169H394M380 169V175"/>
+<rect x="372" y="100" width="16" height="28"/><rect x="372" y="132" width="16" height="26"/>
 <path d="M640 95H735M640 165H735M690 95V116M690 144V165M735 95V116M735 144V165"/>
 <circle cx="690" cy="130" r="14"/><circle cx="735" cy="130" r="14"/>
 <path d="M680 120l20 20M700 120l-20 20M725 120l20 20M745 120l-20 20"/>
@@ -213,9 +225,10 @@ li{margin-bottom:6px}
 <text x="190" y="78">L′ (za triakem)</text>
 <text x="190" y="168">N</text>
 <text x="272" y="210" fill="var(--cob)">páčkové svorky 3×</text>
-<text x="418" y="128">R 220 Ω</text>
-<text x="418" y="145">2 W metaloxid</text>
-<text x="418" y="190">C odrušovač X2</text>
+<text x="396" y="118" font-size="13">R 2× 100 Ω</text>
+<text x="396" y="134" font-size="13">2 W metaloxid</text>
+<text x="396" y="150" font-size="13">(nebo 220 Ω 5 W)</text>
+<text x="390" y="196" font-size="13">C odrušovač X2</text>
 <text x="512" y="80" font-weight="600">TLPS-12-6</text>
 <text x="512" y="100">230 V~ → 12 V⎓</text>
 <text x="512" y="120">6 W, IP67</text>
@@ -253,7 +266,7 @@ function sim(o) {
       lastHalf = h; fired = false; condNow = false;
     }
     const th = ((t - h * half) / half) * 180, a = P.alpha(t);
-    if (!fired && a < 180 && th >= a) { fired = true; latched = false; gateEnd = P.gate === 'hold' ? (h + 1) * half : t + P.tg; }
+    if (!fired && a < 180 && th >= a) { fired = true; latched = false; gateEnd = P.gate === 'hold' ? (h + 1) * half : Math.min(t + P.tg, (h + 1) * half); }
     const gate = t < gateEnd, cnd = gate || on;
     let vL;
     if (cnd) vL = v;
@@ -270,7 +283,7 @@ function sim(o) {
     const iT = cnd ? iRC + iRe - iS : 0;
     if (gate) { on = true; if (Math.abs(iT) >= P.IL) latched = true; }
     else if (on && (!latched || Math.abs(iT) < P.IH)) on = false;
-    if (Math.abs(iT) >= P.IL) condNow = true;
+    if (cnd && iRe !== 0) condNow = true;
     if (P.snub) vcs += iS / P.Cs * P.dt;
     if (P.rc) vc += iRC / P.C * P.dt;
     vb += (Math.abs(iRe) - (run ? P.Pin / Math.max(vb, 1) : P.Istby)) / P.Cb * P.dt;
@@ -305,14 +318,15 @@ function ledState(tr) {
 }
 
 function steady() {
-  const r = sim(Object.assign(base(S.rc), { T: 0.5, alpha: () => S.a, rec: [0.46, 0.5], stat: [0.25, 0.5] }));
+  const r = sim(Object.assign(base(S.rc), { T: 0.502, dt: 2e-6, alpha: () => S.a, rec: [0.46, 0.5], stat: [0.25, 0.5] }));
   last = r;
   const [led, bad] = ledState(r.runs.slice(-250));
   const set = (id, txt, b) => { const e = $(id); e.querySelector('b').textContent = txt; e.classList.toggle('bad', !!b); };
   set('f1', led, bad);
-  set('f2', S.a >= 180 ? '0 z ' + r.halves : r.cond + ' z ' + r.halves, S.a < 180 && r.cond < r.halves);
-  set('f3', S.rc ? fmt(r.PR, r.PR < 1 ? 2 : 1) + ' W' : '–', r.PR > 1.5);
+  set('f2', r.cond + ' z ' + r.halves, S.a < 150 && led !== 'svítí');
+  set('f3', S.rc ? fmt(r.PR, r.PR < 0.995 ? 2 : 1) + ' W' : '–', r.PR > 1.5);
   set('f4', S.rc ? fmt(r.pk, 1) + ' A' : '–', false);
+  svg.setAttribute('aria-label', `Průběh napětí a proudu triakem, α ${S.a}°, ${S.rc ? 's RC ' + S.R + ' Ω a ' + S.C + ' nF' : 'bez RC'}: LED ${led}`);
   draw();
 }
 
@@ -321,7 +335,16 @@ const fI = (i) => Math.sign(i) * Math.log10(1 + Math.abs(i) / 1e-3);
 function draw() {
   if (!last) return;
   const W = svg.clientWidth || 600, H = svg.clientHeight || 380;
-  const L = 52, Rr = 8, top1 = 22, h1 = (H - 60) * 0.5, top2 = top1 + h1 + 30, h2 = H - top2 - 10;
+  const labs1 = [['síť (čárkovaně)', 'var(--mut)'], ['vstup zdroje', 'var(--cob)'], ['kondenzátor ve zdroji', 'var(--amb)']];
+  const L = 52, Rr = 8;
+  let lx = L + 4, ly = 14, lines = 1, lab1 = '';
+  for (const [txt, c] of labs1) {
+    const wd = txt.length * 7.4;
+    if (lx + wd > W - Rr && lx > L + 4) { lx = L + 4; ly += 16; lines++; }
+    lab1 += `<text x="${lx}" y="${ly}" fill="${c}" font-weight="600">${txt}</text>`;
+    lx += wd + 14;
+  }
+  const top1 = 8 + lines * 16, h1 = (H - top1 - 40) * 0.5, top2 = top1 + h1 + 30, h2 = H - top2 - 10;
   const o = last.out, n = o.t.length, T = 0.04;
   const X = (t) => L + (t / T) * (W - L - Rr);
   const Y1 = (v) => top1 + h1 / 2 - (v / 360) * (h1 / 2);
@@ -347,25 +370,24 @@ function draw() {
     `<path d="${path(o.vL, Y1)}" fill="none" stroke="var(--cob)" stroke-width="2.2"/>` +
     `<path d="${path(o.it, Y2)}" fill="none" stroke="var(--red)" stroke-width="2"/>` +
     `<g font-size="13" font-family="Inter,sans-serif">` +
-    t(L + 4, 14, 'var(--mut)', 'síť (čárkovaně)') + t(L + 128, 14, 'var(--cob)', 'vstup zdroje') + t(L + 230, 14, 'var(--amb)', 'kondenzátor ve zdroji') +
-    t(L + 4, top2 - 8, 'var(--red)', 'proud triakem') + t(L + 116, top2 - 8, 'var(--red)', `· pás ±I<tspan baseline-shift="sub" font-size="10">H</tspan> = ${S.ih} mA`) +
+    lab1 +
+    t(L + 4, top2 - 8, 'var(--red)', 'proud triakem') + t(L + 116, top2 - 8, 'var(--red)', `· pás ±I<tspan dy="3" font-size="10">H</tspan><tspan dy="-3"> = ${S.ih} mA</tspan>`) +
     `</g>`;
 }
 
 const ro = new ResizeObserver(draw);
 ro.observe(svg);
 
-const alphaAt = (t) => t < 0.5 ? 5 : t < 2.5 ? 5 + 175 * (t - 0.5) / 2 : 180;
+const alphaAt = (t) => t < 0.5 ? 5 : t < 2.5 ? 5 + 170 * (t - 0.5) / 2 : 180;
 function bars(r) {
-  const segs = []; let flick = 0, ghost = 0;
+  const segs = []; let flick = 0;
   for (let i = 0; i < 80; i++) {
     const s = r.runs.slice(i * 50, i * 50 + 50), m = s.reduce((a, b) => a + b, 0) / s.length;
     const c = m > 0.97 ? 'on' : m < 0.03 ? '' : 'fl';
-    if (c === 'fl' && i >= 10 && i < 50) flick++;
-    if (c && i >= 50) ghost++;
-    if (c === 'fl' && i < 10) flick++;
+    if (c === 'fl' && i >= 1 && i < 50) flick++;
     segs.push(`<i class="${c}"></i>`);
   }
+  const ghost = r.runs.some((x, i, a) => i > 2600 && x && !a[i - 1]);
   const fail = r.runs.slice(0, 500).filter((x) => !x).length > 100;
   let txt = [];
   if (fail) txt.push('nenaběhne hned');
@@ -382,15 +404,22 @@ function fade() {
       const [h, s] = bars(r);
       $('b' + rc).innerHTML = h; $('s' + rc).textContent = s;
     });
-    $('l1').textContent = `s RC ${S.R} Ω + ${S.C} nF`;
+    $('l1').textContent = `s RC ${S.R}\u00a0Ω + ${S.C}\u00a0nF`;
+    lossBars();
   }, 120);
 }
 
 function lossBars() {
-  const rows = [[100, 0.05, 1.9], [220, 1.0, 4.2], [470, 3.0, 9.0]];
-  $('loss').innerHTML = rows.map(([c, a, b]) =>
-    `<div class="lr"><span>${c} nF</span><div class="lt"><i class="lo" style="width:${a / 9 * 100}%"></i></div><span>${fmt(a, a < 1 ? 2 : 1)} W</span></div>` +
-    `<div class="lr"><span></span><div class="lt"><i style="width:${b / 9 * 100}%"></i></div><span>${fmt(b, 1)} W</span></div>`).join('');
+  const rows = [100, 220, 470].map((c) => {
+    const o = (a) => sim(Object.assign(base(1), { C: c * 1e-9, T: 0.402, dt: 2e-6, alpha: () => a, stat: [0.2, 0.4] }));
+    const r5 = o(5), r90 = o(90), lit = r5.runs.slice(-150).every((x) => x);
+    return [c, r5.PR, r90.PR, lit];
+  });
+  const mx = Math.max(1, ...rows.map((x) => x[2]));
+  const w = (x) => fmt(x, x < 0.995 ? 2 : 1) + ' W';
+  $('loss').innerHTML = rows.map(([c, a, b, lit]) =>
+    `<div class="lr"><span>${c} nF</span><div class="lt"><i class="lo" style="width:${a / mx * 100}%"></i></div><span>${lit ? w(a) : 'nesvítí'}</span></div>` +
+    `<div class="lr"><span></span><div class="lt"><i style="width:${b / mx * 100}%"></i></div><span>${w(b)}</span></div>`).join('');
 }
 
 function seg(id, key, num) {
@@ -407,11 +436,10 @@ seg('rc', 'rc', true); seg('r', 'R', true); seg('c', 'C', true); seg('g', 'g', f
 
 let raf = 0;
 $('a').addEventListener('input', (e) => {
-  S.a = Number(e.target.value); $('av').textContent = S.a + '°';
+  S.a = Number(e.target.value); $('av').textContent = S.a + '°'; e.target.setAttribute('aria-valuetext', S.a + '°');
   cancelAnimationFrame(raf); raf = requestAnimationFrame(steady);
 });
 
-lossBars();
 steady();
 fade();
 }
