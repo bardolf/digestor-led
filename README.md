@@ -52,7 +52,7 @@ GTPC-25-12-D dorazil, ale je na volné místo příliš velký a připojování 
 | **Odrušovač blikání LED** | 4 | Kondenzátor X2, hodnotu přečíst z potisku: 104 = 100 nF, 224 = 220 nF. Musí být X2 a 275 V~. |
 | **Páčková svorka KS413 (3×)** | 2 | Uzly L′ a N na vstupu zdroje. |
 | **Páčková svorka KS412 (2×)** | 1 | Na výstup 12 V jsou potřeba 2 spoje, takže chybí ještě jedna, nebo spoj zapájet. |
-| **Odpor 2× 100 Ω / 2 W metaloxidový** do série, nebo 1× 220 Ω / 5 W cementový (GME) | 2 / 1 | **Ne 0,25 W.** Proč dva v sérii, viz Dimenzování. |
+| **Odpor 220 Ω / 5 W cementový, Vigan SQP** ([GME](https://www.gme.cz/v/1486838/gym-cym-rmo-220r-5w-5-keramicky-rezistor), [datasheet](https://img.gme.cz/files/eshop_data/eshop_data/2/114-025/dsh.114-025.1.pdf)) | 1 | Zvolen místo 2× 100 Ω / 2 W. Parametry viz Dimenzování. |
 
 ### Proč RC člen na vstupu zdroje
 
@@ -78,9 +78,16 @@ Interaktivní simulace: <https://claude.ai/artifact/DWTekKRZ6fz2Qa57h8zobM>. Zdr
   | 440–470 nF | ~3 W | ~9 W, **nepoužívat** |
 
   Drží-li deska gate celou půlvlnu, je ztráta trvale pod 0,1 W a při zhasínání do ~0,5 W.
-- **R:** hodnota mění jen špičku proudu (100 Ω až ~6 A, 220 Ω do ~3 A). Doporučeno **2× 100 Ω / 2 W metaloxid v sérii**: rozdělí se teplo i pulzy ~620 V, na které je jeden 2W odpor na hraně. Alternativa: 220 Ω / 5 W cementový. Metaloxid je nehořlavý a při zkratu kondenzátoru se přepálí.
+- **R:** hodnota mění jen špičku proudu (100 Ω až ~6 A, 220 Ω do ~3 A). Zvolen **220 Ω / 5 W cementový, Vigan SQP**:
+  - Rozměr 22 × 9,5 × 9 mm, vývody 2× 32 mm, Ø 0,8 mm.
+  - Nad 50 Ω má uvnitř metaloxidovou vrstvu („MO + SQP“): dobře snáší pulzy a má malou indukčnost. Je nehořlavý a při zkratu kondenzátoru se přepálí.
+  - Max. provozní napětí **350 V**. Krátkodobé přetížení datasheet neuvádí.
+  - **Plně zapnuto:** skok na odporu je ~330 V, tedy pod limitem.
+  - **Zhasínání:** jen pokud deska pálí triak krátkými pulzy, skočí to až na ~620 V. Pulzy trvají desítky µs, 100× za sekundu, jen po zlomek sekundy. U cementových odporů bývá přetížení zhruba 2× provozní napětí, takže je to přijatelné, i když ne zaručené datasheetem. Pro rezervu by šlo SQP 7 W (500 V, délka 35 mm), nebo dva 5W odpory do série.
+  - Při ~1 W trvale je využitý na pětinu, takže hřeje výrazně míň než 2W kus.
+  - Původní alternativa byla 2× 100 Ω / 2 W metaloxid v sérii.
 - **C:** začít s jedním odrušovačem. Dva paralelně **jen u 104 (100 nF)**. U 224 by to bylo 440 nF. Když nestačí 220 nF, zbývá zdroj stmívatelný triakem (GTPC-25-12-D).
-- **Teplo:** 1–2 W trvale znamená, že odpor má přes 100 °C. To je u něj normální, ale nesmí se dotýkat plastu, kabelů ani plechu. Smršťovací bužírku dávat jen na spoje, ne natěsno přes tělo odporu.
+- **Teplo:** 1–2 W trvale v 5W odporu znamená zhruba 60–100 °C. To je u něj normální, ale nesmí se dotýkat plastu, kabelů ani plechu. Smršťovací bužírku dávat jen na spoje, ne natěsno přes tělo odporu.
 
 ### Rizika navíc
 
@@ -94,8 +101,7 @@ Interaktivní simulace: <https://claude.ai/artifact/DWTekKRZ6fz2Qa57h8zobM>. Zdr
 ```
 deska L′ ──[KS413]──┬────────────── L  TLPS-12-6  +12V ── LED ─┬─ LED
                     │                                          │
-                 [100 Ω 2 W]                                   │
-                 [100 Ω 2 W]                                   │
+                 [220 Ω 5 W]                                   │
                     │                                          │
                  [X2 odrušovač]                                │
                     │                                          │
@@ -103,7 +109,7 @@ deska N  ──[KS413]──┴────────────── N     
 ```
 
 - RC člen patří **paralelně ke vstupu zdroje**, nikdy přes triak: tam by naopak pouštěl proud do vypnutého světla.
-- Spoje R–R–C zapájet, izolovat bužírkou jen spoje a člen uložit tak, aby se nedotýkal plechu, kabelů ani plastu.
+- Spoj R–C zapájet, izolovat bužírkou jen spoje a člen uložit tak, aby se nedotýkal plechu, kabelů ani plastu.
 
 ## Postup výměny
 
