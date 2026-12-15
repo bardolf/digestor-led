@@ -222,8 +222,8 @@ X1, X2 = dvoupólové šroubovací svorkovnice do DPS (vstup z desky digestoře,
 | R5, R6 | 470 kΩ 0,6 W metalizovaný, 0207 | [gme.cz/v/1493083](https://www.gme.cz/v/1493083/gym-cym-rm-470k-06w-1-0207-metalizovany-rezistor) | 2 |
 | X1, X2 | svorkovnice 2pól, rozteč 5 mm, 250 V, šroubová, např. PTR AK500/2DS-5.0-V | [gme.cz/v/1496622](https://www.gme.cz/v/1496622/ptr-ak500-2ds-50-v-grey-svorkovnica-2pol-rozstup-5mm-175a-250v-vstup-90-skrutka) | 2 |
 | C1–C4 | odrušovač 0,1 µF X2 275 V~ | už jsou | 4 |
-| deska | univerzální plošný spoj **FR4 (sklotextit)**, nařezat na 80 × 64 mm | | 1 |
-| šrouby | samořezné 3 × 8 mm (deska), 3 × 12 mm (víko), 4 mm do digestoře | | 4 + 2 + 2–4 |
+| deska | univerzální plošný spoj **FR4 (sklotextit)**, rozteč 2,54 mm, nařezat na **30 × 24 děr** (76,2 × 61 mm) | | 1 |
+| šrouby | samořezné 3 × 8 mm (deska), 3 × 10 mm (víko) | | 4 + 2 |
 
 Původní 220 Ω a 150 Ω zůstanou jako rezerva.
 
@@ -255,16 +255,25 @@ Soubory ve složce [`krabicka/`](krabicka/):
 - `krabicka.scad`: parametrický model pro OpenSCAD (rozměr desky, výšky, průměry děr nahoře v souboru),
 - `krabicka-telo.stl`, `krabicka-viko.stl`: hotové díly pro Bambu Studio.
 
-Rozměry: vnitřek 84 × 68 × 37,6 mm, tělo zvenku 88,8 × 72,8 × 40 mm (se sloupky na víko a úchyty ~107 × 103 mm).
+Rozměry zvenku **85 × 70 × 42 mm** včetně víka, bez úchytů a bez ničeho, co by přečnívalo (v digestoři jen volně leží).
 
-- Deska 80 × 64 mm leží na 4 sloupcích 6 mm (díry do desky Ø 3,2 mm, 3,5 mm od okrajů), přišroubovaná samořeznými šrouby 3 mm.
+- **Deska** 30 × 24 děr (76,2 × 61 mm) leží na 4 sloupcích 6 mm. Do rohů vyvrtat Ø 3,2 mm, 3,5 mm od okrajů, a přišroubovat samořeznými šrouby 3 × 8 mm.
 - **Levá stěna:** 2 otvory Ø 7 mm pro kabely, u svorkovnic X1 (vstup z desky digestoře) a X2 (do zdroje).
-- **Pravá stěna, delší stěny u odporů a víko nad odpory:** větrací štěrbiny; vzduch jde zespodu kolem odporů ven víkem.
-- Víko s osazením, 2 šrouby 3 × 12 mm do sloupků na kratších stranách.
-- 4 úchyty Ø 4,2 mm na přišroubování do digestoře.
-- Rozmístění součástek (náhled v OpenSCADu): svorkovnice vlevo, kondenzátory a vybíjecí odpory uprostřed, odpory vpravo ~10 mm nad deskou, ~10 mm od stěn i víka.
+- **Větrání:** štěrbiny v pravé stěně (pod deskou i nad ní), v delších stěnách u odporů a ve víku nad odpory. Vzduch jde zespodu kolem odporů ven víkem.
+- **Víko** s osazením, 2 šrouby 3 × 10 mm do výstupků uvnitř delších stěn. Výstupky jsou nad kondenzátory (studená strana), daleko od odporů, a mají zkosený spodek, takže se tisknou bez podpěr.
 
-Tisk z PETG: tělo dnem dolů, víko vnější plochou dolů, bez podpěr. 3–4 perimetry, výplň ~25 %. V modelu jsou naměřené rozměry: odpor 22 × 10 × 10 mm, odrušovač 13 × 6 × 12 mm. Odpory jsou od delších stěn 9,5 mm, od pravé stěny 16 mm a od víka 10 mm (OpenSCAD to při renderu vypíše).
+Rozmístění na desce (díry číslované od 0 v levém dolním rohu, sloupec × řada; náhled `part="nahled"` v OpenSCADu):
+
+| Součástka | Poloha |
+|---|---|
+| R1–R4 (100 Ω 5 W) | vývody ve sloupcích 16 a 28 (12 děr = 30,5 mm), řady 4, 9, 14, 19 (po 5 dírách = 12,7 mm, mezera 2,7 mm), tělo 10 mm nad deskou |
+| C1–C4 (100 nF) | vývody ve sloupcích 4 a 8, ve stejných řadách jako odpory |
+| R5, R6 (470 kΩ) | ve sloupci 12, podélně (řady 6–10 a 13–17) |
+| X1, X2 (svorkovnice) | u levého okraje, kolem řad 5 a 18 (u otvorů pro kabely) |
+
+Odpory vycházejí 8,4 mm od delších stěn, 10 mm od pravé stěny i od víka (OpenSCAD to při renderu vypíše). Spoje mezi součástkami vést po spodní straně drátem, L′ a N držet aspoň jednu prázdnou řadu od sebe.
+
+Tisk z PETG: tělo dnem dolů, víko vnější plochou dolů, bez podpěr. 3–4 perimetry, výplň ~25 %. V modelu jsou naměřené rozměry: odpor 22 × 10 × 10 mm, odrušovač 13 × 6 × 12 mm.
 
 Po sestavení: 30 minut svícení se zavřeným víkem, pak (jistič vypnout, změřit napětí na kondenzátorech) zkontrolovat, že krabička nikde nezměkla a odpory nemají víc než ~65 °C.
 
