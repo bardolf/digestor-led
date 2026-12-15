@@ -15,6 +15,7 @@ board_hole = 3.2;
 
 // --- krabička ---
 clr      = 2;      // vůle kolem desky
+clr_left = 10;     // vlevo víc místa, aby šly kabely ohnout do svorek
 wall     = 2.4;
 floor_t  = 2.4;
 standoff = 6;      // výška sloupků pod deskou
@@ -38,16 +39,16 @@ res_x = 16;             // levý vývod odporu v díře č. 16, pravý v č. 28 
 cap   = [13, 6, 12];    // odrušovač 100 nF X2, naměřeno, vývody 4 díry (10,16 mm)
 cap_p = 5;              // rozteč kondenzátorů: 5 děr
 cap_x = 4;              // levý vývod kondenzátorů v díře č. 4
-bl_x  = 12;             // vybíjecí odpory ve sloupci díry č. 12, vývody 4 díry od sebe
+bl_x  = 12;             // (nepoužito)
 
-inner_x = board_x + 2*clr;
+inner_x = board_x + clr + clr_left;
 inner_y = board_y + 2*clr;
 inner_h = standoff + board_t + above;
 outer_x = inner_x + 2*wall;
 outer_y = inner_y + 2*wall;
 outer_h = floor_t + inner_h;
 
-bx = wall + clr;              // levý dolní roh desky
+bx = wall + clr_left;         // levý dolní roh desky
 by = wall + clr;
 board_z = floor_t + standoff; // spodní hrana desky
 top = board_z + board_t;      // horní plocha desky
@@ -61,7 +62,8 @@ function board_holes() = [
     [bx + board_x - hole_in, by + hole_in],
     [bx + hole_in,           by + board_y - hole_in],
     [bx + board_x - hole_in, by + board_y - hole_in]];
-function cable_y() = [hy(5), hy(18)];
+function cable_y() = [hy(7), hy(17)];   // kabely: z desky digestoře / do TLPS
+function term_y() = [hy(10), hy(14)];   // středy svorkovnic X2 (N, vývody 9 a 11) a X1 (L′, 13 a 15)
 res_y0 = (24 - 1 - 3*res_p)/2;            // řady odporů symetricky
 boss_x = hx(cap_x + 2);                   // šrouby víka nad kondenzátory (studená strana)
 
@@ -136,9 +138,10 @@ module soucastky() {
         color("white") translate([(hx(res_x) + hx(res_x + 12))/2 - res[0]/2, hy(res_y0 + i*res_p) - res[1]/2, top + res_z]) cube(res);
     for (i = [0:3])
         color("gold") translate([(hx(cap_x) + hx(cap_x + 4))/2 - cap[0]/2, hy(res_y0 + i*cap_p) - cap[1]/2, top]) cube(cap);
-    for (i = [0:1])
-        color("tan") translate([hx(bl_x), hy(6 + i*7), top + 1.5]) rotate([-90, 0, 0]) cylinder(d = 2.5, h = 6.3);
-    for (y = cable_y())
+    // R5, R6 nastojato: R5 díry (4,11)-(6,11), R6 (6,12)-(8,12)
+    for (p = [[4, 11], [8, 12]])
+        color("tan") translate([hx(p[0]), hy(p[1]), top + 1]) cylinder(d = 2.5, h = 6.3);
+    for (y = term_y())
         color("seagreen") translate([bx + 0.5, y - 5.1, top]) cube([7.6, 10.2, 10]);
 }
 
@@ -159,4 +162,4 @@ echo(str("odpor-stena Y: ", _r0 - wall, " / ", outer_y - wall - _r1, " mm"));
 echo(str("odpor-stena X: ", outer_x - wall - _rx, " mm"));
 echo(str("odpor-viko: ", outer_h - (top + res_z + res[2]), " mm"));
 echo(str("vystupek - kondenzator (Y): ", hy(res_y0) - cap[1]/2 - (wall + boss_d), " mm"));
-echo(str("kondenzator - svorkovnice: ", (hx(cap_x) + hx(cap_x + 4))/2 - cap[0]/2 - (bx + 0.5 + 7.6), " mm"));
+echo(str("kondenzator - svorkovnice: ", (hx(cap_x) + hx(cap_x + 4))/2 - cap[0]/2 - (bx + 0.5 + 7.6), " mm; stena - svorkovnice: ", bx + 0.5 - wall, " mm"));

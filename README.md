@@ -212,7 +212,7 @@ L′ z desky ─[X1]─●──────────────────
 N z desky ──[X1]─●──────┴─────┴─────┴──────┴────[X2]─ N  TLPS-12-6
 ```
 
-X1, X2 = dvoupólové šroubovací svorkovnice do DPS (vstup z desky digestoře, výstup do zdroje).
+X1, X2 = dvoupólové šroubovací svorkovnice do DPS. **X1 = L′** (do jedné svorky L′ z desky digestoře, do druhé L zdroje), **X2 = N** (N z desky, N zdroje). Každý vodič má svou svorku.
 
 ### Nákup v GME
 
@@ -255,23 +255,47 @@ Soubory ve složce [`krabicka/`](krabicka/):
 - `krabicka.scad`: parametrický model pro OpenSCAD (rozměr desky, výšky, průměry děr nahoře v souboru),
 - `krabicka-telo.stl`, `krabicka-viko.stl`: hotové díly pro Bambu Studio.
 
-Rozměry zvenku **85 × 70 × 42 mm** včetně víka, bez úchytů a bez ničeho, co by přečnívalo (v digestoři jen volně leží).
+Rozměry zvenku **93 × 70 × 42 mm** včetně víka, bez úchytů a bez ničeho, co by přečnívalo (v digestoři jen volně leží).
 
 - **Deska** 30 × 24 děr (76,2 × 61 mm) leží na 4 sloupcích 6 mm. Do rohů vyvrtat Ø 3,2 mm, 3,5 mm od okrajů, a přišroubovat samořeznými šrouby 3 × 8 mm.
-- **Levá stěna:** 2 otvory Ø 7 mm pro kabely, u svorkovnic X1 (vstup z desky digestoře) a X2 (do zdroje).
+- **Levá stěna:** 2 otvory Ø 7 mm pro kabely (z desky digestoře, do zdroje). Mezi stěnou a svorkovnicemi je 10 mm, aby šly vodiče ohnout do svorek.
 - **Větrání:** štěrbiny v pravé stěně (pod deskou i nad ní), v delších stěnách u odporů a ve víku nad odpory. Vzduch jde zespodu kolem odporů ven víkem.
 - **Víko** s osazením, 2 šrouby 3 × 10 mm do výstupků uvnitř delších stěn. Výstupky jsou nad kondenzátory (studená strana), daleko od odporů, a mají zkosený spodek, takže se tisknou bez podpěr.
 
-Rozmístění na desce (díry číslované od 0 v levém dolním rohu, sloupec × řada; náhled `part="nahled"` v OpenSCADu):
+Odpory vycházejí 8,4 mm od delších stěn, 10 mm od pravé stěny i od víka (OpenSCAD to při renderu vypíše).
 
-| Součástka | Poloha |
-|---|---|
-| R1–R4 (100 Ω 5 W) | vývody ve sloupcích 16 a 28 (12 děr = 30,5 mm), řady 4, 9, 14, 19 (po 5 dírách = 12,7 mm, mezera 2,7 mm), tělo 10 mm nad deskou |
-| C1–C4 (100 nF) | vývody ve sloupcích 4 a 8, ve stejných řadách jako odpory |
-| R5, R6 (470 kΩ) | ve sloupci 12, podélně (řady 6–10 a 13–17) |
-| X1, X2 (svorkovnice) | u levého okraje, kolem řad 5 a 18 (u otvorů pro kabely) |
+### Deska a propojení
 
-Odpory vycházejí 8,4 mm od delších stěn, 10 mm od pravé stěny i od víka (OpenSCAD to při renderu vypíše). Spoje mezi součástkami vést po spodní straně drátem, L′ a N držet aspoň jednu prázdnou řadu od sebe.
+**LaskaKit Half Proto Breadboard se nehodí.** Má propojené sloupce po 5 dírách a napájecí lišty podél okrajů jako nepájivé pole. Sousední sloupce jsou od sebe jen ~0,7 mm mědi, což je na 230 V málo, a propojení by se muselo všude přerušovat. Navíc má jen 48 mm na výšku (4 odpory potřebují ~50 mm i s mezerami) a díry Ø 0,9 mm, do kterých se nevejdou vývody svorkovnic. Lepší je obyčejná univerzální deska s oddělenými ploškami: spoje se udělají vývody součástek, které stejně trčí dospod.
+
+Nákres: [`krabicka/zapojeni-desky.svg`](krabicka/zapojeni-desky.svg) (pohled shora, barvy = uzly).
+
+![Zapojení desky](krabicka/zapojeni-desky.svg)
+
+Díry jsou číslované od 0 zleva zdola (sloupec, řada), levý okraj je u stěny s kabely. **Spoje jsou na spodní straně, při pájení zespodu je tedy obraz zrcadlově.**
+
+| Součástka | Díry | Poznámka |
+|---|---|---|
+| X2 (N) | vývody (1, 9) a (1, 11) | otvory ke stěně |
+| X1 (L′) | vývody (1, 13) a (1, 15) | těsně nad X2, otvory ke stěně |
+| C1–C4 | (4, r) a (8, r) pro r = 4, 9, 14, 19 | levé vývody = N, pravé = M |
+| R5 470 k | (4, 11) a (6, 11) | nastojato |
+| R6 470 k | (6, 12) a (8, 12) | nastojato |
+| R1–R4 100 Ω | (16, r) a (28, r) pro r = 19, 14, 9, 4 | tělo 10 mm nad deskou |
+
+Postup:
+
+1. **Desku** nařezat na 30 × 24 děr, vyvrtat rohy Ø 3,2 mm a vyzkoušet v krabičce.
+2. **Svorkovnice X1, X2** zapájet (vývody mají ~1,2 mm, díra univerzální desky ~1 mm se případně převrtá).
+3. **Kondenzátory C1–C4** zasunout, ohnout vývody dospod: levé vývody (sloupec 4) ohnout k sobě a spájet do jedné linky od řady 4 do 19 = **N**. Pravé (sloupec 8) stejně = **M**. Chybějící kousky doplnit holým drátem (např. odstřiženým vývodem odporu).
+4. **N do svorky:** z (4, 9) drát po řadě 9 do (1, 9), a (1, 9) spojit s (1, 11).
+5. **Vybíjecí odpory** R5, R6 nastojato; spodem spojit (6, 11) s (6, 12). R5 tím visí mezi N a středem, R6 mezi středem a M.
+6. **Odpory R1–R4:** vývody ohnout na rozteč 30,5 mm (12 děr) tak, aby tělo bylo 10 mm nad deskou; pod tělo dát při pájení distanční proužek 10 mm (karton, dřevo), pak vytáhnout. Vývody obalit bužírkou až k tělu.
+7. **Řetěz odporů** spodem: (28, 19)–(28, 14), (16, 14)–(16, 9), (28, 9)–(28, 4). Tím jsou R1–R4 v sérii.
+8. **M na začátek řetězu:** z (8, 19) drát nahoru do řady 21, po řadě 21 do sloupce 16 a dolů do (16, 19).
+9. **L′:** spojit (1, 13) s (1, 15) a **izolovaným vodičem** (PVC na 300/500 V, např. 0,5 mm²) po spodní straně z (1, 13) do (16, 4), tedy na volný konec R4. Kříží linky N a M, proto musí být izolovaný.
+10. **Kontrola:** mezi různými uzly vždy aspoň jedna prázdná díra. Ohmmetrem: X1–X2 rozpojeno (MΩ přes vybíjecí odpory a kondenzátory nabíjené měřákem), X1 → bod M ~400 Ω, M → X2 ~940 kΩ.
+11. Do svorek: X1 ← L′ z desky digestoře a L zdroje, X2 ← N z desky a N zdroje. Kabely za otvorem stáhnout páskou proti vytržení.
 
 Tisk z PETG: tělo dnem dolů, víko vnější plochou dolů, bez podpěr. 3–4 perimetry, výplň ~25 %. V modelu jsou naměřené rozměry: odpor 22 × 10 × 10 mm, odrušovač 13 × 6 × 12 mm.
 
