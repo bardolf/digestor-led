@@ -59,7 +59,7 @@ details[open] summary::before{transform:rotate(90deg)}
 .bar i{flex:1}
 .bar i.on{background:var(--on)}
 .bar i.fl{background:repeating-linear-gradient(90deg,var(--on) 0 3px,var(--off) 3px 6px)}
-.axis{display:grid;grid-template-columns:12.5% 50% 37.5%;font-size:13px;color:var(--mut);margin-left:162px}
+.axis{display:grid;grid-template-columns:7.14% 71.43% 21.43%;font-size:13px;color:var(--mut);margin-left:162px}
 @media(max-width:600px){.axis{margin-left:0}}
 .axis span{border-left:1px solid var(--line);padding-left:6px;white-space:nowrap}
 @media(max-width:600px){.axis{font-size:12px}}
@@ -152,11 +152,11 @@ li{margin-bottom:6px}
 <section class="band zone">
 <div class="wrap">
 <h2>Zhasínání: RC zabrání výpadkům a zábleskům, stmívání ale nepřidá</h2>
-<p>Simulace 4 s: půl sekundy plně zapnuto, pak deska během 2 s posune zapálení z 5° na 175° a od 2,5 s už triak nezapaluje. Skutečnou délku zhasínání desky neznáme, proto berte časy poměrově. Pruhy se přepočítají podle nastavení nahoře.</p>
+<p>Simulace 7 s: půl sekundy plně zapnuto, pak deska během 5 s posune zapálení z 5° na 175° a od 5,5 s už triak nezapaluje. Délka zhasínání 5 s je naměřená na této digestoři (stejně dlouho trvá i rozsvěcení). Pruhy se přepočítají podle nastavení nahoře.</p>
 <div class="tl" aria-live="polite">
 <div class="row"><div class="rl"><b>bez RC</b><span id="s0">–</span></div><div class="bar" id="b0"></div></div>
 <div class="row"><div class="rl"><b id="l1">s RC</b><span id="s1">–</span></div><div class="bar" id="b1"></div></div>
-<div class="axis"><span>0 s</span><span>0,5 s · zhasínání</span><span>2,5 s · vypnuto</span></div>
+<div class="axis"><span>0 s</span><span>0,5 s · zhasínání 5 s</span><span>5,5 s · vypnuto</span></div>
 </div>
 <p class="note" style="margin-top:12px">Žlutě: LED svítí. Šrafovaně: v daném úseku 50 ms bliká. Tmavě: nesvítí.</p>
 </div>
@@ -183,7 +183,7 @@ li{margin-bottom:6px}
 </div>
 <div>
 <h2>Dimenzování</h2>
-<p><b>Výsledek zkoušky (15. 12. 2026):</b> 4× 100 nF paralelně přes 220 Ω + 150 Ω v sérii. LED svítí stabilně a po vypnutí neblikají; na kondenzátorech je ve vypnutém stavu 46 V~. Po zapnutí na nich napětí vyleze přes 300 V (efektivně), protože kondenzátory zůstávají nabité na ±325 V: deska tedy dává do gate krátké pulzy, nedrží ho. Ztráta v odporech podle simulace kolem 2 W.</p>
+<p><b>Výsledek zkoušky (15. 12. 2026):</b> 4× 100 nF paralelně přes 220 Ω + 150 Ω v sérii. LED svítí stabilně a po vypnutí neblikají; na kondenzátorech je ve vypnutém stavu 46 V~. Po zapnutí na nich napětí vyleze přes 300 V (efektivně), protože kondenzátory zůstávají nabité na ±325 V: deska tedy dává do gate krátké pulzy, nedrží ho. Ztráta v odporech podle simulace kolem 2 W. Zhasínání i rozsvěcení desky trvá 5 s; LED svítí naplno a na konci zhasnou čistě, nanejvýš se sotva viditelným probliknutím (simulace je v tom pesimistická).</p>
 <p><b>Nejdřív zkus zdroj bez RC.</b> Svítí-li stabilně, deska drží gate dlouho a RC je jen volitelný (proti zábleskům), se ztrátou pod 0,1 W. Nesvítí-li nebo bliká, pálí triak krátkými pulzy a RC je potřeba.</p>
 <p><b>Ztrátu určuje C, ne R.</b> Při každém zapálení se do odporu vybije energie ½·C·ΔU², ať má odpor 100 nebo 220 Ω. Skok má při zhasínání až ~620 V, při přepětí v síti ~690 V: kondenzátor drží napětí minulé půlvlny a nová má opačnou polaritu. Průměrná ztráta v odporu podle aktuálního nastavení nahoře:</p>
 <div class="loss" id="loss"></div>
@@ -380,16 +380,16 @@ function draw() {
 const ro = new ResizeObserver(draw);
 ro.observe(svg);
 
-const alphaAt = (t) => t < 0.5 ? 5 : t < 2.5 ? 5 + 170 * (t - 0.5) / 2 : 180;
+const alphaAt = (t) => t < 0.5 ? 5 : t < 5.5 ? 5 + 170 * (t - 0.5) / 5 : 180;
 function bars(r) {
   const segs = []; let flick = 0;
-  for (let i = 0; i < 80; i++) {
+  for (let i = 0; i < 140; i++) {
     const s = r.runs.slice(i * 50, i * 50 + 50), m = s.reduce((a, b) => a + b, 0) / s.length;
     const c = m > 0.97 ? 'on' : m < 0.03 ? '' : 'fl';
-    if (c === 'fl' && i >= 1 && i < 50) flick++;
+    if (c === 'fl' && i >= 1 && i < 110) flick++;
     segs.push(`<i class="${c}"></i>`);
   }
-  const ghost = r.runs.some((x, i, a) => i > 2600 && x && !a[i - 1]);
+  const ghost = r.runs.some((x, i, a) => i > 5600 && x && !a[i - 1]);
   const fail = r.runs.slice(0, 500).filter((x) => !x).length > 100;
   let txt = [];
   if (fail) txt.push('nenaběhne hned');
@@ -402,7 +402,7 @@ function fade() {
   clearTimeout(ft);
   ft = setTimeout(() => {
     [0, 1].forEach((rc) => {
-      const r = sim(Object.assign(base(rc), { T: 4, dt: 2e-6, alpha: alphaAt }));
+      const r = sim(Object.assign(base(rc), { T: 7, dt: 2e-6, alpha: alphaAt }));
       const [h, s] = bars(r);
       $('b' + rc).innerHTML = h; $('s' + rc).textContent = s;
     });

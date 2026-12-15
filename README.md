@@ -72,11 +72,11 @@ Co z toho plyne:
 
 - **Deska má přes triak snubber asi 100 nF.** Ve vypnutém stavu jím teče pár mA a zdroj si z nich nabíjel kondenzátor, naskočil a blikl. Odrušovače tvoří se snubberem kapacitní dělič: U ≈ 230 V · C<sub>snubber</sub> / (C<sub>snubber</sub> + C). Ze 3× 100 nF a 56 V vychází C<sub>snubber</sub> ≈ 100 nF; pro 4× 100 nF to dává 45 V, naměřeno 46 V. Zdroj tedy startuje někde mezi 46 a 56 V~ (65–80 V ve špičce), rezerva se 4 kusy je malá.
 - **Deska budí gate krátkými pulzy**, nedrží ho celou půlvlnu. Po zapnutí napětí na kondenzátorech vyleze přes rozsah měřáku (300 V): triak zhasíná u vrcholu sinusovky a kondenzátory pak drží ±325 V, takže průběh je skoro obdélníkový s efektivní hodnotou kolem 285–300 V. Při drženém gate by měřák ukázal 230 V.
-- Napětí po zapnutí roste pozvolna, během 1–2 s. Buď deska rozsvěcuje plynule (α klesá), nebo je to prodleva měřáku. Rozliší to jen osciloskop.
+- Napětí po zapnutí roste pozvolna, během 1–2 s: deska rozsvěcuje plynule (α klesá od 180°) po dobu 5 s. LED naskočí, jakmile triak spíná dost brzy na to, aby se zdroj rozběhl.
 - **Ztráta v odporech** podle simulace (snubber 100 nF, pulzy, α 5–10°) asi **2 W**. Rozdělí se podle hodnot: ~1,2 W v 220 Ω a ~0,8 W v 150 Ω. Při zhasínání (α ≈ 90°) krátce až ~5 W. Špička proudu ~0,8–1,4 A.
 - **Teplota odporů:** po 5 minutách svícení 220 Ω asi 72 °C, 150 Ω o něco méně; po 10 minutách 81 °C a 69 °C. **Dál už teplota nerostla, ustálená je kolem 79–81 °C (220 Ω) a 69 °C (150 Ω).** Pro cementové odpory je to bezpečně v normě, ale v okolí nesmí být nic, co tolik nesnese: kondenzátory X2 (max. 110 °C) a páčkové svorky (typicky max. 85 °C) dát od těla odporů co nejdál a vývody odporů nechat dlouhé.
 - Dva odpory místo jednoho: ztráta na hodnotě R nezávisí, takže se rozdělí na dva kusy, a pulz ~620 V při zhasínání se rozdělí na ~370 + 250 V, tedy pod limit 350 V u každého.
-- **Vypnutí trvá ~5 s:** po stisku tlačítka LED svítí dál naplno a pak zhasnou. Je to doba zhasínání desky: zdroj je nestmívatelný a dokud triak spíná před ~130–150°, dostává dost energie a drží plný jas. Zkrátit by to šlo jen zdrojem stmívatelným triakem (LED by pak plynule tmavly) nebo zásahem do desky. Na konci LED zhasnou čistě, nanejvýš s ojedinělým sotva viditelným probliknutím; zpožďovací obvod tedy není potřeba.
+- **Vypnutí trvá ~5 s:** po stisku tlačítka LED svítí dál naplno a pak zhasnou. Ověřeno: deska stmívá při vypnutí i rozsvěcuje při zapnutí právě 5 s, což sedí s prodlevou zhasnutí LED. Je to doba zhasínání desky: zdroj je nestmívatelný a dokud triak spíná před ~130–150°, dostává dost energie a drží plný jas. Zkrátit by to šlo jen zdrojem stmívatelným triakem (LED by pak plynule tmavly) nebo zásahem do desky. Na konci LED zhasnou čistě, nanejvýš s ojedinělým sotva viditelným probliknutím; zpožďovací obvod tedy není potřeba.
 - Zpožďovací obvod (níže) by blikání ve vypnutém stavu neřešil: bez zátěže by svodový proud mohl zdroj udržet v chodu trvale.
 
 ### Proč RC člen na vstupu zdroje
@@ -268,34 +268,49 @@ Odpory vycházejí 8,4 mm od delších stěn, 10 mm od pravé stěny i od víka 
 
 **LaskaKit Half Proto Breadboard se nehodí.** Má propojené sloupce po 5 dírách a napájecí lišty podél okrajů jako nepájivé pole. Sousední sloupce jsou od sebe jen ~0,7 mm mědi, což je na 230 V málo, a propojení by se muselo všude přerušovat. Navíc má jen 48 mm na výšku (4 odpory potřebují ~50 mm i s mezerami) a díry Ø 0,9 mm, do kterých se nevejdou vývody svorkovnic. Lepší je obyčejná univerzální deska s oddělenými ploškami: spoje se udělají vývody součástek, které stejně trčí dospod.
 
-Nákres: [`krabicka/zapojeni-desky.svg`](krabicka/zapojeni-desky.svg) (pohled shora, barvy = uzly).
+#### KiCad projekt
 
-![Zapojení desky](krabicka/zapojeni-desky.svg)
+Ve složce [`kicad/`](kicad/) je projekt pro KiCad 10: schéma `rc-clen.kicad_sch`, deska `rc-clen.kicad_pcb` (univerzální deska 30 × 24 děr s 3D modely) a obrázky. Vše se generuje z jediné tabulky rozmístění [`kicad/layout.py`](kicad/layout.py) skriptem `kicad/build.sh`, který zároveň kontroluje, že mezi různými uzly je vždy aspoň jedna prázdná díra a že nic nevede pod hlavou šroubu.
 
-Díry jsou číslované od 0 zleva zdola (sloupec, řada), levý okraj je u stěny s kabely. **Spoje jsou na spodní straně, při pájení zespodu je tedy obraz zrcadlově.**
+| | |
+|---|---|
+| ![3D náhled](kicad/render-3d.png) | ![Schéma](kicad/schema.svg) |
 
-| Součástka | Díry | Poznámka |
+**Pohled shora** (strana součástek, spoje čárkovaně):
+
+![Deska shora](kicad/deska-shora.svg)
+
+**Pohled zespodu** (strana pájení, **zrcadlově**, tak jak desku držíš při pájení):
+
+![Deska zespodu](kicad/deska-zespodu.svg)
+
+Díry jsou číslované od 0 (sloupec zleva při pohledu shora, řada zdola), levý okraj je u stěny s kabely. Všechny spoje jdou po spodní straně holým drátem nebo ohnutými vývody, **nic se nekříží** a izolovaný vodič není potřeba.
+
+| Součástka | Díry (sloupec, řada) | Uzly |
 |---|---|---|
-| X2 (N) | vývody (1, 9) a (1, 11) | otvory ke stěně |
-| X1 (L′) | vývody (1, 13) a (1, 15) | těsně nad X2, otvory ke stěně |
-| C1–C4 | (4, r) a (8, r) pro r = 4, 9, 14, 19 | levé vývody = N, pravé = M |
-| R5 470 k | (4, 11) a (6, 11) | nastojato |
-| R6 470 k | (6, 12) a (8, 12) | nastojato |
-| R1–R4 100 Ω | (16, r) a (28, r) pro r = 19, 14, 9, 4 | tělo 10 mm nad deskou |
+| X2 (svorkovnice N) | (1, 9), (1, 11) | N |
+| X1 (svorkovnice L′) | (1, 13), (1, 15) | L′ |
+| C1–C4 100 nF X2 | (5, r) a (9, r), r = 4, 9, 14, 19 | levý N, pravý M |
+| R5 470 k nastojato | (5, 11) a (7, 11) | N – střed |
+| R6 470 k nastojato | (9, 12) a (7, 12) | M – střed |
+| R1 100 Ω 5 W | (16, 4) a (28, 4) | M – R12 |
+| R2 | (28, 9) a (16, 9) | R12 – R23 |
+| R3 | (16, 14) a (28, 14) | R23 – R34 |
+| R4 | (28, 19) a (16, 19) | R34 – L′ |
 
 Postup:
 
-1. **Desku** nařezat na 30 × 24 děr, vyvrtat rohy Ø 3,2 mm a vyzkoušet v krabičce.
-2. **Svorkovnice X1, X2** zapájet (vývody mají ~1,2 mm, díra univerzální desky ~1 mm se případně převrtá).
-3. **Kondenzátory C1–C4** zasunout, ohnout vývody dospod: levé vývody (sloupec 4) ohnout k sobě a spájet do jedné linky od řady 4 do 19 = **N**. Pravé (sloupec 8) stejně = **M**. Chybějící kousky doplnit holým drátem (např. odstřiženým vývodem odporu).
-4. **N do svorky:** z (4, 9) drát po řadě 9 do (1, 9), a (1, 9) spojit s (1, 11).
-5. **Vybíjecí odpory** R5, R6 nastojato; spodem spojit (6, 11) s (6, 12). R5 tím visí mezi N a středem, R6 mezi středem a M.
-6. **Odpory R1–R4:** vývody ohnout na rozteč 30,5 mm (12 děr) tak, aby tělo bylo 10 mm nad deskou; pod tělo dát při pájení distanční proužek 10 mm (karton, dřevo), pak vytáhnout. Vývody obalit bužírkou až k tělu.
-7. **Řetěz odporů** spodem: (28, 19)–(28, 14), (16, 14)–(16, 9), (28, 9)–(28, 4). Tím jsou R1–R4 v sérii.
-8. **M na začátek řetězu:** z (8, 19) drát nahoru do řady 21, po řadě 21 do sloupce 16 a dolů do (16, 19).
-9. **L′:** spojit (1, 13) s (1, 15) a **izolovaným vodičem** (PVC na 300/500 V, např. 0,5 mm²) po spodní straně z (1, 13) do (16, 4), tedy na volný konec R4. Kříží linky N a M, proto musí být izolovaný.
-10. **Kontrola:** mezi různými uzly vždy aspoň jedna prázdná díra. Ohmmetrem: X1 → bod M ~400 Ω (odpory), M → X2 ~940 kΩ (vybíjecí odpory), X1–X2 tedy ~940 kΩ; žádný zkrat. Údaj v řádu MΩ se může chvíli měnit, jak měřák nabíjí kondenzátory.
-11. Do svorek: X1 ← L′ z desky digestoře a L zdroje, X2 ← N z desky a N zdroje. Kabely za otvorem stáhnout páskou proti vytržení.
+1. **Desku** nařezat na 30 × 24 děr, vyvrtat rohy Ø 3,2 mm (3,5 mm od okrajů) a vyzkoušet v krabičce.
+2. **Svorkovnice X1, X2** zapájet, otvory pro vodiče ke stěně (vývody mají ~1,2 mm, díru případně převrtat).
+3. **Kondenzátory C1–C4** zasunout a vývody zespodu ohnout podél sloupců: levé (sloupec 5) spájet do jedné linky od řady 4 do 19 = **N**, pravé (sloupec 9) stejně = **M**. Mezery doplnit holým drátem (odstřižený vývod odporu).
+4. **N do svorky:** z (5, 9) drát po řadě 9 do (1, 9), spojit (1, 9) s (1, 11).
+5. **Vybíjecí odpory** R5, R6 nastojato, spodem spojit (7, 11) s (7, 12).
+6. **Odpory R1–R4:** vývody ohnout na 30,5 mm (12 děr), tělo 10 mm nad deskou (při pájení podložit 10mm proužkem, pak vytáhnout). Vývody v bužírce až k tělu.
+7. **Řetěz odporů** spodem: (28, 4)–(28, 9), (16, 9)–(16, 14), (28, 14)–(28, 19).
+8. **M na začátek řetězu:** z (9, 4) dolů do řady 2, po řadě 2 do sloupce 16 a nahoru do (16, 4).
+9. **L′ na konec řetězu:** spojit (1, 13) s (1, 15), z (1, 15) do (2, 15), po sloupci 2 nahoru do řady 21, po řadě 21 do sloupce 16 a dolů do (16, 19).
+10. **Kontrola ohmmetrem:** X1 → bod M ~400 Ω (odpory), M → X2 ~940 kΩ (vybíjecí odpory), X1–X2 tedy ~940 kΩ; žádný zkrat. Údaj v MΩ může chvíli „ujíždět“, jak měřák nabíjí kondenzátory.
+11. **Do svorek:** X1 ← L′ z desky digestoře a L zdroje, X2 ← N z desky a N zdroje. Kabely za otvorem stáhnout páskou proti vytržení.
 
 Tisk z PETG: tělo dnem dolů, víko vnější plochou dolů, bez podpěr. 3–4 perimetry, výplň ~25 %. V modelu jsou naměřené rozměry: odpor 22 × 10 × 10 mm, odrušovač 13 × 6 × 12 mm.
 

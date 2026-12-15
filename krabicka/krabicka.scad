@@ -38,7 +38,7 @@ res_p = 5;              // rozteč odporů: 5 děr = 12,7 mm
 res_x = 16;             // levý vývod odporu v díře č. 16, pravý v č. 28 (12 děr = 30,5 mm)
 cap   = [13, 6, 12];    // odrušovač 100 nF X2, naměřeno, vývody 4 díry (10,16 mm)
 cap_p = 5;              // rozteč kondenzátorů: 5 děr
-cap_x = 4;              // levý vývod kondenzátorů v díře č. 4
+cap_x = 5;              // levý vývod kondenzátorů v díře č. 5 (viz kicad/layout.py)
 bl_x  = 12;             // (nepoužito)
 
 inner_x = board_x + clr + clr_left;
@@ -138,8 +138,8 @@ module soucastky() {
         color("white") translate([(hx(res_x) + hx(res_x + 12))/2 - res[0]/2, hy(res_y0 + i*res_p) - res[1]/2, top + res_z]) cube(res);
     for (i = [0:3])
         color("gold") translate([(hx(cap_x) + hx(cap_x + 4))/2 - cap[0]/2, hy(res_y0 + i*cap_p) - cap[1]/2, top]) cube(cap);
-    // R5, R6 nastojato: R5 díry (4,11)-(6,11), R6 (6,12)-(8,12)
-    for (p = [[4, 11], [8, 12]])
+    // R5, R6 nastojato: R5 díry (5,11)-(7,11), R6 (9,12)-(7,12), tělo nad prvním vývodem
+    for (p = [[5, 11], [9, 12]])
         color("tan") translate([hx(p[0]), hy(p[1]), top + 1]) cylinder(d = 2.5, h = 6.3);
     for (y = term_y())
         color("seagreen") translate([bx + 0.5, y - 5.1, top]) cube([7.6, 10.2, 10]);
