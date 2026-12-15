@@ -142,6 +142,34 @@ deska N  ──[KS4xx]──┴─────┴─────┴────�
 - Do páčkové svorky jeden vodič na otvor. Uzel pod odpory má 5 vodičů a uzel N 6, takže je potřeba víc svorek (např. KS415) nebo spoje zapájet.
 - Odpory nechat volně na vývodech, nesmí se dotýkat plechu, kabelů, svorek ani plastu.
 
+## Montáž a teplo
+
+Odpory mají na povrchu ~85–90 °C (naměřeno 81 °C a 69 °C po 10 minutách, viz Výsledek zkoušky). Jsou asi o 60 °C teplejší než okolí, takže v zavřené krabičce, kde se vzduch ohřeje na 45–50 °C (a pod digestoří při vaření bývá teplo i tak), by měly 105–110 °C.
+
+- **Vývody odporů** obalit smršťovací bužírkou (polyolefin snese 125 °C), klidně až k tělu. **Tělo odporu nepřetahovat**, zhoršilo by to chlazení.
+- **Odpory nenechat volně viset na drátech.** Motor vibruje, vývody se unaví a odpor se může dotknout plechu. Upevnit tak, aby měly kolem sebe vzduch:
+  - nejlépe na **keramickou (porcelánovou) svorkovnici**, která teplo snese,
+  - nebo na kousek cuprextitu či univerzální desky, odpory 5–10 mm nad deskou.
+- **Kondenzátory X2 (max. 110 °C) a páčkové svorky (typicky max. 85 °C)** dát od odporů co nejdál, ideálně za přepážku. Vývody odporů nechat dlouhé.
+- **Nejlepší místo je původní místo trafa SHARK60.** To samo topilo ~3–4 W; odpory a TLPS dohromady topí ~3 W, tedy ne víc než dřív. Je-li to kovový prostor pod krytem, je lepší než plastová krabička. Nic nesmí sahat na plech, vše je na 230 V.
+- Celé zapojení musí být **kryté proti dotyku** (kryt digestoře stačí, pokud se pod něj nedá dostat bez nářadí).
+- Po finální montáži zkusit 20–30 minut svícení v zavřeném stavu, pak (po vypnutí jističe) sáhnout na svorky a kondenzátory: nemají být víc než vlažné.
+
+### Tištěná krabička
+
+**PETG nestačí**: měkne kolem 75–80 °C, u odporu by se časem zdeformoval. PLA ještě dřív (~55–60 °C). Použitelné jen tehdy, když odpory budou mimo krabičku, nebo aspoň 10–15 mm od stěn s větracími otvory nahoře i dole.
+
+**Lepší je ASA** (měkne kolem 100 °C, ABS podobně, ASA se ale tiskne snáz a méně se kroutí). Bambu Lab X1 ji tiskne dobře, protože má uzavřenou komoru:
+
+- Filament: Bambu ASA (nebo jiná ASA) a k ní hotový profil v Bambu Studiu.
+- Podložka: Textured PEI drží ASA bez lepidla. Na hladké PEI tenká vrstva lepidla (glue stick).
+- **Dvířka i horní víko zavřít.** Před tiskem nechat podložku ~10 minut nahřátou, ať se ohřeje komora. Profil sám vypne nebo ztlumí chlazení dílu; ponechat.
+- Na větší plochy přidat brim (5 mm), rohy krabičky zaoblit, stěny aspoň 2 mm. Hrany se jinak mohou odlepovat.
+- ASA při tisku zapáchá (styren). X1 má uhlíkový filtr, přesto tisknout ve větrané místnosti, ne v obýváku.
+- Nemusí se sušit jako PETG, pokud cívka neležela dlouho otevřená.
+
+Alternativa bez tisku: hotová elektroinstalační krabice z PC nebo ABS (např. KOPOS), odpory na keramické svorkovnici.
+
 ## Postup výměny
 
 1. **Odpojit digestoř ze zásuvky** (případně vypnout jistič).
