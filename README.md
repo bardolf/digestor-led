@@ -74,8 +74,9 @@ Co z toho plyne:
 - **Deska budí gate krátkými pulzy**, nedrží ho celou půlvlnu. Po zapnutí napětí na kondenzátorech vyleze přes rozsah měřáku (300 V): triak zhasíná u vrcholu sinusovky a kondenzátory pak drží ±325 V, takže průběh je skoro obdélníkový s efektivní hodnotou kolem 285–300 V. Při drženém gate by měřák ukázal 230 V.
 - Napětí po zapnutí roste pozvolna, během 1–2 s. Buď deska rozsvěcuje plynule (α klesá), nebo je to prodleva měřáku. Rozliší to jen osciloskop.
 - **Ztráta v odporech** podle simulace (snubber 100 nF, pulzy, α 5–10°) asi **2 W**. Rozdělí se podle hodnot: ~1,2 W v 220 Ω a ~0,8 W v 150 Ω. Při zhasínání (α ≈ 90°) krátce až ~5 W. Špička proudu ~0,8–1,4 A.
-- **Teplota odporů:** po 5 minutách svícení 220 Ω asi 72 °C, 150 Ω o něco méně; **po 10 minutách 81 °C a 69 °C**. Nárůst se zpomaluje, ustálená teplota bude odhadem kolem 85–90 °C u 220 Ω. Pro cementové odpory je to bezpečně v normě, ale v okolí nesmí být nic, co tolik nesnese: kondenzátory X2 (max. 110 °C) a páčkové svorky (typicky max. 85 °C) dát od těla odporů co nejdál a vývody odporů nechat dlouhé.
+- **Teplota odporů:** po 5 minutách svícení 220 Ω asi 72 °C, 150 Ω o něco méně; po 10 minutách 81 °C a 69 °C. **Dál už teplota nerostla, ustálená je kolem 79–81 °C (220 Ω) a 69 °C (150 Ω).** Pro cementové odpory je to bezpečně v normě, ale v okolí nesmí být nic, co tolik nesnese: kondenzátory X2 (max. 110 °C) a páčkové svorky (typicky max. 85 °C) dát od těla odporů co nejdál a vývody odporů nechat dlouhé.
 - Dva odpory místo jednoho: ztráta na hodnotě R nezávisí, takže se rozdělí na dva kusy, a pulz ~620 V při zhasínání se rozdělí na ~370 + 250 V, tedy pod limit 350 V u každého.
+- **Vypnutí trvá ~5 s:** po stisku tlačítka LED svítí dál naplno a pak zhasnou. Je to doba zhasínání desky: zdroj je nestmívatelný a dokud triak spíná před ~130–150°, dostává dost energie a drží plný jas. Zkrátit by to šlo jen zdrojem stmívatelným triakem (LED by pak plynule tmavly) nebo zásahem do desky. Na konci LED zhasnou čistě, nanejvýš s ojedinělým sotva viditelným probliknutím; zpožďovací obvod tedy není potřeba.
 - Zpožďovací obvod (níže) by blikání ve vypnutém stavu neřešil: bez zátěže by svodový proud mohl zdroj udržet v chodu trvale.
 
 ### Proč RC člen na vstupu zdroje
@@ -144,7 +145,7 @@ deska N  ──[KS4xx]──┴─────┴─────┴────�
 
 ## Montáž a teplo
 
-Odpory mají na povrchu ~85–90 °C (naměřeno 81 °C a 69 °C po 10 minutách, viz Výsledek zkoušky). Jsou asi o 60 °C teplejší než okolí, takže v zavřené krabičce, kde se vzduch ohřeje na 45–50 °C (a pod digestoří při vaření bývá teplo i tak), by měly 105–110 °C.
+Odpory mají na povrchu ustáleně ~80 °C (220 Ω) a ~69 °C (150 Ω), viz Výsledek zkoušky. Jsou asi o 60 °C teplejší než okolí, takže v zavřené krabičce, kde se vzduch ohřeje na 45–50 °C (a pod digestoří při vaření bývá teplo i tak), by měly 105–110 °C.
 
 - **Vývody odporů** obalit smršťovací bužírkou (polyolefin snese 125 °C), klidně až k tělu. **Tělo odporu nepřetahovat**, zhoršilo by to chlazení.
 - **Odpory nenechat volně viset na drátech.** Motor vibruje, vývody se unaví a odpor se může dotknout plechu. Upevnit tak, aby měly kolem sebe vzduch:
@@ -169,6 +170,63 @@ Odpory mají na povrchu ~85–90 °C (naměřeno 81 °C a 69 °C po 10 minutách
 - Nemusí se sušit jako PETG, pokud cívka neležela dlouho otevřená.
 
 Alternativa bez tisku: hotová elektroinstalační krabice z PC nebo ABS (např. KOPOS), odpory na keramické svorkovnici.
+
+## Finální provedení (plán): pájená deska
+
+Místo páčkových svorek a čtyř odrušovačů jedna malá pájená deska: dva odpory v sérii (bezpečnější než jeden), jeden kondenzátor X2 a vybíjecí odpor. Uložená v krabičce z ASA.
+
+### Schéma
+
+```
+L′ z desky ──●──────────────────────────────── L  TLPS-12-6
+             │
+        R1 [220 Ω 5 W]
+             │
+        R2 [150 Ω 5 W]
+             │
+             ●────────────┐
+             │            │
+        C1 [470 nF X2] R3 [470 kΩ]
+             │            │
+             │         R4 [470 kΩ]
+             │            │
+N z desky ───●────────────┴──────────────────── N  TLPS-12-6
+```
+
+### Nákup v GME
+
+| Pozice | Součástka | GME | Poznámka |
+|---|---|---|---|
+| C1 | Faratronic CFAC 470 nF / 275 V~ X2, MKP, rozteč 22,5 mm | [gme.cz/v/1492303](https://www.gme.cz/v/1492303/faratronic-cfac-470n-275vac-m-rm225-mkp62-foliovy-kondenzator) (kód 121-271) | Nahrazuje 4× 100 nF. |
+| R3, R4 | 470 kΩ 0,6 W metalizovaný, 0207 | [gme.cz/v/1493083](https://www.gme.cz/v/1493083/gym-cym-rm-470k-06w-1-0207-metalizovany-rezistor) | 2 ks. Vybíjecí odpor. |
+| R1, R2 | 220 Ω a 150 Ω 5 W | už jsou | |
+| deska | univerzální plošný spoj, nejlépe **FR4 (sklotextit)** | | Pertinax (FR2) teplem tmavne. |
+
+**C1 470 nF místo 4× 100 nF:**
+
+- **Ve vypnutém stavu** zbude na zdroji ~40 V místo 46 V, tedy o něco víc rezervy proti blikání.
+- **Ztráta v odporech** vzroste úměrně kapacitě, o ~17 % na ~2,3 W. 220 Ω bude mít odhadem ~88 °C místo 80 °C.
+- **Tolerance kondenzátoru je ±20 % (M).** Skutečná kapacita může být 376–564 nF. Po zapojení proto znovu změřit napětí ve vypnutém stavu (má být do ~46 V) a teplotu odporů.
+- **Kdyby blikalo,** přidat jeden ze starých odrušovačů paralelně.
+
+**Vybíjecí odpor R3 + R4:**
+
+- Odrušovače ani CFAC vybíjecí odpor nemají. Po vypnutí jističe při rozsvíceném světle může na kondenzátoru zůstat až ~325 V, protože cestu přes desku blokuje kondenzátor snubberu.
+- 2× 470 kΩ v sérii (0,6W odpor 0207 snese ~250 V, proto dva) vybije C1 pod 34 V asi za 1 s (τ = 940 kΩ · 470 nF ≈ 0,44 s).
+- **Ztráta** ~0,1 W, nehřeje. Na funkci vliv nemá: reaktance C1 je ~7 kΩ, proti tomu je 940 kΩ zanedbatelných.
+- **Do té doby:** nejdřív zhasnout tlačítkem, pak vypnout jistič, a před sáhnutím změřit na kondenzátorech stejnosměrné napětí.
+
+### Deska
+
+- **Odstup L′ a N** na desce aspoň 5 mm, tedy nechat mezi nimi aspoň jednu prázdnou řadu. Na páskové desce (stripboard) měděné pásky mezi uzly přerušit.
+- **R1, R2 zvednout 5–10 mm nad desku**, vývody s bužírkou. C1 a ostatní dát na opačný konec desky, co nejdál od nich.
+- **Přívody** (L′, N, L a N zdroje) do šroubovací svorkovnice do DPS s roztečí 5 mm na 250 V~, nebo připájet a odlehčit stahovací páskou provlečenou deskou, aby tah za kabel nešel na pájené spoje.
+- **Desku na distančních sloupcích** v krabičce. Odpory nahoře, větrací otvory nahoře i dole.
+- **Pojistka není potřeba:** při zkratu C1 by se odpory 370 Ω přetížily (~140 W) a cementové odpory se nehořlavě přepálí. Kondenzátory X2 navíc zpravidla selhávají rozpojením.
+
+### Stárnutí
+
+Kondenzátorům X2 za roky pomalu klesá kapacita. Kdyby se po čase vrátilo blikání ve vypnutém stavu, je to první známka, že C1 stárne. Pak ho vyměnit. Kondenzátor by se také nikdy neměl hřát sám od sebe (ztráty má zanedbatelné, teplý může být jen od odporů). Kdyby hřál, vyměnit ho.
 
 ## Postup výměny
 
