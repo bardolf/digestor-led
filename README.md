@@ -218,7 +218,7 @@ X1, X2 = dvoupólové šroubovací svorkovnice do DPS (vstup z desky digestoře,
 
 | Pozice | Součástka | GME | Ks |
 |---|---|---|---|
-| R1–R4 | 100 Ω 5 W, GYM/CYM RMO (22 × 9,5 × 9 mm) | [gme.cz/v/1494139](https://www.gme.cz/v/1494139/gym-cym-rmo-100r-5w-5-keramicky-rezistor) | 4 |
+| R1–R4 | 100 Ω 5 W, GYM/CYM RMO (~22 × 10 × 10 mm) | [gme.cz/v/1494139](https://www.gme.cz/v/1494139/gym-cym-rmo-100r-5w-5-keramicky-rezistor) | 4 |
 | R5, R6 | 470 kΩ 0,6 W metalizovaný, 0207 | [gme.cz/v/1493083](https://www.gme.cz/v/1493083/gym-cym-rm-470k-06w-1-0207-metalizovany-rezistor) | 2 |
 | X1, X2 | svorkovnice 2pól, rozteč 5 mm, 250 V, šroubová, např. PTR AK500/2DS-5.0-V | [gme.cz/v/1496622](https://www.gme.cz/v/1496622/ptr-ak500-2ds-50-v-grey-svorkovnica-2pol-rozstup-5mm-175a-250v-vstup-90-skrutka) | 2 |
 | C1–C4 | odrušovač 0,1 µF X2 275 V~ | už jsou | 4 |
@@ -264,7 +264,7 @@ Rozměry: vnitřek 84 × 68 × 37,6 mm, tělo zvenku 88,8 × 72,8 × 40 mm (se s
 - 4 úchyty Ø 4,2 mm na přišroubování do digestoře.
 - Rozmístění součástek (náhled v OpenSCADu): svorkovnice vlevo, kondenzátory a vybíjecí odpory uprostřed, odpory vpravo ~10 mm nad deskou, ~10 mm od stěn i víka.
 
-Tisk z PETG: tělo dnem dolů, víko vnější plochou dolů, bez podpěr. 3–4 perimetry, výplň ~25 %. Rozměry odrušovačů v modelu jsou odhad (18 × 8,5 × 14 mm); do volného místa uprostřed se vejdou i větší.
+Tisk z PETG: tělo dnem dolů, víko vnější plochou dolů, bez podpěr. 3–4 perimetry, výplň ~25 %. V modelu jsou naměřené rozměry: odpor 22 × 10 × 10 mm, odrušovač 13 × 6 × 12 mm. Odpory jsou od delších stěn 9,5 mm, od pravé stěny 16 mm a od víka 10 mm (OpenSCAD to při renderu vypíše).
 
 Po sestavení: 30 minut svícení se zavřeným víkem, pak (jistič vypnout, změřit napětí na kondenzátorech) zkontrolovat, že krabička nikde nezměkla a odpory nemají víc než ~65 °C.
 

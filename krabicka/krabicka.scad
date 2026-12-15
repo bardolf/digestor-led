@@ -1,4 +1,5 @@
 // Krabička pro RC člen (4× 100 Ω 5 W, 4× 100 nF X2, 2× 470 kΩ, 2× svorkovnice ARK)
+// Odstupy odporů v náhledu: echo níže vypíše vzdálenost odporů od stěn a víka.
 // Materiál: PETG. Odpory musí být ≥ 10 mm od stěn a víka.
 // Render: openscad -D 'part="telo"' -o telo.stl krabicka.scad   (part = "telo" | "viko" | "nahled")
 
@@ -34,6 +35,13 @@ mount_d  = 4.2;
 post_off = 4;      // osa šroubu víka od vnější stěny    // díry pro přišroubování krabičky
 cable_d  = 7;      // průchodky kabelů
 board_z  = floor_t + standoff;   // spodní hrana desky
+
+// --- součástky (jen pro náhled a kontrolu odstupů) ---
+res   = [22, 10, 10];   // odpor 5 W (d × š × v), naměřeno
+res_z = 10;             // výška odporu nad deskou
+res_p = 13;             // rozteč odporů vedle sebe
+cap   = [13, 6, 12];    // odrušovač 100 nF X2, naměřeno
+cap_p = 11;             // rozteč kondenzátorů
 
 $fn = 40;
 
@@ -134,12 +142,12 @@ module soucastky() {
         for (p = board_holes()) translate([p[0] - bx, p[1] - by, -1]) cylinder(d = board_hole, h = 4);
     }
     top = board_z + board_t;
-    // 4× odpor 5 W (22 × 9,5 × 9), 10 mm nad deskou, vpravo
+    // 4× odpor 5 W, nad deskou, vpravo
     for (i = [0:3])
-        color("white") translate([bx + 44, by + (board_y - 48.5)/2 + i*13, top + 10]) cube([22, 9.5, 9]);
-    // 4× kondenzátor X2 (odhad 18 × 8,5 × 14), uprostřed
+        color("white") translate([bx + 44, by + (board_y - (res[1] + 3*res_p))/2 + i*res_p, top + res_z]) cube(res);
+    // 4× kondenzátor X2, uprostřed
     for (i = [0:3])
-        color("gold") translate([bx + 16, by + (board_y - 46)/2 + i*12.5, top]) cube([18, 8.5, 14]);
+        color("gold") translate([bx + 17, by + (board_y - (cap[1] + 3*cap_p))/2 + i*cap_p, top]) cube(cap);
     // 2× 470 kΩ
     for (i = [0:1])
         color("tan") translate([bx + 36, by + board_y/2 - 6 + i*12, top + 1.5]) rotate([0, 90, 0]) cylinder(d = 2.5, h = 6.3);
@@ -155,3 +163,9 @@ else {
     soucastky();
     %translate([0, 0, outer_h + 25 + lid_t]) mirror([0, 0, 1]) viko();
 }
+
+// kontrola odstupů odporů
+_ry0 = by + (board_y - (res[1] + 3*res_p))/2;
+echo(str("odpor-stena Y: ", _ry0 - wall, " / ", outer_y - wall - (_ry0 + 3*res_p + res[1]), " mm"));
+echo(str("odpor-stena X: ", outer_x - wall - (bx + 44 + res[0]), " mm"));
+echo(str("odpor-viko: ", outer_h - lip_h*0 - (board_z + board_t + res_z + res[2]), " mm (osazení víka je jen po obvodu)"));
