@@ -294,7 +294,7 @@ Postup:
 7. **Řetěz odporů** spodem: (28, 19)–(28, 14), (16, 14)–(16, 9), (28, 9)–(28, 4). Tím jsou R1–R4 v sérii.
 8. **M na začátek řetězu:** z (8, 19) drát nahoru do řady 21, po řadě 21 do sloupce 16 a dolů do (16, 19).
 9. **L′:** spojit (1, 13) s (1, 15) a **izolovaným vodičem** (PVC na 300/500 V, např. 0,5 mm²) po spodní straně z (1, 13) do (16, 4), tedy na volný konec R4. Kříží linky N a M, proto musí být izolovaný.
-10. **Kontrola:** mezi různými uzly vždy aspoň jedna prázdná díra. Ohmmetrem: X1–X2 rozpojeno (MΩ přes vybíjecí odpory a kondenzátory nabíjené měřákem), X1 → bod M ~400 Ω, M → X2 ~940 kΩ.
+10. **Kontrola:** mezi různými uzly vždy aspoň jedna prázdná díra. Ohmmetrem: X1 → bod M ~400 Ω (odpory), M → X2 ~940 kΩ (vybíjecí odpory), X1–X2 tedy ~940 kΩ; žádný zkrat. Údaj v řádu MΩ se může chvíli měnit, jak měřák nabíjí kondenzátory.
 11. Do svorek: X1 ← L′ z desky digestoře a L zdroje, X2 ← N z desky a N zdroje. Kabely za otvorem stáhnout páskou proti vytržení.
 
 Tisk z PETG: tělo dnem dolů, víko vnější plochou dolů, bez podpěr. 3–4 perimetry, výplň ~25 %. V modelu jsou naměřené rozměry: odpor 22 × 10 × 10 mm, odrušovač 13 × 6 × 12 mm.
