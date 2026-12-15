@@ -111,11 +111,11 @@ li{margin-bottom:6px}
 </div>
 <div>
 <label id="lr">Odpor R</label>
-<div class="seg" id="r" role="group" aria-labelledby="lr"><button data-v="100">100 Ω</button><button data-v="150">150 Ω</button><button data-v="220" aria-pressed="true">220 Ω</button></div>
+<div class="seg" id="r" role="group" aria-labelledby="lr"><button data-v="100">100 Ω</button><button data-v="150">150 Ω</button><button data-v="220">220 Ω</button><button data-v="370" aria-pressed="true">220 + 150 Ω</button></div>
 </div>
 <div>
 <label id="lc">Kondenzátor C (odrušovač X2)</label>
-<div class="seg" id="c" role="group" aria-labelledby="lc"><button data-v="100">100 nF</button><button data-v="220" aria-pressed="true">220 nF</button><button data-v="470">470 nF</button></div>
+<div class="seg" id="c" role="group" aria-labelledby="lc"><button data-v="100">100 nF</button><button data-v="220">220 nF</button><button data-v="400" aria-pressed="true">4× 100 nF</button></div>
 </div>
 <div class="figs" aria-live="polite">
 <div class="fig" id="f1"><b>–</b><span>LED</span></div>
@@ -136,8 +136,8 @@ li{margin-bottom:6px}
 <div class="seg" id="ih" role="group" aria-labelledby="lih"><button data-v="5">5 mA</button><button data-v="15" aria-pressed="true">15 mA</button><button data-v="30">30 mA</button></div>
 </div>
 <div>
-<label id="lsn">RC snubber přes triak na desce (47 nF + 470 Ω)</label>
-<div class="seg" id="sn" role="group" aria-labelledby="lsn"><button data-v="0" aria-pressed="true">není</button><button data-v="1">je</button></div>
+<label id="lsn">RC snubber přes triak na desce (100 nF + 470 Ω, odhad z měření)</label>
+<div class="seg" id="sn" role="group" aria-labelledby="lsn"><button data-v="0">není</button><button data-v="1" aria-pressed="true">je</button></div>
 </div>
 <div>
 <label id="lvi">Vstupní rozsah zdroje</label>
@@ -169,7 +169,7 @@ li{margin-bottom:6px}
 <div><h3>Triak drží jen s proudem</h3><p>Impulz do gate triak otevře. Aby zůstal otevřený i po skončení impulzu, musí jím v tu chvíli téct aspoň zapínací proud I<sub>L</sub>. Pak vede, dokud proud neklesne pod přídržný proud I<sub>H</sub> (typicky 5–30 mA). Pod ním se zavře až do dalšího impulzu.</p></div>
 <div><h3>Malý zdroj bere proud jen ve špičce</h3><p>Zdroj má za usměrňovačem kondenzátor nabitý zhruba na 300 V. Proud teče jen tehdy, když je síť výš, tedy asi mezi 65° a 95° každé půlvlny. Když deska zapálí triak na začátku půlvlny (α ≈ 5°), nic proud nebere, triak se zavře a půlvlna propadne. Zdroj pak hladoví a cyklicky vypíná.</p><p>Kondenzátor je zásobník energie. V simulaci má 4,7 µF; při odběru kolem 5 W vydrží asi 40–50 ms, tedy 4–5 půlvln, než napětí klesne tak nízko, že zdroj vypne. Proto zdroji stačí napít se jen občas.</p></div>
 <div><h3>RC dodá proud na zapálení i na držení</h3><p>Při zapálení napětí na vstupu skočí a kondenzátor se nabíjí přes odpor. Špička je ΔU/R, u 220 Ω 1,5–3 A, a trvá desítky µs. Triak tedy sepne vždy. Potom teče kondenzátorem 50Hz proud I = 2πf·C·U, amplitudou 10 mA u 100 nF a 22 mA u 220 nF. Ten triak podrží co nejdéle. Úplně do vrcholu to často nevydrží, ale zdroj mezitím vyprázdní svůj kondenzátor níž a začne si brát dřív. Rezerva je tenká: se 100 nF, nebo s triakem s I<sub>H</sub> 30 mA, to v simulaci nestačí.</p></div>
-<div><h3>Ve vypnutém stavu RC svede svodový proud</h3><p>Má-li deska přes triak snubber (RC člen), propouští i vypnutá pár mA. Samotný zdroj si z toho pomalu nabije kondenzátor, naskočí a blikne, a pak znovu. RC člen na vstupu zdroje tvoří se snubberem kapacitní dělič. U snubberu 47 nF zbude na zdroji asi 57 V a zdroj nenaskočí. U většího snubberu už to tak jisté není. V detailech nahoře zapni snubber a uvidíš záblesky v pruhu bez RC.</p></div>
+<div><h3>Ve vypnutém stavu RC svede svodový proud</h3><p>Má-li deska přes triak snubber (RC člen), propouští i vypnutá pár mA. Samotný zdroj si z toho pomalu nabije kondenzátor, naskočí a blikne, a pak znovu. RC člen na vstupu zdroje tvoří se snubberem kapacitní dělič. Na zdroji zbude U ≈ 230 V · C<sub>snubber</sub> / (C<sub>snubber</sub> + C). Ve skutečnosti: s jedním odrušovačem 100 nF zdroj po vypnutí blikal, se třemi (56 V) už jen slabě, se čtyřmi (46 V) vůbec. Snubber na desce má tedy kolem 100 nF a kapacita na zdroji musí být zhruba 4× větší.</p></div>
 </div>
 </div>
 </section>
@@ -183,14 +183,15 @@ li{margin-bottom:6px}
 </div>
 <div>
 <h2>Dimenzování</h2>
+<p><b>Výsledek zkoušky (15. 12. 2026):</b> 4× 100 nF paralelně přes 220 Ω + 150 Ω v sérii. LED svítí stabilně a po vypnutí neblikají; na kondenzátorech je ve vypnutém stavu 46 V~. Po zapnutí na nich napětí vyleze přes 300 V (efektivně), protože kondenzátory zůstávají nabité na ±325 V: deska tedy dává do gate krátké pulzy, nedrží ho. Ztráta v odporech podle simulace kolem 2 W.</p>
 <p><b>Nejdřív zkus zdroj bez RC.</b> Svítí-li stabilně, deska drží gate dlouho a RC je jen volitelný (proti zábleskům), se ztrátou pod 0,1 W. Nesvítí-li nebo bliká, pálí triak krátkými pulzy a RC je potřeba.</p>
 <p><b>Ztrátu určuje C, ne R.</b> Při každém zapálení se do odporu vybije energie ½·C·ΔU², ať má odpor 100 nebo 220 Ω. Skok má při zhasínání až ~620 V, při přepětí v síti ~690 V: kondenzátor drží napětí minulé půlvlny a nová má opačnou polaritu. Průměrná ztráta v odporu podle aktuálního nastavení nahoře:</p>
 <div class="loss" id="loss"></div>
-<p class="note">Modře: trvale zapnuto (α = 5°). Červeně: během zhasínání (α = 90°, trvá zlomek sekundy). Plně zapnutý stav s větším α (10–30°) dává víc: u 220 nF 1,2–2 W.</p>
+<p class="note">Modře: trvale zapnuto (α = 5°). Červeně: během zhasínání (α = 90°, trvá zlomek sekundy). Plně zapnutý stav s větším α (10–30°) dává víc. Čísla jsou pro krátké pulzy do gate; když deska gate drží, je ztráta zlomková.</p>
 <ul>
-<li><b>C:</b> začni s jedním odrušovačem. Přečti si potisk: 104 = 100 nF, 224 = 220 nF, musí tam být X2 a 275 V~. Dva paralelně dej <b>jen u 104</b>. U 224 by to bylo 440 nF a ~3 W v odporu. Když nestačí 220 nF, je řešením zdroj stmívatelný triakem.</li>
-<li><b>R:</b> 2× 100 Ω / 2 W metaloxidový <b>do série</b>, nebo jeden 220 Ω / 5 W cementový. Dva v sérii si rozdělí teplo i pulzy ~620 V, na které je jeden 2W odpor na hraně. Metaloxid je nehořlavý a při zkratu kondenzátoru se přepálí.</li>
-<li><b>Teplo:</b> 1–2 W trvale znamená, že odpor bude mít přes 100 °C. To je u něj normální, ale nesmí se dotýkat plastu ani kabelů. Smršťovací bužírku dej jen na spoje, ne natěsno přes tělo odporu.</li>
+<li><b>C:</b> odrušovače X2 275 V~ paralelně. Kolik, určuje snubber na desce: kapacita na zdroji musí být zhruba 4× větší, jinak zdroj po vypnutí bliká. U této digestoře to jsou <b>4× 100 nF</b>.</li>
+<li><b>R:</b> <b>220 Ω + 150 Ω, oba 5 W cementové, do série</b>. Ztráta na hodnotě R nezávisí, dva odpory si ji rozdělí v poměru hodnot a každý drží jen část pulzu ~620 V. Špička proudu je pak asi 1 A, na sepnutí triaku to stačí.</li>
+<li><b>Teplo:</b> naměřeno po 10 minutách svícení: 220 Ω 81 °C, 150 Ω 69 °C. Kondenzátory X2 (max. 110 °C) a páčkové svorky dej od odporů co nejdál. Odpory se nesmí dotýkat plastu ani kabelů. Smršťovací bužírku dej jen na spoje, ne natěsno přes tělo odporu.</li>
 </ul>
 <h3 style="margin-top:18px">Rizika navíc</h3>
 <ul>
@@ -226,10 +227,10 @@ li{margin-bottom:6px}
 <text x="190" y="78">L′ (za triakem)</text>
 <text x="190" y="168">N</text>
 <text x="272" y="210" fill="var(--cob)">páčkové svorky 3×</text>
-<text x="396" y="118" font-size="13">R 2× 100 Ω</text>
-<text x="396" y="134" font-size="13">2 W metaloxid</text>
-<text x="396" y="150" font-size="13">(nebo 220 Ω 5 W)</text>
-<text x="390" y="196" font-size="13">C odrušovač X2</text>
+<text x="396" y="118" font-size="13">R 220 + 150 Ω</text>
+<text x="396" y="134" font-size="13">2× 5 W cement</text>
+<text x="396" y="150" font-size="13">v sérii</text>
+<text x="390" y="196" font-size="13">C 4× 100 nF X2</text>
 <text x="512" y="80" font-weight="600">TLPS-12-6</text>
 <text x="512" y="100">230 V~ → 12 V⎓</text>
 <text x="512" y="120">6 W, IP67</text>
@@ -239,8 +240,8 @@ li{margin-bottom:6px}
 </g>
 </svg>
 </div>
-<div class="warn"><p><b>Pracuje se na 230 V.</b> Digestoř odpoj ze zásuvky. Kondenzátor musí být třídy X2. Spoj R–C zapájej a celý člen zaizoluj smršťovací bužírkou, aby se nemohl dotknout plechu. Odpor dej tak, aby se neopíral o kabely ani plast.</p></div>
-<p class="note" style="margin-top:16px">Model: zdroj 4,7 µF za usměrňovačem, vstupní odpor 22 Ω, příkon 4,8 W (2× LED 1,9 W při účinnosti 80 %), start při 100 V a vypnutí pod 70 V na kondenzátoru (u rozsahu 180–240 V při 220/170 V). Krok výpočtu 1 µs. Vlastnosti desky (buzení gate, I<sub>H</sub>, snubber) neznáme. Čísla jsou orientační, slouží k pochopení mechanismu.</p>
+<div class="warn"><p><b>Pracuje se na 230 V.</b> Digestoř odpoj ze zásuvky. Kondenzátor musí být třídy X2. Spoje dej do páčkových svorek (jeden vodič na otvor), nebo zapájej a zaizoluj bužírkou, aby se nic nemohlo dotknout plechu. Odpory dej tak, aby se neopíraly o kabely ani plast.</p></div>
+<p class="note" style="margin-top:16px">Model: zdroj 4,7 µF za usměrňovačem, vstupní odpor 22 Ω, příkon 4,8 W (2× LED 1,9 W při účinnosti 80 %), start při 100 V a vypnutí pod 70 V na kondenzátoru (u rozsahu 180–240 V při 220/170 V). Krok výpočtu 1 µs. Snubber 100 nF je odhad z měření napětí ve vypnutém stavu, krátké pulzy do gate plynou z napětí přes 300 V na kondenzátorech; I<sub>H</sub> neznáme. Čísla jsou orientační, slouží k pochopení mechanismu.</p>
 </div>
 </section>
 </main>
@@ -251,7 +252,7 @@ const $ = (id) => document.getElementById(id);
 
 function sim(o) {
   const P = Object.assign({ Vp: 325, f: 50, dt: 1e-6, IL: 30e-3, IH: 15e-3, gate: 'pulse', tg: 100e-6,
-    snub: false, Rs: 470, Cs: 47e-9, rc: false, R: 220, C: 220e-9,
+    snub: false, Rs: 470, Cs: 100e-9, rc: false, R: 220, C: 220e-9,
     Rin: 22, Cb: 4.7e-6, Pin: 4.8, Von: 100, Voff: 70, Istby: 0.3e-3, T: 0.5, rec: null, recDt: 20e-6, stat: null }, o);
   const w = 2 * Math.PI * P.f, half = 1 / (2 * P.f);
   const Gs = P.snub ? 1 / P.Rs : 0, Gr = P.rc ? 1 / P.R : 0, Gi = 1 / P.Rin;
@@ -301,7 +302,7 @@ function sim(o) {
   return { out, PR: nP ? pR / nP : 0, pk, halves, cond, runs };
 }
 
-const S = { a: 10, rc: 1, R: 220, C: 220, g: 'pulse', ih: 15, sn: 0, vi: 'w' };
+const S = { a: 10, rc: 1, R: 370, C: 400, g: 'pulse', ih: 15, sn: 1, vi: 'w' };
 const base = (rc) => Object.assign({
   rc: !!rc, R: S.R, C: S.C * 1e-9, gate: S.g, IH: S.ih * 1e-3, IL: 2 * S.ih * 1e-3, snub: !!S.sn
 }, S.vi === 'w' ? { Von: 100, Voff: 70 } : { Von: 220, Voff: 170 });
@@ -325,7 +326,7 @@ function steady() {
   const set = (id, txt, b) => { const e = $(id); e.querySelector('b').textContent = txt; e.classList.toggle('bad', !!b); };
   set('f1', led, bad);
   set('f2', r.cond + ' z ' + r.halves, S.a < 150 && led !== 'svítí');
-  set('f3', S.rc ? fmt(r.PR, r.PR < 0.995 ? 2 : 1) + ' W' : '–', r.PR > 1.5);
+  set('f3', S.rc ? fmt(r.PR, r.PR < 0.995 ? 2 : 1) + ' W' : '–', r.PR > 3);
   set('f4', S.rc ? fmt(r.pk, 1) + ' A' : '–', false);
   svg.setAttribute('aria-label', `Průběh napětí a proudu triakem, α ${S.a}°, ${S.rc ? 's RC ' + S.R + ' Ω a ' + S.C + ' nF' : 'bez RC'}: LED ${led}`);
   draw();
@@ -411,7 +412,7 @@ function fade() {
 }
 
 function lossBars() {
-  const rows = [100, 220, 470].map((c) => {
+  const rows = [100, 220, 400].map((c) => {
     const o = (a) => sim(Object.assign(base(1), { C: c * 1e-9, T: 0.402, dt: 2e-6, alpha: () => a, stat: [0.2, 0.4] }));
     const r5 = o(5), r90 = o(90), lit = r5.runs.slice(-150).every((x) => x);
     return [c, r5.PR, r90.PR, lit];

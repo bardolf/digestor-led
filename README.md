@@ -49,10 +49,34 @@ GTPC-25-12-D dorazil, ale je na volné místo příliš velký a připojování 
 | Díl | Ks | Poznámka |
 |---|---|---|
 | **LED zdroj 12 V 6 W IP67 TLPS-12-6** | 1 | Nestmívatelný, malý a zalitý. Zátěž 2× 1,9 W ≈ 63 % výkonu. |
-| **Odrušovač blikání LED** | 4 | Kondenzátor X2, hodnotu přečíst z potisku: 104 = 100 nF, 224 = 220 nF. Musí být X2 a 275 V~. |
+| **Odrušovač blikání LED** | 4 | Holý kondenzátor **0,1 µF X2 275 V~** (potisk „40/110/21/C“ je jen klimatická kategorie). Zapojeny všechny 4 paralelně. |
 | **Páčková svorka KS413 (3×)** | 2 | Uzly L′ a N na vstupu zdroje. |
 | **Páčková svorka KS412 (2×)** | 1 | Na výstup 12 V jsou potřeba 2 spoje, takže chybí ještě jedna, nebo spoj zapájet. |
-| **Odpor 220 Ω / 5 W cementový, Vigan SQP** ([GME](https://www.gme.cz/v/1486838/gym-cym-rmo-220r-5w-5-keramicky-rezistor), [datasheet](https://img.gme.cz/files/eshop_data/eshop_data/2/114-025/dsh.114-025.1.pdf)) | 1 | Zvolen místo 2× 100 Ω / 2 W. Parametry viz Dimenzování. |
+| **Odpor 220 Ω / 5 W cementový, Vigan SQP** ([GME](https://www.gme.cz/v/1486838/gym-cym-rmo-220r-5w-5-keramicky-rezistor), [datasheet](https://img.gme.cz/files/eshop_data/eshop_data/2/114-025/dsh.114-025.1.pdf)) | 1 | Parametry viz Dimenzování. |
+| **Odpor 150 Ω / 5 W cementový, GYM/CYM RMO** ([GME](https://www.gme.cz/v/1489799/gym-cym-rmo-150r-5w-5-keramicky-rezistor)) | 1 | V sérii s 220 Ω, rozdělí si ztrátu. |
+
+### Výsledek zkoušky (15. 12. 2026)
+
+**Funguje.** Zapojeno: TLPS-12-6, na jeho vstupu **4× odrušovač 0,1 µF X2 paralelně (400 nF) přes 220 Ω + 150 Ω v sérii**. LED při zapnutí svítí stabilně a po vypnutí neblikají.
+
+Průběh zkoušek:
+
+| Na vstupu zdroje | Zapnuto | Vypnuto | Napětí na C ve vypnutém stavu |
+|---|---|---|---|
+| 1× 100 nF, bez R | svítí stabilně | **LED periodicky bliká** | – |
+| 2× 100 nF, bez R | svítí | bliká, beze změny | – |
+| 3× 100 nF, bez R | svítí | bliká výrazně méně | 56 V~ |
+| 4× 100 nF, 220 + 150 Ω | svítí | **nebliká** | 46 V~ |
+
+Co z toho plyne:
+
+- **Deska má přes triak snubber asi 100 nF.** Ve vypnutém stavu jím teče pár mA a zdroj si z nich nabíjel kondenzátor, naskočil a blikl. Odrušovače tvoří se snubberem kapacitní dělič: U ≈ 230 V · C<sub>snubber</sub> / (C<sub>snubber</sub> + C). Ze 3× 100 nF a 56 V vychází C<sub>snubber</sub> ≈ 100 nF; pro 4× 100 nF to dává 45 V, naměřeno 46 V. Zdroj tedy startuje někde mezi 46 a 56 V~ (65–80 V ve špičce), rezerva se 4 kusy je malá.
+- **Deska budí gate krátkými pulzy**, nedrží ho celou půlvlnu. Po zapnutí napětí na kondenzátorech vyleze přes rozsah měřáku (300 V): triak zhasíná u vrcholu sinusovky a kondenzátory pak drží ±325 V, takže průběh je skoro obdélníkový s efektivní hodnotou kolem 285–300 V. Při drženém gate by měřák ukázal 230 V.
+- Napětí po zapnutí roste pozvolna, během 1–2 s. Buď deska rozsvěcuje plynule (α klesá), nebo je to prodleva měřáku. Rozliší to jen osciloskop.
+- **Ztráta v odporech** podle simulace (snubber 100 nF, pulzy, α 5–10°) asi **2 W**. Rozdělí se podle hodnot: ~1,2 W v 220 Ω a ~0,8 W v 150 Ω. Při zhasínání (α ≈ 90°) krátce až ~5 W. Špička proudu ~0,8–1,4 A.
+- **Teplota odporů:** po 5 minutách svícení 220 Ω asi 72 °C, 150 Ω o něco méně; **po 10 minutách 81 °C a 69 °C**. Nárůst se zpomaluje, ustálená teplota bude odhadem kolem 85–90 °C u 220 Ω. Pro cementové odpory je to bezpečně v normě, ale v okolí nesmí být nic, co tolik nesnese: kondenzátory X2 (max. 110 °C) a páčkové svorky (typicky max. 85 °C) dát od těla odporů co nejdál a vývody odporů nechat dlouhé.
+- Dva odpory místo jednoho: ztráta na hodnotě R nezávisí, takže se rozdělí na dva kusy, a pulz ~620 V při zhasínání se rozdělí na ~370 + 250 V, tedy pod limit 350 V u každého.
+- Zpožďovací obvod (níže) by blikání ve vypnutém stavu neřešil: bez zátěže by svodový proud mohl zdroj udržet v chodu trvale.
 
 ### Proč RC člen na vstupu zdroje
 
@@ -63,7 +87,7 @@ Interaktivní simulace: <https://claude.ai/artifact/DWTekKRZ6fz2Qa57h8zobM>. Zdr
 3. **RC člen paralelně ke vstupu zdroje** (mezi L′ za triakem a N):
    - Při zapálení se kondenzátor nabije přes odpor. Proudová špička je ΔU/R, u 220 Ω 1,5–3 A, a trvá desítky µs, takže triak sepne vždy.
    - Potom kondenzátorem teče 50Hz proud I = 2πf·C·U: amplituda ~10 mA u 100 nF, ~22 mA u 220 nF. Ten triak podrží co nejdéle. Do vrcholu to často nevydrží, ale zdroj mezitím vyprázdní svůj kondenzátor níž a začne si brát dřív, takže dostane proud zhruba každou třetí půlvlnu. Rezerva je tenká: se 100 nF, nebo s triakem s I<sub>H</sub> 30 mA, to v simulaci nestačí.
-   - Ve vypnutém stavu tvoří RC se snubberem desky (pokud ho deska má) kapacitní dělič. U snubberu 47 nF zbude na zdroji ~57 V a zdroj „naprázdno“ nenaskočí.
+   - Ve vypnutém stavu tvoří RC se snubberem desky kapacitní dělič. U této digestoře má snubber ~100 nF a na blikání stačily až 4× 100 nF (viz Výsledek zkoušky).
 4. **Co RC nespraví:** zdroj zůstane nestmívatelný. Během zhasínání svítí naplno a v posledních ~15–20 % průběhu (α ≈ 145–160°) krátce zabliká, případně úplně na konci ještě jednou blikne. Pak zhasne. Plynulé dojetí umí jen zdroj stmívatelný triakem. Záblesky skryje volitelné zpožděné zapnutí (viz níže).
 
 ### Dimenzování
@@ -75,7 +99,9 @@ Interaktivní simulace: <https://claude.ai/artifact/DWTekKRZ6fz2Qa57h8zobM>. Zdr
   |---|---|---|
   | 100 nF | ~0,02 W, ale s I<sub>H</sub> ≥ 15 mA LED nesvítí | ~1,9 W |
   | 220 nF | ~1 W (při α 10–30° 1,2–2 W) | ~4,2 W |
-  | 440–470 nF | ~3 W | ~9 W, **nepoužívat** |
+  | 440–470 nF | ~3 W | ~9 W, **jen krátce při zhasínání** |
+
+  Bez snubberu na desce a s jedním odporem 220 Ω. Skutečné zapojení (400 nF, 220 + 150 Ω, snubber 100 nF) viz Výsledek zkoušky: ~2 W trvale.
 
   Drží-li deska gate celou půlvlnu, je ztráta trvale pod 0,1 W a při zhasínání do ~0,5 W.
 - **R:** hodnota mění jen špičku proudu (100 Ω až ~6 A, 220 Ω do ~3 A). Zvolen **220 Ω / 5 W cementový, Vigan SQP**:
@@ -86,7 +112,7 @@ Interaktivní simulace: <https://claude.ai/artifact/DWTekKRZ6fz2Qa57h8zobM>. Zdr
   - **Zhasínání:** jen pokud deska pálí triak krátkými pulzy, skočí to až na ~620 V. Pulzy trvají desítky µs, 100× za sekundu, jen po zlomek sekundy. U cementových odporů bývá přetížení zhruba 2× provozní napětí, takže je to přijatelné, i když ne zaručené datasheetem. Pro rezervu by šlo SQP 7 W (500 V, délka 35 mm), nebo dva 5W odpory do série.
   - Při ~1 W trvale je využitý na pětinu, takže hřeje výrazně míň než 2W kus.
   - Původní alternativa byla 2× 100 Ω / 2 W metaloxid v sérii.
-- **C:** začít s jedním odrušovačem. Dva paralelně **jen u 104 (100 nF)**. U 224 by to bylo 440 nF. Když nestačí 220 nF, zbývá zdroj stmívatelný triakem (GTPC-25-12-D).
+- **C:** potřebná kapacita je dána snubberem desky, musí být zhruba 4× větší. Tady 4× 100 nF. Kdyby odpory hřály víc, než je zdrávo, zbývá zdroj stmívatelný triakem (GTPC-25-12-D).
 - **Teplo:** 1–2 W trvale v 5W odporu znamená zhruba 60–100 °C. To je u něj normální, ale nesmí se dotýkat plastu, kabelů ani plechu. Smršťovací bužírku dávat jen na spoje, ne natěsno přes tělo odporu.
 
 ### Rizika navíc
@@ -99,17 +125,22 @@ Interaktivní simulace: <https://claude.ai/artifact/DWTekKRZ6fz2Qa57h8zobM>. Zdr
 ### Zapojení
 
 ```
-deska L′ ──[KS413]──┬────────────── L  TLPS-12-6  +12V ── LED ─┬─ LED
-                    │                                          │
-                 [220 Ω 5 W]                                   │
-                    │                                          │
-                 [X2 odrušovač]                                │
-                    │                                          │
-deska N  ──[KS413]──┴────────────── N              −  ─────────┴──────
+deska L′ ──[KS413]──┬──────────────────────── L  TLPS-12-6  +12V ── LED ─┬─ LED
+                    │                                                    │
+               [220 Ω 5 W]                                               │
+                    │                                                    │
+               [150 Ω 5 W]                                               │
+                    │                                                    │
+                    ├─────┬─────┬─────┐                                  │
+                  [C1]  [C2]  [C3]  [C4]   4× 0,1 µF X2 275 V~           │
+                    │     │     │     │                                  │
+deska N  ──[KS4xx]──┴─────┴─────┴─────┴── N              −  ─────────────┴──────
 ```
 
 - RC člen patří **paralelně ke vstupu zdroje**, nikdy přes triak: tam by naopak pouštěl proud do vypnutého světla.
-- Spoj R–C zapájet, izolovat bužírkou jen spoje a člen uložit tak, aby se nedotýkal plechu, kabelů ani plastu.
+- Jeden sériový odpor (dvojice) pro všechny kondenzátory. **Paralelně ke vstupu zdroje odpor nikdy** (při svícení by na něm bylo 230 V).
+- Do páčkové svorky jeden vodič na otvor. Uzel pod odpory má 5 vodičů a uzel N 6, takže je potřeba víc svorek (např. KS415) nebo spoje zapájet.
+- Odpory nechat volně na vývodech, nesmí se dotýkat plechu, kabelů, svorek ani plastu.
 
 ## Postup výměny
 
@@ -181,7 +212,8 @@ TLPS −  ─────┴─────────────────�
 - **EMOS (36 mm) se nevejde:** vrátit (Alza, 14 dní) a koupit kapsli 10 × 30 mm. Ta je ovšem slabší, 100 lm.
   - Philips CorePro LEDcapsule 1-10W G4 micro
   - Ledvance LED PIN Micro 10 1 W (EAN 4058075523098)
-- **LED nesvítí nebo blikají i na plný jas:** triak nejspíš nedrží. Přidat RC člen. Je-li odrušovač 104, lze dát dva paralelně. Když nepomůže, vrátit se ke GTPC-25-12-D.
+- **LED nesvítí nebo blikají i na plný jas:** triak nejspíš nedrží. Přidat RC člen. Když nepomůže, vrátit se ke GTPC-25-12-D.
+- **LED bliká, i když je světlo vypnuté:** svodový proud přes snubber desky. Přidat kapacitu (odrušovače paralelně), dokud nepřestane; tady pomohlo až 4× 100 nF.
 - **Při zhasínání krátce bliknou:** se zdrojem TLPS-12-6 je to očekávané a RC to neodstraní. Pomůže volitelné zpožděné zapnutí. Stmívatelné G4 LED v rozměru do ~32 mm se prakticky nevyrábí.
 - **Okolí odporu měkne nebo mění barvu:** RC odpojit. Deska nejspíš pálí triak krátkými pulzy s velkým α nebo má trvale ztlumené světlo. Řešením je zdroj stmívatelný triakem.
 - **Po zapojení RC zlobí deska (tlačítka, motor):** RC odpojit.
