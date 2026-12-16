@@ -10,7 +10,7 @@ import uuid
 import pcbnew
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from layout import COLS, ROWS, PITCH, BOARD_W, BOARD_H, MOUNT_IN, NETS, PARTS, LINKS, TEXT_TOP, TEXT_BOTTOM  # noqa: E402
+from layout import COLS, ROWS, PITCH, BOARD_W, BOARD_H, MOUNT, NETS, PARTS, LINKS, TEXT_TOP, TEXT_BOTTOM  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FPDIR = "/usr/share/kicad/footprints"
@@ -56,13 +56,11 @@ def check():
                 continue
             if max(abs(c2 - c), abs(r2 - r)) < 2 and nets != nets2:
                 bad.append(f"{c},{r} {nets} je hned vedle {c2},{r2} {nets2}")
-    # rohy: hlava šroubu M3 (~Ø 6 mm) kolem montážní díry
+    # hlava šroubu M3 (~Ø 6 mm) kolem montážní díry
     for (c, r), nets in occ.items():
-        x, y = PITCH / 2 + c * PITCH, PITCH / 2 + r * PITCH
-        for mx in (MOUNT_IN, BOARD_W - MOUNT_IN):
-            for my in (MOUNT_IN, BOARD_H - MOUNT_IN):
-                if math.hypot(x - mx, y - my) < 3.0 + 0.9:
-                    bad.append(f"{c},{r} {nets} je pod hlavou šroubu")
+        for mc, mr in MOUNT:
+            if math.hypot(c - mc, r - mr) * PITCH < 3.0 + 0.9:
+                bad.append(f"{c},{r} {nets} je pod hlavou šroubu {mc},{mr}")
     return occ, bad
 
 
@@ -134,11 +132,10 @@ def main():
         board.Add(fp)
 
     # montážní díry
-    for i, (mx, my) in enumerate([(MOUNT_IN, MOUNT_IN), (BOARD_W - MOUNT_IN, MOUNT_IN),
-                                  (MOUNT_IN, BOARD_H - MOUNT_IN), (BOARD_W - MOUNT_IN, BOARD_H - MOUNT_IN)]):
+    for i, (c, r) in enumerate(MOUNT):
         fp = load_fp("MountingHole:MountingHole_3.2mm_M3")
         fp.SetReference(f"H{i+1}"); fp.Reference().SetVisible(False)
-        fp.SetPosition(vec(X0 + mx, Y0 + my))
+        fp.SetPosition(vec(*hole(c, r)))
         board.Add(fp)
 
     # díry univerzální desky (bez uzlu), kromě míst se součástkami a pod montážními dírami
@@ -151,7 +148,7 @@ def main():
             x, y = hole(c, r)
             if any(math.hypot(x - ux, y - uy) < 1.3 for ux, uy in used):
                 continue
-            if any(math.hypot(x - X0 - mx, y - Y0 - my) < 3.4 for mx in (MOUNT_IN, BOARD_W - MOUNT_IN) for my in (MOUNT_IN, BOARD_H - MOUNT_IN)):
+            if (c, r) in MOUNT:              # tady se vrtá Ø 3,2 mm, sousední plošky zůstanou
                 continue
             p = pcbnew.PAD(perf)
             p.SetAttribute(pcbnew.PAD_ATTRIB_PTH)
@@ -179,7 +176,7 @@ def main():
             s.SetLayer(pcbnew.B_Mask); s.SetWidth(mm(1.1))
             board.Add(s)
 
-    # popisky: čísla děr a uzly
+    # popisky: čísla děr kolem desky (jsou vidět jen v plánku plan-*.png) a uzly
     def text(s, x, y, layer, size=1.0, mirror=False, bold=False):
         t = pcbnew.PCB_TEXT(board)
         t.SetText(s); t.SetPosition(vec(x, y)); t.SetLayer(layer)
@@ -187,12 +184,12 @@ def main():
         t.SetMirrored(mirror)
         board.Add(t)
     for layer, mir in ((pcbnew.F_SilkS, False), (pcbnew.B_SilkS, True)):
-        for c in range(0, COLS, 5):
-            text(str(c), hole(c, 0)[0], Y0 + BOARD_H + 1.6, layer, 1.0, mir)
-            text(str(c), hole(c, 0)[0], Y0 - 1.6, layer, 1.0, mir)
-        for r in range(0, ROWS, 5):
-            text(str(r), X0 - 1.8, hole(0, r)[1], layer, 1.0, mir)
-            text(str(r), X0 + BOARD_W + 1.8, hole(0, r)[1], layer, 1.0, mir)
+        for c in range(COLS):
+            for y in (Y0 + BOARD_H + 1.6, Y0 - 1.6):
+                text(str(c), hole(c, 0)[0], y, layer, 1.0, mir, c % 5 == 0)
+        for r in range(ROWS):
+            for x in (X0 - 1.8, X0 + BOARD_W + 1.8):
+                text(str(r), x, hole(0, r)[1], layer, 1.0, mir, r % 5 == 0)
     for layer, mir, items in ((pcbnew.F_SilkS, False, TEXT_TOP), (pcbnew.B_SilkS, True, TEXT_BOTTOM)):
         for s, c, r, size in items:
             text(s, *hole(c, r), layer, size, mir, True)

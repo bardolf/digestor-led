@@ -9,11 +9,11 @@ g = 2.54;          // rozteč děr univerzální desky
 
 // --- deska (univerzální plošný spoj, nařezat po řadách děr) ---
 cols = 34;
-rows = 14;
+rows = 15;
 board_x = cols*g;  // 86,36 mm
-board_y = rows*g;  // 35,56 mm
+board_y = rows*g;  // 38,1 mm
 board_t = 1.5;
-hole_in = 3;       // střed montážní díry od okraje desky (vyvrtat Ø 3,2)
+mount   = [[1, 1], [32, 1], [1, 13], [32, 13]];   // montážní díry přímo v dírách rastru (převrtat na Ø 3,2)
 board_hole = 3.2;
 
 // --- krabička ---
@@ -44,11 +44,14 @@ nub_h = 2;         // výška zubu
 res    = [10, 22, 10];          // odpor 5 W (š × d × v), naměřeno
 res_z  = 10;                    // výška odporu nad deskou
 res_c  = [14, 19, 24, 29];      // sloupce odporů
-res_r  = 5.5;                   // střed odporu (vývody v řadách 0 a 11)
+res_r  = 6.5;                   // střed odporu (vývody v řadách 1 a 12)
 cap    = [6, 13, 12];           // odrušovač 100 nF X2, naměřeno
-cap_p  = [[5, 2], [8, 2], [5, 8], [8, 8]];   // středy kondenzátorů
+cap_p  = [[5, 3], [8, 3], [5, 9], [8, 9]];   // středy kondenzátorů
 term_r = [5, 9];                // středy svorkovnic X2 (N) a X1 (L′)
-rb_p   = [[10, 2], [11, 4]];    // těla R5 a R6 (nastojato)
+rb_p   = [[10, 3], [11, 5]];    // těla R5 a R6 (nastojato)
+// vývody a ohyby spojů zespodu (viz LINKS v layout.py), pro kontrolu se sloupky
+spoje  = [[1,4],[1,6],[3,6],[8,7],[3,7],[3,1],[5,1],[8,1],[10,1],[5,5],[8,5],[10,5],[11,5],[10,11],[5,11],[8,11],[14,11],[14,12],
+          [10,3],[11,3],[14,1],[19,1],[19,12],[24,12],[24,1],[29,1],[1,8],[1,10],[3,10],[3,14],[29,14],[29,12]];
 
 inner_x = board_x + clr + clr_left;
 inner_y = board_y + 2*clr;
@@ -66,8 +69,8 @@ $fn = 40;
 
 function hx(i) = bx + g/2 + i*g;          // střed díry č. i (od 0)
 function hy(j) = by + g/2 + j*g;
-function board_holes() = [for (x = [bx + hole_in, bx + board_x - hole_in], y = [by + hole_in, by + board_y - hole_in]) [x, y]];
-function cable_y() = [hy(3.5), hy(9.5)];  // kabely: z desky digestoře / do TLPS
+function board_holes() = [for (m = mount) [hx(m[0]), hy(m[1])]];
+function cable_y() = [hy(4.5), hy(9.5)];  // naproti svorkovnicím: kabely: z desky digestoře / do TLPS
 function lid_y() = [wall + boss_d/2, outer_y - wall - boss_d/2];
 function tab_y() = [outer_y/2 - 12, outer_y/2 + 12];
 lid_x = wall + boss_d/2;
@@ -157,7 +160,7 @@ module soucastky() {
     color("darkgoldenrod") deska();
     for (c = res_c) {
         color("white") translate([hx(c) - res[0]/2, hy(res_r) - res[1]/2, top + res_z]) cube(res);
-        color("silver") for (r = [0, 11]) translate([hx(c), hy(r), top]) cylinder(d = 0.8, h = res_z + res[2]/2);
+        color("silver") for (r = [1, 12]) translate([hx(c), hy(r), top]) cylinder(d = 0.8, h = res_z + res[2]/2);
     }
     for (p = cap_p)
         color("gold") translate([hx(p[0]) - cap[0]/2, hy(p[1]) - cap[1]/2, top]) cube(cap);
@@ -165,6 +168,8 @@ module soucastky() {
         color("tan") translate([hx(p[0]), hy(p[1]), top + 1]) cylinder(d = 2.5, h = 8);
     for (r = term_r)
         color("seagreen") translate([bx - 0.8, hy(r) - 5.1, top]) cube([8.4, 10.2, 14]);
+    // spoje zespodu: pájený bod Ø 3 mm, 3 mm pod desku
+    for (s = spoje) color("silver") translate([hx(s[0]), hy(s[1]), board_z - 3]) cylinder(d = 3, h = 3);
     // hlavy šroubů desky
     for (p = board_holes()) color("gray") translate([p[0], p[1], top]) cylinder(d = 6, h = 2.4);
 }

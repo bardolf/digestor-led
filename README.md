@@ -38,49 +38,49 @@ Interaktivní simulace bez RC členu a s ním: [`rc-triak.html`](rc-triak.html),
 | deska | **RADEMACHER UP830EP**, 160 × 100 mm, cuprextit, oddělené body 2,54 mm, díry 1 mm | [GME 661-054](https://www.gme.cz/v/1508180/rademacher-up830ep-univerzalni-spoj-160x100mm) | 1 |
 | šrouby | samořezné 3 × 8 mm (deska, hlava do Ø 6 mm) a 3 × 10 mm (víko) | | 4 + 2 |
 
-Místo UP830EP poslouží každá deska s **oddělenými** body 2,54 mm a aspoň 34 × 14 dírami. Desky s pásky nebo propojenými skupinami děr se na 230 V nehodí.
+Místo UP830EP poslouží každá deska s **oddělenými** body 2,54 mm a aspoň 34 × 15 dírami. Desky s pásky nebo propojenými skupinami děr se na 230 V nehodí.
 
 ## Deska
 
-34 × 14 děr (86,4 × 35,6 mm). Zleva svorky, kondenzátory, vybíjecí odpory a výkonové odpory 10 mm nad deskou.
+34 × 15 děr (86,4 × 38,1 mm). Zleva svorky, kondenzátory, vybíjecí odpory a výkonové odpory 10 mm nad deskou.
 
 ![Osazená deska](kicad/render-3d.png)
 
+Díry se číslují (sloupec, řada) od nuly, (0, 0) je vlevo dole při pohledu shora. Černé kruhy jsou čtyři díry pro šrouby: vrtají se přímo do děr **(1, 1), (32, 1), (1, 13) a (32, 13)**.
+
 **Shora**, strana součástek:
 
-![Deska shora](kicad/render-shora.png)
+![Plánek shora s čísly děr](kicad/plan-shora.png)
 
-**Zespodu**, strana pájení, tak jak desku držíš při pájení. Žluté čáry jsou spoje. Nekříží se, takže stačí ohnuté vývody a holý drát:
+**Zespodu**, strana pájení, zrcadlově, tak jak desku držíš při pájení. Silné čáry jsou spoje. Nekříží se, takže stačí ohnuté vývody a holý drát:
 
-![Deska zespodu](kicad/render-zespodu.png)
-
-Díry se číslují (sloupec, řada) od nuly, (0, 0) je vlevo dole při pohledu shora.
+![Plánek zespodu s čísly děr](kicad/plan-zespodu.png)
 
 | Součástka | Díry |
 |---|---|
 | X2 (N) | (1, 4) a (1, 6) |
 | X1 (L′) | (1, 8) a (1, 10) |
-| C1, C2 | (5, 0)–(5, 4) a (8, 0)–(8, 4) |
-| C3, C4 | (5, 6)–(5, 10) a (8, 6)–(8, 10) |
-| R5 nastojato | (10, 0)–(10, 2) |
-| R6 nastojato | (11, 2)–(11, 4) |
-| R1, R2, R3, R4 | sloupce 14, 19, 24, 29, vždy řady 0 a 11 |
+| C1, C2 | (5, 1)–(5, 5) a (8, 1)–(8, 5) |
+| C3, C4 | (5, 7)–(5, 11) a (8, 7)–(8, 11) |
+| R5 nastojato | (10, 1)–(10, 3) |
+| R6 nastojato | (11, 3)–(11, 5) |
+| R1, R2, R3, R4 | sloupce 14, 19, 24, 29, vždy řady 1 a 12 |
 
 | Uzel | Spoje zespodu |
 |---|---|
-| N | (1, 4)–(1, 6)–(8, 6); (3, 6)–(3, 0)–(10, 0) |
-| M | (5, 4)–(11, 4); (10, 4)–(10, 10); (5, 10)–(14, 10)–(14, 11) |
-| L′ | (1, 8)–(1, 10)–(3, 10)–(3, 13)–(29, 13)–(29, 11) |
-| mezi odpory | (14, 0)–(19, 0); (19, 11)–(24, 11); (24, 0)–(29, 0); (10, 2)–(11, 2) |
+| N | (1, 4)–(1, 6)–(3, 6); (8, 7)–(3, 7)–(3, 1)–(10, 1) |
+| M | (5, 5)–(11, 5); (10, 5)–(10, 11); (5, 11)–(14, 11)–(14, 12) |
+| L′ | (1, 8)–(1, 10)–(3, 10)–(3, 14)–(29, 14)–(29, 12) |
+| mezi odpory | (14, 1)–(19, 1); (19, 12)–(24, 12); (24, 1)–(29, 1); (10, 3)–(11, 3) |
 
 ### Postup
 
-1. Desku nařezat na 34 × 14 děr. V rozích vyvrtat Ø 3,2 mm, 3 mm od okrajů, a vyzkoušet v krabičce.
+1. Desku nařezat na 34 × 15 děr. Díry (1, 1), (32, 1), (1, 13) a (32, 13) převrtat na Ø 3,2 mm a desku vyzkoušet v krabičce.
 2. Zapájet svorkovnice otvory pro vodiče ven z desky. Kdyby vývody nešly do děr, převrtat je na 1,3 mm.
 3. Mezi svorkami N a L′ odloupnout prázdné plošky (1, 7) a (2, 7), třeba zahřátím páječkou. Je tam plných 230 V.
 4. Zapájet kondenzátory a vybíjecí odpory, vývody ohnout podle obrázku zespodu a spojit.
 5. Odporům R1–R4 ohnout vývody na rozteč 27,9 mm (11 děr). Při pájení je podložit 10mm proužkem a ten pak vytáhnout.
-6. Propojit řetěz odporů a nakonec drát L′ po řadě 13.
+6. Propojit řetěz odporů a nakonec drát L′ po řadě 14.
 7. **Změřit ohmmetrem:** X1 → M asi 400 Ω, M → X2 asi 940 kΩ, X1 → X2 asi 940 kΩ. Nikde zkrat. Údaj v MΩ se chvíli ustaluje, měřák nabíjí kondenzátory.
 8. Po vyzkoušení očistit tavidlo a stranu pájení přelakovat izolačním lakem na plošné spoje. V digestoři je mastno a vlhko.
 
@@ -88,7 +88,7 @@ Projekt pro KiCad 10 je ve složce [`kicad/`](kicad/): schéma a deska `rc-clen`
 
 ## Krabička
 
-Zvenku **103 × 44 × 42 mm** včetně víka, z PETG. Soubory pro tisk: [`krabicka-telo.stl`](krabicka/krabicka-telo.stl) a [`krabicka-viko.stl`](krabicka/krabicka-viko.stl), parametrický model [`krabicka.scad`](krabicka/krabicka.scad).
+Zvenku **103 × 47 × 42 mm** včetně víka, z PETG. Soubory pro tisk: [`krabicka-telo.stl`](krabicka/krabicka-telo.stl) a [`krabicka-viko.stl`](krabicka/krabicka-viko.stl), parametrický model [`krabicka.scad`](krabicka/krabicka.scad).
 
 - **Tisk:** tělo dnem dolů, víko vnější plochou dolů, bez podpěr, 3–4 perimetry, výplň asi 25 %.
 - **Deska** se spustí shora na čtyři sloupky a přišroubuje šrouby 3 × 8 mm.
@@ -96,7 +96,7 @@ Zvenku **103 × 44 × 42 mm** včetně víka, z PETG. Soubory pro tisk: [`krabic
 - **Víko** se na straně odporů zasune jazýčky do štěrbin ve stěně, u kabelů ho drží dva šrouby 3 × 10 mm.
 - **Větrání** je ve víku nad odpory a ve stěnách kolem nich, nezakrývat.
 
-Odpory mají k delším stěnám 6 a 11 mm, k víku 10 mm.
+Odpory mají k delším stěnám 9 a 11 mm, k víku 10 mm.
 
 ## Montáž do digestoře
 
