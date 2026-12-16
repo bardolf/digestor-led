@@ -10,7 +10,7 @@ import uuid
 import pcbnew
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from layout import COLS, ROWS, PITCH, BOARD_W, BOARD_H, MOUNT_IN, NETS, PARTS, LINKS  # noqa: E402
+from layout import COLS, ROWS, PITCH, BOARD_W, BOARD_H, MOUNT_IN, NETS, PARTS, LINKS, TEXT_TOP, TEXT_BOTTOM  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FPDIR = "/usr/share/kicad/footprints"
@@ -72,6 +72,7 @@ def load_fp(fullname):
     fp = pcbnew.FootprintLoad(os.path.join(FPDIR, lib + ".pretty"), name)
     if fp is None:
         raise SystemExit(f"footprint nenalezen: {fullname}")
+    fp.SetFPID(pcbnew.LIB_ID(lib, name))
     return fp
 
 
@@ -103,7 +104,7 @@ def main():
     board = pcbnew.BOARD()
     nets = {}
     for name in NETS:
-        n = pcbnew.NETINFO_ITEM(board, name)
+        n = pcbnew.NETINFO_ITEM(board, "/" + name)      # lokální jména ve schématu mají předponu /
         board.Add(n)
         nets[name] = n
 
@@ -129,7 +130,7 @@ def main():
         for pad in fp.Pads():
             pad.SetNet(nets[p1[2] if pad.GetNumber() == "1" else p2[2]])
             pp = pad.GetPosition(); used.append((pcbnew.ToMM(pp.x), pcbnew.ToMM(pp.y)))
-        fp.Value().SetVisible(False)
+        fp.Value().SetVisible(False); fp.Reference().SetVisible(False)   # popisky viz TEXT_*
         board.Add(fp)
 
     # montážní díry
@@ -160,16 +161,23 @@ def main():
             p.SetLayerSet(pcbnew.PAD.PTHMask())
             p.SetNumber("")
             p.SetPosition(vec(x, y))
+            if (c, r) in occ:                # ploška, přes kterou vede spoj, patří do jeho uzlu
+                p.SetNet(nets[next(iter(occ[(c, r)]))])
             perf.Add(p)
     board.Add(perf)
 
-    # spoje po spodní straně
+    # spoje po spodní straně; otvor v masce nad spojem, aby byl v 3D pohledu vidět jako holý drát
     for net, pts in LINKS:
         for a, b in zip(pts, pts[1:]):
             t = pcbnew.PCB_TRACK(board)
             t.SetStart(vec(*hole(*a))); t.SetEnd(vec(*hole(*b)))
-            t.SetWidth(mm(0.8)); t.SetLayer(pcbnew.B_Cu); t.SetNet(nets[net])
+            t.SetWidth(mm(1.0)); t.SetLayer(pcbnew.B_Cu); t.SetNet(nets[net])
             board.Add(t)
+            s = pcbnew.PCB_SHAPE(board)
+            s.SetShape(pcbnew.SHAPE_T_SEGMENT)
+            s.SetStart(vec(*hole(*a))); s.SetEnd(vec(*hole(*b)))
+            s.SetLayer(pcbnew.B_Mask); s.SetWidth(mm(1.1))
+            board.Add(s)
 
     # popisky: čísla děr a uzly
     def text(s, x, y, layer, size=1.0, mirror=False, bold=False):
@@ -185,21 +193,16 @@ def main():
         for r in range(0, ROWS, 5):
             text(str(r), X0 - 1.8, hole(0, r)[1], layer, 1.0, mir)
             text(str(r), X0 + BOARD_W + 1.8, hole(0, r)[1], layer, 1.0, mir)
-    # názvy uzlů u spojů na spodní straně
-    for net, pts in LINKS:
-        if len(pts) < 2:
-            continue
-        (c0, r0), (c1, r1) = max(zip(pts, pts[1:]), key=lambda s: abs(s[1][0] - s[0][0]) + abs(s[1][1] - s[0][1]))
-        x, y = hole((c0 + c1) / 2, (r0 + r1) / 2)
-        off = (1.6, 0) if c0 == c1 else (0, -1.4)
-        text(net, x + off[0], y + off[1], pcbnew.B_SilkS, 1.1, True, True)
+    for layer, mir, items in ((pcbnew.F_SilkS, False, TEXT_TOP), (pcbnew.B_SilkS, True, TEXT_BOTTOM)):
+        for s, c, r, size in items:
+            text(s, *hole(c, r), layer, size, mir, True)
 
     out = os.path.join(HERE, "rc-clen.kicad_pcb")
     board.SetFileName(out)
     pcbnew.SaveBoard(out, board)
     # zvednutí 3D modelů výkonových odporů (přes API se offset neuloží spolehlivě)
     txt = open(out, encoding="utf-8").read()
-    key = 'Resistor_THT.3dshapes/R_Axial_Power_L25.0mm_W9.0mm_P30.48mm.step"\n\t\t\t(offset\n\t\t\t\t(xyz 0 0 0)'
+    key = 'Resistor_THT.3dshapes/R_Axial_Power_L25.0mm_W9.0mm_P27.94mm.step"\n\t\t\t(offset\n\t\t\t\t(xyz 0 0 0)'
     n = txt.count(key)
     txt = txt.replace(key, key.replace("(xyz 0 0 0)", f"(xyz 0 0 {RES_LIFT:g})"))
     open(out, "w", encoding="utf-8").write(txt)

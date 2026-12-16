@@ -3,6 +3,212 @@
 (paper "A4")
 (title_block (title "RC člen pro TLPS-12-6") (company "digestor-led"))
 (lib_symbols
+(symbol "Connector:Screw_Terminal_01x02"
+		(pin_names
+			(offset 1.016)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "J"
+			(at 0 2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Screw_Terminal_01x02"
+			(at 0 -5.08 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Generic screw terminal, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "screw terminal"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "TerminalBlock*:*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "Screw_Terminal_01x02_1_1"
+			(rectangle
+				(start -1.27 1.27)
+				(end 1.27 -3.81)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+			(polyline
+				(pts
+					(xy -0.5334 0.3302) (xy 0.3302 -0.508)
+				)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -0.5334 -2.2098) (xy 0.3302 -3.048)
+				)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -0.3556 0.508) (xy 0.508 -0.3302)
+				)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -0.3556 -2.032) (xy 0.508 -2.8702)
+				)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(circle
+				(center 0 0)
+				(radius 0.635)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(circle
+				(center 0 -2.54)
+				(radius 0.635)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(pin passive line
+				(at -5.08 0 0)
+				(length 3.81)
+				(name "Pin_1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -5.08 -2.54 0)
+				(length 3.81)
+				(name "Pin_2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
 (symbol "Device:R"
 		(pin_numbers
 			(hide yes)
@@ -298,268 +504,11 @@
 		)
 		(embedded_fonts no)
 	)
-(symbol "Connector:Screw_Terminal_01x02"
-		(pin_names
-			(offset 1.016)
-			(hide yes)
-		)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(duplicate_pin_numbers_are_jumpers no)
-		(property "Reference" "J"
-			(at 0 2.54 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "Screw_Terminal_01x02"
-			(at 0 -5.08 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 0 0 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Generic screw terminal, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
-			(at 0 0 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "ki_keywords" "screw terminal"
-			(at 0 0 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "ki_fp_filters" "TerminalBlock*:*"
-			(at 0 0 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(symbol "Screw_Terminal_01x02_1_1"
-			(rectangle
-				(start -1.27 1.27)
-				(end 1.27 -3.81)
-				(stroke
-					(width 0.254)
-					(type default)
-				)
-				(fill
-					(type background)
-				)
-			)
-			(polyline
-				(pts
-					(xy -0.5334 0.3302) (xy 0.3302 -0.508)
-				)
-				(stroke
-					(width 0.1524)
-					(type default)
-				)
-				(fill
-					(type none)
-				)
-			)
-			(polyline
-				(pts
-					(xy -0.5334 -2.2098) (xy 0.3302 -3.048)
-				)
-				(stroke
-					(width 0.1524)
-					(type default)
-				)
-				(fill
-					(type none)
-				)
-			)
-			(polyline
-				(pts
-					(xy -0.3556 0.508) (xy 0.508 -0.3302)
-				)
-				(stroke
-					(width 0.1524)
-					(type default)
-				)
-				(fill
-					(type none)
-				)
-			)
-			(polyline
-				(pts
-					(xy -0.3556 -2.032) (xy 0.508 -2.8702)
-				)
-				(stroke
-					(width 0.1524)
-					(type default)
-				)
-				(fill
-					(type none)
-				)
-			)
-			(circle
-				(center 0 0)
-				(radius 0.635)
-				(stroke
-					(width 0.1524)
-					(type default)
-				)
-				(fill
-					(type none)
-				)
-			)
-			(circle
-				(center 0 -2.54)
-				(radius 0.635)
-				(stroke
-					(width 0.1524)
-					(type default)
-				)
-				(fill
-					(type none)
-				)
-			)
-			(pin passive line
-				(at -5.08 0 0)
-				(length 3.81)
-				(name "Pin_1"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "1"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin passive line
-				(at -5.08 -2.54 0)
-				(length 3.81)
-				(name "Pin_2"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "2"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-		)
-		(embedded_fonts no)
-	)
 )
-(junction (at 68.58 38.1) (diameter 0) (color 0 0 0 0) (uuid "ca13a4ea-2b75-5554-85cb-54cf057330c0"))
-(junction (at 93.98 86.36) (diameter 0) (color 0 0 0 0) (uuid "6b0a61c9-b248-50d5-a187-5bf4dd10a75e"))
-(junction (at 106.68 86.36) (diameter 0) (color 0 0 0 0) (uuid "b5ff1e26-e3b5-5ab0-a310-10189ae10d37"))
-(junction (at 119.38 86.36) (diameter 0) (color 0 0 0 0) (uuid "3263308b-2fa1-5d7b-b49c-a9a4b340d5e5"))
-(junction (at 81.28 106.68) (diameter 0) (color 0 0 0 0) (uuid "06906f0f-f171-5be8-a4ee-8a1eca5be0cd"))
-(junction (at 93.98 106.68) (diameter 0) (color 0 0 0 0) (uuid "695d88f7-84a8-5271-891f-b899e712e4ef"))
-(junction (at 106.68 106.68) (diameter 0) (color 0 0 0 0) (uuid "4964ffab-5a2e-515c-b3d5-2285ea7038a2"))
-(junction (at 119.38 106.68) (diameter 0) (color 0 0 0 0) (uuid "c42c5c7a-4bfb-5205-b52d-39eed057b29f"))
-(junction (at 68.58 114.3) (diameter 0) (color 0 0 0 0) (uuid "86c6306c-8573-574f-95e5-b5604f79bde1"))
-(wire (pts (xy 60.96 38.1) (xy 68.58 38.1)) (stroke (width 0) (type default)) (uuid "c167825a-985e-5427-83d0-551596729601"))
-(wire (pts (xy 60.96 40.64) (xy 68.58 40.64)) (stroke (width 0) (type default)) (uuid "4c8dc147-0490-5c15-b8ca-36c02aee80cf"))
-(wire (pts (xy 68.58 38.1) (xy 68.58 40.64)) (stroke (width 0) (type default)) (uuid "edfcda4c-7aee-5c2d-8138-da8162d9c96f"))
-(wire (pts (xy 68.58 38.1) (xy 119.38 38.1)) (stroke (width 0) (type default)) (uuid "45ec2031-659c-5f44-b237-132e74c575d5"))
-(wire (pts (xy 119.38 38.1) (xy 119.38 41.91)) (stroke (width 0) (type default)) (uuid "70cfbcb2-6a00-5ab4-9462-a472c9b1320f"))
-(wire (pts (xy 119.38 49.53) (xy 119.38 52.07)) (stroke (width 0) (type default)) (uuid "24a63c0a-dffa-581f-8dbd-b254957538e1"))
-(wire (pts (xy 119.38 59.69) (xy 119.38 62.23)) (stroke (width 0) (type default)) (uuid "f513db1e-414e-5047-a0a3-7faf5583eff2"))
-(wire (pts (xy 119.38 69.85) (xy 119.38 72.39)) (stroke (width 0) (type default)) (uuid "3ce74bd0-d49b-5308-bd93-e570beb57af7"))
-(wire (pts (xy 119.38 80.01) (xy 119.38 86.36)) (stroke (width 0) (type default)) (uuid "4ddb963b-f618-55e1-a8e2-7f3910dc3b79"))
-(wire (pts (xy 81.28 86.36) (xy 137.16 86.36)) (stroke (width 0) (type default)) (uuid "ecd69b59-e82b-523f-8015-4fa199cadde5"))
-(wire (pts (xy 81.28 86.36) (xy 81.28 92.71)) (stroke (width 0) (type default)) (uuid "c82534a4-9f3a-5f3a-bb78-6125ec3d46d4"))
-(wire (pts (xy 81.28 100.33) (xy 81.28 106.68)) (stroke (width 0) (type default)) (uuid "72a219a9-293c-5deb-8929-4946d83f2ed4"))
-(wire (pts (xy 93.98 86.36) (xy 93.98 92.71)) (stroke (width 0) (type default)) (uuid "c87cfc32-1d35-56c2-8dd9-664935af37d1"))
-(wire (pts (xy 93.98 100.33) (xy 93.98 106.68)) (stroke (width 0) (type default)) (uuid "c8f1171f-2865-50c9-bb66-f9233d580d6d"))
-(wire (pts (xy 106.68 86.36) (xy 106.68 92.71)) (stroke (width 0) (type default)) (uuid "1bef5363-2484-5a1e-a4e7-87f301106eb7"))
-(wire (pts (xy 106.68 100.33) (xy 106.68 106.68)) (stroke (width 0) (type default)) (uuid "d3a4f5ab-8c4f-5c7e-bc4f-d8425277272b"))
-(wire (pts (xy 119.38 86.36) (xy 119.38 92.71)) (stroke (width 0) (type default)) (uuid "980f78a6-217d-545b-a752-5d79032533e1"))
-(wire (pts (xy 119.38 100.33) (xy 119.38 106.68)) (stroke (width 0) (type default)) (uuid "2d87915b-d5a0-5c54-8bb3-786218d49a8b"))
-(wire (pts (xy 137.16 86.36) (xy 137.16 87.63)) (stroke (width 0) (type default)) (uuid "6b65f435-f8c7-542e-a183-c38473521259"))
-(wire (pts (xy 137.16 95.25) (xy 137.16 97.79)) (stroke (width 0) (type default)) (uuid "56385188-b8c9-5e85-a173-17e0b39629c6"))
-(wire (pts (xy 137.16 105.41) (xy 137.16 106.68)) (stroke (width 0) (type default)) (uuid "218d0e5a-0156-51ef-86e2-37b226a33b42"))
-(wire (pts (xy 68.58 106.68) (xy 137.16 106.68)) (stroke (width 0) (type default)) (uuid "cfaeeea2-9738-5b18-832a-b220aae00040"))
-(wire (pts (xy 68.58 106.68) (xy 68.58 114.3)) (stroke (width 0) (type default)) (uuid "109b6ad7-6ace-5703-b72d-04e5fcce6769"))
-(wire (pts (xy 60.96 114.3) (xy 68.58 114.3)) (stroke (width 0) (type default)) (uuid "46890130-74a5-52b9-987c-904094ccd5ca"))
-(wire (pts (xy 60.96 116.84) (xy 68.58 116.84)) (stroke (width 0) (type default)) (uuid "2ef252a6-c16f-5296-aa89-ac701b803bab"))
-(wire (pts (xy 68.58 114.3) (xy 68.58 116.84)) (stroke (width 0) (type default)) (uuid "6b9fbc83-9462-58f6-8820-66024b61d5bb"))
-(label "L'" (at 73.66 38.1 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "abdcf1e5-8daa-5fe8-8dac-b4cc97ea97bf"))
-(label "M" (at 127 86.36 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "4f9403c3-5863-5cc6-81be-e2bf5524cccf"))
-(label "RB" (at 137.16 96.52 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "6c59d573-6fca-537b-9cd1-31aa5bbbff11"))
-(label "N" (at 73.66 106.68 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "4ea4f40a-90ee-5947-b629-58497e0a3fa8"))
-(label "R34" (at 119.38 50.8 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "a04fadcd-0eb5-5b7f-9927-14a740e8523c"))
-(label "R23" (at 119.38 60.96 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "21f223e4-1f03-56f4-a35a-92910e103042"))
-(label "R12" (at 119.38 71.12 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "150dfc44-49dd-5d09-b64b-82d5976ef92d"))
-(text "1: L′ z desky digestoře (za triakem)" (exclude_from_sim no) (at 25.4 34.29 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "0c5996b1-af2f-5e24-b6ff-650900630239"))
-(text "2: L zdroje TLPS-12-6" (exclude_from_sim no) (at 25.4 43.18 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "e20be5ea-e370-515d-bb0a-184bfa787521"))
-(text "1: N z desky digestoře" (exclude_from_sim no) (at 25.4 110.49 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "f1794135-ea2f-5327-9ea4-a1d4bdd729ac"))
-(text "2: N zdroje TLPS-12-6" (exclude_from_sim no) (at 25.4 119.38 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "837806a3-01c4-5986-940b-cf0388e95d80"))
-(text "RC člen paralelně ke vstupu zdroje TLPS-12-6 (digestoř Amica OKC 951S)" (exclude_from_sim no) (at 25.4 15.24 0) (effects (font (size 2.0 2.0)) (justify left bottom)) (uuid "01696214-01c3-5d9f-9d58-64a5d6136284"))
-(text "R1–R4: 100 Ω 5 W cementové v sérii, 10 mm nad deskou. Ztráta ~2 W celkem, ~0,5 W na kus." (exclude_from_sim no) (at 25.4 20.32 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "b449aed6-bf1b-51e5-b93d-a02f88804ecc"))
-(text "C1–C4: odrušovač 0,1 µF X2 275 V~ (400 nF), musí být ~4× víc než snubber desky (~100 nF)." (exclude_from_sim no) (at 25.4 22.86 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "94027c7e-129d-546e-b151-c48b9ba7802a"))
-(text "R5, R6: vybíjecí 2× 470 kΩ 0,6 W (každý snese ~250 V), vybijí C pod 34 V za ~1 s." (exclude_from_sim no) (at 25.4 25.4 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "90c1a65a-ec7f-59a5-9e8e-b527df6c9a01"))
-(text "Pozor: celé zapojení je na 230 V." (exclude_from_sim no) (at 25.4 27.94 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "2c5c1f43-1cb1-55fb-a0b7-f774e182663b"))
 (symbol (lib_id "Connector:Screw_Terminal_01x02") (at 55.88 38.1 0) (mirror y) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no)
   (uuid "2ad26d9e-fe6d-5c3a-81e8-aeaa039b9688")
   (property "Reference" "X1" (at 50.8 36.83 0) (effects (font (size 1.27 1.27)) (justify right)))
-  (property "Value" "L′" (at 50.8 39.37 0) (effects (font (size 1.27 1.27)) (justify right)))
+  (property "Value" "L'" (at 50.8 39.37 0) (effects (font (size 1.27 1.27)) (justify right)))
   (property "Footprint" "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal" (at 55.88 38.1 0) (effects (font (size 1.27 1.27)) (hide yes)))
   (property "Datasheet" "" (at 55.88 38.1 0) (effects (font (size 1.27 1.27)) (hide yes)))
   (pin "1" (uuid "82b904af-79ae-50d0-b92b-d837ded63e3e")) (pin "2" (uuid "7c189155-3afc-5226-8e7b-b41e55d23ffc"))
@@ -572,38 +521,54 @@
   (property "Datasheet" "" (at 55.88 114.3 0) (effects (font (size 1.27 1.27)) (hide yes)))
   (pin "1" (uuid "be4d743e-bb63-5508-9277-61ee82e78875")) (pin "2" (uuid "1724d9e2-d01c-5858-baa1-b22a6f926b70"))
   (instances (project "rc-clen" (path "/f4c05a88-a7fa-56f3-9cd6-8d8b7b878ef6" (reference "X2") (unit 1)))))
-(symbol (lib_id "Device:R") (at 119.38 45.72 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no)
+(text "1: L′ z desky digestoře (za triakem)" (exclude_from_sim no) (at 25.4 34.29 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "0c5996b1-af2f-5e24-b6ff-650900630239"))
+(text "2: L zdroje TLPS-12-6" (exclude_from_sim no) (at 25.4 44.45 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "d5c6da13-d661-5c19-bc00-0ff021acfb75"))
+(text "1: N z desky digestoře" (exclude_from_sim no) (at 25.4 110.49 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "f1794135-ea2f-5327-9ea4-a1d4bdd729ac"))
+(text "2: N zdroje TLPS-12-6" (exclude_from_sim no) (at 25.4 120.65 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "140024c1-5d86-5431-a119-6f93eabb90f5"))
+(wire (pts (xy 60.96 38.1) (xy 68.58 38.1)) (stroke (width 0) (type default)) (uuid "c167825a-985e-5427-83d0-551596729601"))
+(wire (pts (xy 60.96 40.64) (xy 68.58 40.64)) (stroke (width 0) (type default)) (uuid "4c8dc147-0490-5c15-b8ca-36c02aee80cf"))
+(wire (pts (xy 68.58 38.1) (xy 68.58 40.64)) (stroke (width 0) (type default)) (uuid "edfcda4c-7aee-5c2d-8138-da8162d9c96f"))
+(wire (pts (xy 68.58 38.1) (xy 127 38.1)) (stroke (width 0) (type default)) (uuid "0e77f353-e4dd-595e-8043-c2ece17f524e"))
+(junction (at 68.58 38.1) (diameter 0) (color 0 0 0 0) (uuid "ca13a4ea-2b75-5554-85cb-54cf057330c0"))
+(label "L'" (at 73.66 38.1 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "abdcf1e5-8daa-5fe8-8dac-b4cc97ea97bf"))
+(symbol (lib_id "Device:R") (at 127 45.72 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no)
   (uuid "fdb70b0d-84da-5420-9371-810215ff45f8")
-  (property "Reference" "R4" (at 123.19 44.45 0) (effects (font (size 1.27 1.27)) (justify left)))
-  (property "Value" "100R 5W" (at 123.19 46.99 0) (effects (font (size 1.27 1.27)) (justify left)))
-  (property "Footprint" "Resistor_THT:R_Axial_Power_L25.0mm_W9.0mm_P30.48mm" (at 119.38 45.72 0) (effects (font (size 1.27 1.27)) (hide yes)))
-  (property "Datasheet" "" (at 119.38 45.72 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "Reference" "R4" (at 130.81 44.45 0) (effects (font (size 1.27 1.27)) (justify left)))
+  (property "Value" "100R 5W" (at 130.81 46.99 0) (effects (font (size 1.27 1.27)) (justify left)))
+  (property "Footprint" "Resistor_THT:R_Axial_Power_L25.0mm_W9.0mm_P27.94mm" (at 127 45.72 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "Datasheet" "" (at 127 45.72 0) (effects (font (size 1.27 1.27)) (hide yes)))
   (pin "1" (uuid "a519ddc3-1ecb-5589-8f04-0da9b3f52db8")) (pin "2" (uuid "55e60a21-2f0a-52c8-8b3f-c8ae06164c96"))
   (instances (project "rc-clen" (path "/f4c05a88-a7fa-56f3-9cd6-8d8b7b878ef6" (reference "R4") (unit 1)))))
-(symbol (lib_id "Device:R") (at 119.38 55.88 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no)
+(symbol (lib_id "Device:R") (at 127 55.88 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no)
   (uuid "1599242a-d94d-5297-87f9-2bbcae9f64bb")
-  (property "Reference" "R3" (at 123.19 54.61 0) (effects (font (size 1.27 1.27)) (justify left)))
-  (property "Value" "100R 5W" (at 123.19 57.15 0) (effects (font (size 1.27 1.27)) (justify left)))
-  (property "Footprint" "Resistor_THT:R_Axial_Power_L25.0mm_W9.0mm_P30.48mm" (at 119.38 55.88 0) (effects (font (size 1.27 1.27)) (hide yes)))
-  (property "Datasheet" "" (at 119.38 55.88 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "Reference" "R3" (at 130.81 54.61 0) (effects (font (size 1.27 1.27)) (justify left)))
+  (property "Value" "100R 5W" (at 130.81 57.15 0) (effects (font (size 1.27 1.27)) (justify left)))
+  (property "Footprint" "Resistor_THT:R_Axial_Power_L25.0mm_W9.0mm_P27.94mm" (at 127 55.88 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "Datasheet" "" (at 127 55.88 0) (effects (font (size 1.27 1.27)) (hide yes)))
   (pin "1" (uuid "0354c0e8-d514-5e5f-a996-001b3f9aa573")) (pin "2" (uuid "4836e07e-76e5-5017-a58d-d5bd0b83fdeb"))
   (instances (project "rc-clen" (path "/f4c05a88-a7fa-56f3-9cd6-8d8b7b878ef6" (reference "R3") (unit 1)))))
-(symbol (lib_id "Device:R") (at 119.38 66.04 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no)
+(wire (pts (xy 127 49.53) (xy 127 52.07)) (stroke (width 0) (type default)) (uuid "f3a69c8c-e995-59d5-b06e-0264444ea185"))
+(symbol (lib_id "Device:R") (at 127 66.04 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no)
   (uuid "0b261249-4816-5347-870e-17c4b4ac6f42")
-  (property "Reference" "R2" (at 123.19 64.77 0) (effects (font (size 1.27 1.27)) (justify left)))
-  (property "Value" "100R 5W" (at 123.19 67.31 0) (effects (font (size 1.27 1.27)) (justify left)))
-  (property "Footprint" "Resistor_THT:R_Axial_Power_L25.0mm_W9.0mm_P30.48mm" (at 119.38 66.04 0) (effects (font (size 1.27 1.27)) (hide yes)))
-  (property "Datasheet" "" (at 119.38 66.04 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "Reference" "R2" (at 130.81 64.77 0) (effects (font (size 1.27 1.27)) (justify left)))
+  (property "Value" "100R 5W" (at 130.81 67.31 0) (effects (font (size 1.27 1.27)) (justify left)))
+  (property "Footprint" "Resistor_THT:R_Axial_Power_L25.0mm_W9.0mm_P27.94mm" (at 127 66.04 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "Datasheet" "" (at 127 66.04 0) (effects (font (size 1.27 1.27)) (hide yes)))
   (pin "1" (uuid "9c10a304-0fc3-5277-80ff-733d10ef9048")) (pin "2" (uuid "44721f96-d442-586f-9ffa-8ff6ef5108bc"))
   (instances (project "rc-clen" (path "/f4c05a88-a7fa-56f3-9cd6-8d8b7b878ef6" (reference "R2") (unit 1)))))
-(symbol (lib_id "Device:R") (at 119.38 76.2 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no)
+(wire (pts (xy 127 59.69) (xy 127 62.23)) (stroke (width 0) (type default)) (uuid "bf4f1755-4bb5-514f-a5bd-4d548ac33952"))
+(symbol (lib_id "Device:R") (at 127 76.2 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no)
   (uuid "65218a73-bd08-5be5-8afe-1722586b3b6c")
-  (property "Reference" "R1" (at 123.19 74.93 0) (effects (font (size 1.27 1.27)) (justify left)))
-  (property "Value" "100R 5W" (at 123.19 77.47 0) (effects (font (size 1.27 1.27)) (justify left)))
-  (property "Footprint" "Resistor_THT:R_Axial_Power_L25.0mm_W9.0mm_P30.48mm" (at 119.38 76.2 0) (effects (font (size 1.27 1.27)) (hide yes)))
-  (property "Datasheet" "" (at 119.38 76.2 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "Reference" "R1" (at 130.81 74.93 0) (effects (font (size 1.27 1.27)) (justify left)))
+  (property "Value" "100R 5W" (at 130.81 77.47 0) (effects (font (size 1.27 1.27)) (justify left)))
+  (property "Footprint" "Resistor_THT:R_Axial_Power_L25.0mm_W9.0mm_P27.94mm" (at 127 76.2 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "Datasheet" "" (at 127 76.2 0) (effects (font (size 1.27 1.27)) (hide yes)))
   (pin "1" (uuid "a0c65c03-c830-5a82-a558-0408fa4595dd")) (pin "2" (uuid "5193a009-d515-58a1-af44-cd401205f9f5"))
   (instances (project "rc-clen" (path "/f4c05a88-a7fa-56f3-9cd6-8d8b7b878ef6" (reference "R1") (unit 1)))))
+(wire (pts (xy 127 69.85) (xy 127 72.39)) (stroke (width 0) (type default)) (uuid "94b84b59-4d41-58a8-aead-1dca0bd5c307"))
+(wire (pts (xy 127 38.1) (xy 127 41.91)) (stroke (width 0) (type default)) (uuid "ceb75348-475f-5709-bfca-c6cf0dc0f30b"))
+(wire (pts (xy 127 80.01) (xy 127 86.36)) (stroke (width 0) (type default)) (uuid "5fd0ede9-5121-54be-9682-ef60af93e76c"))
+(wire (pts (xy 81.28 86.36) (xy 147.32 86.36)) (stroke (width 0) (type default)) (uuid "73ee337a-27d8-52a4-828d-e32ef168c591"))
 (symbol (lib_id "Device:C") (at 81.28 96.52 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no)
   (uuid "46460848-e22f-529b-bcfb-69d38765311f")
   (property "Reference" "C1" (at 85.09 95.25 0) (effects (font (size 1.27 1.27)) (justify left)))
@@ -612,46 +577,80 @@
   (property "Datasheet" "" (at 81.28 96.52 0) (effects (font (size 1.27 1.27)) (hide yes)))
   (pin "1" (uuid "4e032b1f-0c88-5065-8e1c-b5fb2161f2b3")) (pin "2" (uuid "ccddae65-f8e2-52a6-a64a-bb6d547e263b"))
   (instances (project "rc-clen" (path "/f4c05a88-a7fa-56f3-9cd6-8d8b7b878ef6" (reference "C1") (unit 1)))))
-(symbol (lib_id "Device:C") (at 93.98 96.52 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no)
+(wire (pts (xy 81.28 86.36) (xy 81.28 92.71)) (stroke (width 0) (type default)) (uuid "c82534a4-9f3a-5f3a-bb78-6125ec3d46d4"))
+(wire (pts (xy 81.28 100.33) (xy 81.28 106.68)) (stroke (width 0) (type default)) (uuid "72a219a9-293c-5deb-8929-4946d83f2ed4"))
+(symbol (lib_id "Device:C") (at 96.52 96.52 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no)
   (uuid "ec5c7657-37a8-5967-9033-d387c98494e4")
-  (property "Reference" "C2" (at 97.79 95.25 0) (effects (font (size 1.27 1.27)) (justify left)))
-  (property "Value" "100n X2" (at 97.79 97.79 0) (effects (font (size 1.27 1.27)) (justify left)))
-  (property "Footprint" "Capacitor_THT:C_Rect_L13.0mm_W6.0mm_P10.00mm_FKS3_FKP3_MKS4" (at 93.98 96.52 0) (effects (font (size 1.27 1.27)) (hide yes)))
-  (property "Datasheet" "" (at 93.98 96.52 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "Reference" "C2" (at 100.33 95.25 0) (effects (font (size 1.27 1.27)) (justify left)))
+  (property "Value" "100n X2" (at 100.33 97.79 0) (effects (font (size 1.27 1.27)) (justify left)))
+  (property "Footprint" "Capacitor_THT:C_Rect_L13.0mm_W6.0mm_P10.00mm_FKS3_FKP3_MKS4" (at 96.52 96.52 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "Datasheet" "" (at 96.52 96.52 0) (effects (font (size 1.27 1.27)) (hide yes)))
   (pin "1" (uuid "bce6e2ec-d059-5a61-8757-3738714974b3")) (pin "2" (uuid "2d144d34-0041-529b-be39-576373705c1f"))
   (instances (project "rc-clen" (path "/f4c05a88-a7fa-56f3-9cd6-8d8b7b878ef6" (reference "C2") (unit 1)))))
-(symbol (lib_id "Device:C") (at 106.68 96.52 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no)
+(wire (pts (xy 96.52 86.36) (xy 96.52 92.71)) (stroke (width 0) (type default)) (uuid "c379dfcb-4c38-508b-b7f4-228bc345904a"))
+(wire (pts (xy 96.52 100.33) (xy 96.52 106.68)) (stroke (width 0) (type default)) (uuid "9183a82f-cb78-544d-b437-20454bd3953b"))
+(symbol (lib_id "Device:C") (at 111.76 96.52 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no)
   (uuid "dceec786-35fe-5e81-9b6f-4a590550bc09")
-  (property "Reference" "C3" (at 110.49 95.25 0) (effects (font (size 1.27 1.27)) (justify left)))
-  (property "Value" "100n X2" (at 110.49 97.79 0) (effects (font (size 1.27 1.27)) (justify left)))
-  (property "Footprint" "Capacitor_THT:C_Rect_L13.0mm_W6.0mm_P10.00mm_FKS3_FKP3_MKS4" (at 106.68 96.52 0) (effects (font (size 1.27 1.27)) (hide yes)))
-  (property "Datasheet" "" (at 106.68 96.52 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "Reference" "C3" (at 115.57 95.25 0) (effects (font (size 1.27 1.27)) (justify left)))
+  (property "Value" "100n X2" (at 115.57 97.79 0) (effects (font (size 1.27 1.27)) (justify left)))
+  (property "Footprint" "Capacitor_THT:C_Rect_L13.0mm_W6.0mm_P10.00mm_FKS3_FKP3_MKS4" (at 111.76 96.52 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "Datasheet" "" (at 111.76 96.52 0) (effects (font (size 1.27 1.27)) (hide yes)))
   (pin "1" (uuid "8c747f3e-5bb6-5d19-9c63-832a77c14601")) (pin "2" (uuid "31f2389d-be23-5725-adce-445cdfa5ca5e"))
   (instances (project "rc-clen" (path "/f4c05a88-a7fa-56f3-9cd6-8d8b7b878ef6" (reference "C3") (unit 1)))))
-(symbol (lib_id "Device:C") (at 119.38 96.52 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no)
+(wire (pts (xy 111.76 86.36) (xy 111.76 92.71)) (stroke (width 0) (type default)) (uuid "5fa0fc82-0237-5d5e-8cab-b90942c80f56"))
+(wire (pts (xy 111.76 100.33) (xy 111.76 106.68)) (stroke (width 0) (type default)) (uuid "41b2ef1d-79dd-5c7a-96d9-dd9b69a6b50c"))
+(symbol (lib_id "Device:C") (at 127 96.52 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no)
   (uuid "bb6c7f59-9afe-5a49-b888-a305b218b1fd")
-  (property "Reference" "C4" (at 123.19 95.25 0) (effects (font (size 1.27 1.27)) (justify left)))
-  (property "Value" "100n X2" (at 123.19 97.79 0) (effects (font (size 1.27 1.27)) (justify left)))
-  (property "Footprint" "Capacitor_THT:C_Rect_L13.0mm_W6.0mm_P10.00mm_FKS3_FKP3_MKS4" (at 119.38 96.52 0) (effects (font (size 1.27 1.27)) (hide yes)))
-  (property "Datasheet" "" (at 119.38 96.52 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "Reference" "C4" (at 130.81 95.25 0) (effects (font (size 1.27 1.27)) (justify left)))
+  (property "Value" "100n X2" (at 130.81 97.79 0) (effects (font (size 1.27 1.27)) (justify left)))
+  (property "Footprint" "Capacitor_THT:C_Rect_L13.0mm_W6.0mm_P10.00mm_FKS3_FKP3_MKS4" (at 127 96.52 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "Datasheet" "" (at 127 96.52 0) (effects (font (size 1.27 1.27)) (hide yes)))
   (pin "1" (uuid "7cac9e9d-dab0-504b-a2a1-b37f10874a9e")) (pin "2" (uuid "3d27ce25-ad38-5eea-b633-e4fc7526f7d5"))
   (instances (project "rc-clen" (path "/f4c05a88-a7fa-56f3-9cd6-8d8b7b878ef6" (reference "C4") (unit 1)))))
-(symbol (lib_id "Device:R") (at 137.16 91.44 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no)
+(wire (pts (xy 127 86.36) (xy 127 92.71)) (stroke (width 0) (type default)) (uuid "99c53bb1-26b8-5038-afe3-b91d832ddbd0"))
+(wire (pts (xy 127 100.33) (xy 127 106.68)) (stroke (width 0) (type default)) (uuid "452505ca-6f4e-5ee1-85b8-60a11e3ecec4"))
+(symbol (lib_id "Device:R") (at 147.32 91.44 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no)
   (uuid "514da50b-b7a7-508c-bb4d-f6e4648989da")
-  (property "Reference" "R6" (at 140.97 90.17 0) (effects (font (size 1.27 1.27)) (justify left)))
-  (property "Value" "470k" (at 140.97 92.71 0) (effects (font (size 1.27 1.27)) (justify left)))
-  (property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P5.08mm_Vertical" (at 137.16 91.44 0) (effects (font (size 1.27 1.27)) (hide yes)))
-  (property "Datasheet" "" (at 137.16 91.44 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "Reference" "R6" (at 151.13 90.17 0) (effects (font (size 1.27 1.27)) (justify left)))
+  (property "Value" "470k" (at 151.13 92.71 0) (effects (font (size 1.27 1.27)) (justify left)))
+  (property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P5.08mm_Vertical" (at 147.32 91.44 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "Datasheet" "" (at 147.32 91.44 0) (effects (font (size 1.27 1.27)) (hide yes)))
   (pin "1" (uuid "e797bb07-f7b0-5939-951a-64804245a4ea")) (pin "2" (uuid "72a404ef-2ebd-5288-805d-b34778bcbace"))
   (instances (project "rc-clen" (path "/f4c05a88-a7fa-56f3-9cd6-8d8b7b878ef6" (reference "R6") (unit 1)))))
-(symbol (lib_id "Device:R") (at 137.16 101.6 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no)
+(symbol (lib_id "Device:R") (at 147.32 101.6 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no)
   (uuid "1a504cc0-d39b-5ad4-b76b-03b9d4f40f90")
-  (property "Reference" "R5" (at 140.97 100.33 0) (effects (font (size 1.27 1.27)) (justify left)))
-  (property "Value" "470k" (at 140.97 102.87 0) (effects (font (size 1.27 1.27)) (justify left)))
-  (property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P5.08mm_Vertical" (at 137.16 101.6 0) (effects (font (size 1.27 1.27)) (hide yes)))
-  (property "Datasheet" "" (at 137.16 101.6 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "Reference" "R5" (at 151.13 100.33 0) (effects (font (size 1.27 1.27)) (justify left)))
+  (property "Value" "470k" (at 151.13 102.87 0) (effects (font (size 1.27 1.27)) (justify left)))
+  (property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P5.08mm_Vertical" (at 147.32 101.6 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "Datasheet" "" (at 147.32 101.6 0) (effects (font (size 1.27 1.27)) (hide yes)))
   (pin "1" (uuid "f5d86174-f621-53ac-a9ba-1c46b487f1c0")) (pin "2" (uuid "dea5cf39-7a2a-5a46-b1c7-bd652bbcb124"))
   (instances (project "rc-clen" (path "/f4c05a88-a7fa-56f3-9cd6-8d8b7b878ef6" (reference "R5") (unit 1)))))
+(wire (pts (xy 147.32 86.36) (xy 147.32 87.63)) (stroke (width 0) (type default)) (uuid "7bee95ac-52b9-5880-b7cd-e39f81bc7a8e"))
+(wire (pts (xy 147.32 95.25) (xy 147.32 97.79)) (stroke (width 0) (type default)) (uuid "0350ae89-8aac-5658-a413-f48d3bb5d050"))
+(wire (pts (xy 147.32 105.41) (xy 147.32 106.68)) (stroke (width 0) (type default)) (uuid "30bccf6c-6e8c-563d-a944-875d80704f19"))
+(junction (at 96.52 86.36) (diameter 0) (color 0 0 0 0) (uuid "7c72c4c6-3643-53bc-9224-bb1008c83c9f"))
+(junction (at 111.76 86.36) (diameter 0) (color 0 0 0 0) (uuid "ecbbe099-6ec2-50cf-a531-48c2f43c0fc3"))
+(junction (at 127 86.36) (diameter 0) (color 0 0 0 0) (uuid "0e86b51b-1baa-554d-94b1-380bf02859db"))
+(junction (at 96.52 106.68) (diameter 0) (color 0 0 0 0) (uuid "43417605-1393-5f37-8413-7ec366ca86f4"))
+(junction (at 111.76 106.68) (diameter 0) (color 0 0 0 0) (uuid "8a29a2ab-7238-527e-bf72-4193a447df04"))
+(junction (at 127 106.68) (diameter 0) (color 0 0 0 0) (uuid "b28ac10a-14ae-59da-bd01-85ceb8bf6e18"))
+(label "M" (at 134.62 86.36 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "1aa2b690-25ed-54c2-b9af-594ef1bbc9c2"))
+(label "RB" (at 147.32 96.52 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "8d5ddc53-a979-5720-b355-91d9a071c9ce"))
+(label "R34" (at 127 50.8 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "f5826cd9-bb00-5301-80d2-3a8a31c1b6f8"))
+(label "R23" (at 127 60.96 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "5a2b85a2-d651-5433-8f0a-b51cb71cad11"))
+(label "R12" (at 127 71.12 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "16919ef7-0581-5ad0-99a9-97c5eac77c2b"))
+(wire (pts (xy 68.58 106.68) (xy 147.32 106.68)) (stroke (width 0) (type default)) (uuid "d6a5dad1-ce74-5209-a4b9-f3c18f4dfc09"))
+(junction (at 81.28 106.68) (diameter 0) (color 0 0 0 0) (uuid "06906f0f-f171-5be8-a4ee-8a1eca5be0cd"))
+(wire (pts (xy 68.58 106.68) (xy 68.58 114.3)) (stroke (width 0) (type default)) (uuid "109b6ad7-6ace-5703-b72d-04e5fcce6769"))
+(wire (pts (xy 60.96 114.3) (xy 68.58 114.3)) (stroke (width 0) (type default)) (uuid "46890130-74a5-52b9-987c-904094ccd5ca"))
+(wire (pts (xy 60.96 116.84) (xy 68.58 116.84)) (stroke (width 0) (type default)) (uuid "2ef252a6-c16f-5296-aa89-ac701b803bab"))
+(wire (pts (xy 68.58 114.3) (xy 68.58 116.84)) (stroke (width 0) (type default)) (uuid "6b9fbc83-9462-58f6-8820-66024b61d5bb"))
+(junction (at 68.58 114.3) (diameter 0) (color 0 0 0 0) (uuid "86c6306c-8573-574f-95e5-b5604f79bde1"))
+(label "N" (at 73.66 106.68 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "4ea4f40a-90ee-5947-b629-58497e0a3fa8"))
+(text "RC člen paralelně ke vstupu zdroje TLPS-12-6" (exclude_from_sim no) (at 25.4 15.24 0) (effects (font (size 2.0 2.0) (bold yes)) (justify left bottom)) (uuid "01696214-01c3-5d9f-9d58-64a5d6136284"))
+(text "R1–R4: 100 Ω 5 W cementové v sérii, 10 mm nad deskou. Ztráta ~2 W celkem, ~0,5 W na kus." (exclude_from_sim no) (at 25.4 20.32 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "b449aed6-bf1b-51e5-b93d-a02f88804ecc"))
+(text "C1–C4: odrušovač 0,1 µF X2 275 V~, dohromady 400 nF." (exclude_from_sim no) (at 25.4 23.495 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "5e274a5e-86f9-5106-8130-ee453a48d3c9"))
+(text "R5, R6: vybíjecí 2× 470 kΩ 0,6 W, vybijí C1–C4 pod 34 V za ~1 s. Celé zapojení je na 230 V!" (exclude_from_sim no) (at 25.4 26.67 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "c9795148-4166-5513-a86d-3d0d7c77db7f"))
 (sheet_instances (path "/" (page "1")))
 (embedded_fonts no)
 )

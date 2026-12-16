@@ -1,16 +1,19 @@
 // Krabička pro RC člen (4× 100 Ω 5 W, 4× 100 nF X2, 2× 470 kΩ, 2× svorkovnice 5 mm)
-// Materiál: PETG. Odpory musí být ~10 mm od stěn a víka (při renderu se vypíše).
-// Render: openscad -D 'part="telo"' -o krabicka-telo.stl krabicka.scad   (part = "telo" | "viko" | "nahled")
+// Materiál: PETG. Rozmístění součástek odpovídá ../kicad/layout.py.
+// Render: openscad -D 'part="telo"' -o krabicka-telo.stl krabicka.scad
+// part = "telo" | "viko" | "nahled" | "kolize" (kolize = průnik součástek s krabičkou, má být prázdný)
 
 part = "nahled";
 
 g = 2.54;          // rozteč děr univerzální desky
 
 // --- deska (univerzální plošný spoj, nařezat po řadách děr) ---
-board_x = 30*g;    // 76,2 mm = 30 děr
-board_y = 24*g;    // 60,96 mm = 24 děr
-board_t = 1.6;
-hole_in = 3.5;     // střed montážní díry od okraje desky (vyvrtat Ø 3,2)
+cols = 34;
+rows = 14;
+board_x = cols*g;  // 86,36 mm
+board_y = rows*g;  // 35,56 mm
+board_t = 1.5;
+hole_in = 3;       // střed montážní díry od okraje desky (vyvrtat Ø 3,2)
 board_hole = 3.2;
 
 // --- krabička ---
@@ -19,7 +22,7 @@ clr_left = 10;     // vlevo víc místa, aby šly kabely ohnout do svorek
 wall     = 2.4;
 floor_t  = 2.4;
 standoff = 6;      // výška sloupků pod deskou
-above    = 30;     // místo nad deskou: odpor 10 mm nad deskou + 10 mm tělo + 10 mm vzduch
+above    = 30;     // nad deskou: odpor 10 mm nad deskou + 10 mm tělo + 10 mm vzduch
 lid_t    = 2.4;
 lip_h    = 3;      // osazení víka, které zapadne dovnitř
 lip_w    = 1.6;
@@ -27,19 +30,25 @@ lip_clr  = 0.3;
 
 pilot    = 2.5;    // předvrt pro samořezný šroub 3 mm
 clear3   = 3.4;    // průchozí díra pro šroub 3 mm
-boss_d   = 7;      // výstupek pro šroub víka
-boss_l   = 14;     // délka výstupku (šroub 3 × 10)
+boss_d   = 7;      // výstupek pro šroub víka (v rozích u stěny s kabely, mimo desku)
+boss_l   = 12;     // délka výstupku (šroub 3 × 10)
 cable_d  = 7;      // průchodky kabelů
 
-// --- součástky (náhled a kontrola odstupů); polohy v děrách desky ---
-res   = [22, 10, 10];   // odpor 5 W (d × š × v), naměřeno
-res_z = 10;             // výška odporu nad deskou
-res_p = 5;              // rozteč odporů: 5 děr = 12,7 mm
-res_x = 16;             // levý vývod odporu v díře č. 16, pravý v č. 28 (12 děr = 30,5 mm)
-cap   = [13, 6, 12];    // odrušovač 100 nF X2, naměřeno, vývody 4 díry (10,16 mm)
-cap_p = 5;              // rozteč kondenzátorů: 5 děr
-cap_x = 5;              // levý vývod kondenzátorů v díře č. 5 (viz kicad/layout.py)
-bl_x  = 12;             // (nepoužito)
+// jazýčky víka, zapadnou do štěrbin v pravé stěně
+tab_w = 8;         // šířka
+tab_h = 7;         // délka pod víko
+nub   = 1.6;       // o kolik zub přečnívá do stěny
+nub_h = 2;         // výška zubu
+
+// --- součástky; polohy v děrách desky ---
+res    = [10, 22, 10];          // odpor 5 W (š × d × v), naměřeno
+res_z  = 10;                    // výška odporu nad deskou
+res_c  = [14, 19, 24, 29];      // sloupce odporů
+res_r  = 5.5;                   // střed odporu (vývody v řadách 0 a 11)
+cap    = [6, 13, 12];           // odrušovač 100 nF X2, naměřeno
+cap_p  = [[5, 2], [8, 2], [5, 8], [8, 8]];   // středy kondenzátorů
+term_r = [5, 9];                // středy svorkovnic X2 (N) a X1 (L′)
+rb_p   = [[10, 2], [11, 4]];    // těla R5 a R6 (nastojato)
 
 inner_x = board_x + clr + clr_left;
 inner_y = board_y + 2*clr;
@@ -57,22 +66,19 @@ $fn = 40;
 
 function hx(i) = bx + g/2 + i*g;          // střed díry č. i (od 0)
 function hy(j) = by + g/2 + j*g;
-function board_holes() = [
-    [bx + hole_in,           by + hole_in],
-    [bx + board_x - hole_in, by + hole_in],
-    [bx + hole_in,           by + board_y - hole_in],
-    [bx + board_x - hole_in, by + board_y - hole_in]];
-function cable_y() = [hy(7), hy(17)];   // kabely: z desky digestoře / do TLPS
-function term_y() = [hy(10), hy(14)];   // středy svorkovnic X2 (N, vývody 9 a 11) a X1 (L′, 13 a 15)
-res_y0 = (24 - 1 - 3*res_p)/2;            // řady odporů symetricky
-boss_x = hx(cap_x + 2);                   // šrouby víka nad kondenzátory (studená strana)
+function board_holes() = [for (x = [bx + hole_in, bx + board_x - hole_in], y = [by + hole_in, by + board_y - hole_in]) [x, y]];
+function cable_y() = [hy(3.5), hy(9.5)];  // kabely: z desky digestoře / do TLPS
+function lid_y() = [wall + boss_d/2, outer_y - wall - boss_d/2];
+function tab_y() = [outer_y/2 - 12, outer_y/2 + 12];
+lid_x = wall + boss_d/2;
 
 // ---------- tělo ----------
 module boss() {
-    // výstupek visí ze stěny, spodek zkosený 45°, tiskne se bez podpor
+    // výstupek v rohu, spodek zkosený do rohu, tiskne se bez podpor
     hull() {
-        translate([0, wall + boss_d/2, outer_h - boss_l]) cylinder(d = boss_d, h = boss_l);
-        translate([-boss_d/2, wall - 0.01, outer_h - boss_l - boss_d]) cube([boss_d, 0.01, boss_l + boss_d]);
+        translate([lid_x, wall + boss_d/2, outer_h - boss_l]) cylinder(d = boss_d, h = boss_l);
+        translate([wall - 0.01, wall - 0.01, outer_h - boss_l]) cube([boss_d/2, boss_d/2, boss_l]);
+        translate([wall - 0.01, wall - 0.01, outer_h - boss_l - boss_d - 2]) cube([0.01, 0.01, 1]);
     }
 }
 
@@ -85,24 +91,27 @@ module telo() {
             }
             for (p = board_holes())
                 translate([p[0], p[1], floor_t - 0.01]) cylinder(d = 7, h = standoff + 0.01);
-            translate([boss_x, 0, 0]) boss();
-            translate([boss_x, outer_y, 0]) mirror([0, 1, 0]) boss();
+            boss();
+            translate([0, outer_y, 0]) mirror([0, 1, 0]) boss();
         }
         for (p = board_holes())
-            translate([p[0], p[1], floor_t]) cylinder(d = pilot, h = standoff + 1);
-        for (s = [0, 1])
-            translate([boss_x, s ? outer_y - wall - boss_d/2 : wall + boss_d/2, outer_h - boss_l + 1]) cylinder(d = pilot, h = boss_l);
+            translate([p[0], p[1], floor_t - 1]) cylinder(d = pilot, h = standoff + 2);   // 1 mm do dna, aby se šroub 3 × 8 neopřel
+        for (y = lid_y())
+            translate([lid_x, y, outer_h - boss_l + 1]) cylinder(d = pilot, h = boss_l);
         // průchodky kabelů v levé stěně (u svorkovnic)
         for (y = cable_y())
             translate([-1, y, top + 6]) rotate([0, 90, 0]) cylinder(d = cable_d, h = wall + 2);
+        // štěrbiny pro jazýčky víka
+        for (y = tab_y())
+            translate([outer_x - wall - 1, y - tab_w/2 - 0.4, outer_h - tab_h - 0.3]) cube([wall + 2, tab_w + 0.8, nub_h + 1.8]);
         // větrání: pravá stěna pod deskou i nad ní
-        for (i = [0:4]) {
-            translate([outer_x - wall - 1, wall + 8 + i*12, floor_t + 1]) cube([wall + 2, 4, standoff - 2]);
-            translate([outer_x - wall - 1, wall + 8 + i*12, top + 2]) cube([wall + 2, 4, 12]);
+        for (i = [0:3]) {
+            translate([outer_x - wall - 1, outer_y/2 - 16 + i*9.33, floor_t + 1]) cube([wall + 2, 4, standoff - 2]);
+            translate([outer_x - wall - 1, outer_y/2 - 16 + i*9.33, top + 2]) cube([wall + 2, 4, 14]);
         }
-        // větrání: delší stěny u odporů
-        for (i = [0:3], s = [0, 1])
-            translate([hx(res_x) + 6 + i*6, s ? outer_y - wall - 1 : -1, top + 3]) cube([3, wall + 2, 10]);
+        // větrání: delší stěny pod odpory (přívod vzduchu)
+        for (i = [0:7], y = [-1, outer_y - wall - 1])
+            translate([hx(12.3) + i*6, y, top + 1]) cube([3, wall + 2, 11]);
     }
 }
 
@@ -116,50 +125,67 @@ module viko() {
                     cube([inner_x - 2*lip_clr, inner_y - 2*lip_clr, lip_h]);
                     translate([lip_w, lip_w, -1]) cube([inner_x - 2*lip_clr - 2*lip_w, inner_y - 2*lip_clr - 2*lip_w, lip_h + 2]);
                 }
+            // jazýčky se zubem (zub zkosený 45°, tiskne se bez podpor)
+            for (y = tab_y()) translate([outer_x - wall - lip_clr - lip_w, y - tab_w/2, lid_t - 0.01]) {
+                cube([lip_w, tab_w, tab_h]);
+                hull() {
+                    translate([0, 0, tab_h - nub_h - nub + 0.3]) cube([lip_w, tab_w, nub_h + nub - 0.3]);
+                    translate([0, 0, tab_h - nub_h + 0.6]) cube([lip_w + nub + lip_clr, tab_w, nub_h - 0.9]);
+                }
+            }
         }
-        for (s = [0, 1]) {
-            translate([boss_x, s ? outer_y - wall - boss_d/2 : wall + boss_d/2, -1]) cylinder(d = clear3, h = lid_t + 2);
+        for (y = lid_y()) {
+            translate([lid_x, y, -1]) cylinder(d = clear3, h = lid_t + 2);
             // výřez osazení u výstupku
-            translate([boss_x - boss_d/2 - 0.5, s ? outer_y - wall - boss_d - 0.5 : wall - 0.5, lid_t - 0.02]) cube([boss_d + 1, boss_d + 1, lip_h + 1]);
+            translate([wall - 0.5, y - boss_d/2 - 0.6, lid_t - 0.02]) cube([boss_d + 1.1, boss_d + 1.2, lip_h + 1]);
         }
         // větrání nad odpory
-        for (i = [0:5])
-            translate([hx(res_x) + 5 + i*5, by + 9, -1]) cube([2.5, board_y - 18, lid_t + 2]);
+        for (i = [0:9])
+            translate([hx(12.3) + i*5, by + 4, -1]) cube([2.5, board_y - 8, lid_t + 2]);
     }
 }
+module viko_nasazene() translate([0, outer_y, outer_h + lid_t]) rotate([180, 0, 0]) viko();
 
-// ---------- náhled se součástkami ----------
-module soucastky() {
-    color("darkgoldenrod") translate([bx, by, board_z]) difference() {
+// ---------- součástky ----------
+module deska() {
+    translate([bx, by, board_z]) difference() {
         cube([board_x, board_y, board_t]);
         for (p = board_holes()) translate([p[0] - bx, p[1] - by, -1]) cylinder(d = board_hole, h = 4);
     }
-    for (i = [0:3])
-        color("white") translate([(hx(res_x) + hx(res_x + 12))/2 - res[0]/2, hy(res_y0 + i*res_p) - res[1]/2, top + res_z]) cube(res);
-    for (i = [0:3])
-        color("gold") translate([(hx(cap_x) + hx(cap_x + 4))/2 - cap[0]/2, hy(res_y0 + i*cap_p) - cap[1]/2, top]) cube(cap);
-    // R5, R6 nastojato: R5 díry (5,11)-(7,11), R6 (9,12)-(7,12), tělo nad prvním vývodem
-    for (p = [[5, 11], [9, 12]])
-        color("tan") translate([hx(p[0]), hy(p[1]), top + 1]) cylinder(d = 2.5, h = 6.3);
-    for (y = term_y())
-        color("seagreen") translate([bx + 0.5, y - 5.1, top]) cube([7.6, 10.2, 10]);
+}
+module soucastky() {
+    color("darkgoldenrod") deska();
+    for (c = res_c) {
+        color("white") translate([hx(c) - res[0]/2, hy(res_r) - res[1]/2, top + res_z]) cube(res);
+        color("silver") for (r = [0, 11]) translate([hx(c), hy(r), top]) cylinder(d = 0.8, h = res_z + res[2]/2);
+    }
+    for (p = cap_p)
+        color("gold") translate([hx(p[0]) - cap[0]/2, hy(p[1]) - cap[1]/2, top]) cube(cap);
+    for (p = rb_p)
+        color("tan") translate([hx(p[0]), hy(p[1]), top + 1]) cylinder(d = 2.5, h = 8);
+    for (r = term_r)
+        color("seagreen") translate([bx - 0.8, hy(r) - 5.1, top]) cube([8.4, 10.2, 14]);
+    // hlavy šroubů desky
+    for (p = board_holes()) color("gray") translate([p[0], p[1], top]) cylinder(d = 6, h = 2.4);
 }
 
 if (part == "telo") telo();
 else if (part == "viko") viko();
+else if (part == "kolize") intersection() {
+    union() { telo(); viko_nasazene(); }
+    // o 0,05 mm nad sloupky, ať se nepočítá dosednutí desky
+    translate([0, 0, 0.05]) soucastky();
+}
+else if (part == "kolize-viko") intersection() { telo(); translate([0, 0, 0.05]) viko_nasazene(); }
 else {
     telo();
     soucastky();
-    %translate([0, 0, outer_h + 25 + lid_t]) mirror([0, 0, 1]) viko();
+    translate([0, 0, 26]) viko_nasazene();
 }
 
 // kontrola odstupů
-_r0 = hy(res_y0) - res[1]/2;
-_r1 = hy(res_y0 + 3*res_p) + res[1]/2;
-_rx = (hx(res_x) + hx(res_x + 12))/2 + res[0]/2;
 echo(str("krabicka zvenku: ", outer_x, " x ", outer_y, " x ", outer_h + lid_t, " mm (s vikem)"));
-echo(str("odpor-stena Y: ", _r0 - wall, " / ", outer_y - wall - _r1, " mm"));
-echo(str("odpor-stena X: ", outer_x - wall - _rx, " mm"));
-echo(str("odpor-viko: ", outer_h - (top + res_z + res[2]), " mm"));
-echo(str("vystupek - kondenzator (Y): ", hy(res_y0) - cap[1]/2 - (wall + boss_d), " mm"));
-echo(str("kondenzator - svorkovnice: ", (hx(cap_x) + hx(cap_x + 4))/2 - cap[0]/2 - (bx + 0.5 + 7.6), " mm; stena - svorkovnice: ", bx + 0.5 - wall, " mm"));
+echo(str("odpor-stena Y: ", hy(res_r) - res[1]/2 - wall, " / ", outer_y - wall - hy(res_r) - res[1]/2, " mm"));
+echo(str("odpor-stena X: ", outer_x - wall - hx(res_c[3]) - res[0]/2, " mm; odpor-viko: ", outer_h - (top + res_z + res[2]), " mm"));
+echo(str("mezera mezi odpory: ", (res_c[1] - res_c[0])*g - res[0], " mm; kondenzator-odpor (X): ", hx(res_c[0]) - res[0]/2 - hx(8) - cap[0]/2, " mm"));
+echo(str("vystupek-deska (X): ", bx - 0.8 - (lid_x + boss_d/2), " mm; stena-svorkovnice: ", bx - 0.8 - wall, " mm"));
