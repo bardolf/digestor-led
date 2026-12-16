@@ -25,6 +25,18 @@ Na řídicí desce je přes triak **snubber asi 100 nF**. Vychází to ze dvou m
 
 Interaktivní simulace bez RC členu a s ním: [`rc-triak.html`](rc-triak.html), online <https://claude.ai/artifact/DWTekKRZ6fz2Qa57h8zobM>.
 
+## Spotřeba
+
+| Při svícení | Halogeny | LED |
+|---|---|---|
+| Žárovky | 2× 20 W = 40 W | 2× 1,9 W = 3,8 W |
+| Ztráta trafa / zdroje | asi 3–4 W | asi 1 W |
+| RC člen (R1–R4) | – | asi 2,1 W |
+| Vybíjecí odpory (R5, R6) | – | 0,08 W |
+| **Celkem** | **asi 43 W** | **asi 7 W** |
+
+O 84 % méně, při hodině svícení denně zhruba 13 kWh ročně. Ztráty trafa a zdroje jsou odhad (u zdroje s účinností 80 %), ztráta RC členu je ze simulace.
+
 ## Součástky
 
 | Pozice | Součástka | Kde | Ks |
