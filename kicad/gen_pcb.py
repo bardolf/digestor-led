@@ -123,7 +123,7 @@ def main():
         # vazba na symbol ve schématu (stejné UUID jako v gen_sch.py)
         fp.SetPath(pcbnew.KIID_PATH("/" + str(uuid.uuid5(uuid.NAMESPACE_URL, "rc-clen/" + ref))))
         err = place(board, fp, p1, p2)
-        if err > 0.3:
+        if err > 0.4:                        # C1 má rozteč 22,5 a F1 22,6 mm, do 9 děr (22,86 mm) se vývody ohnou
             print(f"pozor: {ref} vývod 2 je {err:.2f} mm od díry {p2[:2]}")
         for pad in fp.Pads():
             pad.SetNet(nets[p1[2] if pad.GetNumber() == "1" else p2[2]])

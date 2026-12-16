@@ -34,14 +34,17 @@ Zavrhnuto:
 Co z toho vyšlo:
 
 - **Snubber na desce má asi 100 nF.** Z dělení napětí vychází 97 nF (56 V na 300 nF) a 100 nF (46 V na 400 nF).
-- **Zdroj naskakuje mezi 46 a 56 V~**, tedy při 65–80 V ve špičce. Rezerva se 4 kondenzátory je malá.
+- **Zdroj naskakuje mezi 46 a 56 V~**, tedy při 65–80 V ve špičce. Rezerva se 4 kondenzátory je malá, proto finálně 470 nF.
 - **Deska budí gate krátkými pulzy.** Po zapnutí napětí na kondenzátorech přeleze 300 V, protože triak zhasíná u vrcholu sinusovky a kondenzátory drží ±325 V. Kdyby deska gate držela, měřák by ukázal 230 V.
 - **Teplota odporů** po 10 minutách: 220 Ω asi 81 °C, 150 Ω asi 69 °C, dál už nerostla. Proto finálně čtyři stejné odpory, každý s čtvrtinou ztráty.
 - **Rozsvícení i zhasnutí trvá 5 s.** LED svítí naplno a pak zhasnou čistě, nanejvýš s ojedinělým sotva viditelným probliknutím.
 
 ## Varianty, které se nepoužily
 
-- **Jeden kondenzátor 470 nF** ([Faratronic CFAC](https://www.gme.cz/v/1492303/faratronic-cfac-470n-275vac-m-rm225-mkp62-foliovy-kondenzator)) místo 4× 100 nF: o něco větší rezerva proti blikání (asi 40 V místo 46 V), ale o 17 % větší ztráta a tolerance ±20 %.
+- **4× 100 nF místo jednoho kondenzátoru 470 nF:** vyzkoušené a byla na ně hotová deska. Jeden kondenzátor má 2 pájené body místo 8 a větší rezervu proti blikání (spočítáno 40 V~ místo 46 V~), která zbude i po zestárnutí. Cena za to: o 27 % větší ztráta v odporech (2,8 W místo 2,2 W), špička na triaku 525 V místo 510 V a tolerance ±20 %, takže se musí přeměřit.
+- **Jeden kondenzátor 330 nF:** vychází 53 V~, přesně na hranici blikání. S přidanými 100 nF by stačil, ale 470 nF je jednodušší.
+- **RC člen bez pojistky:** při zkratu kondenzátoru by odpory topily 132 W a jistič by to nepoznal (0,6 A).
+- **Kupovaná krabička z ABS:** KRADEX Z7C má sloupek uprostřed desky, Z45 sloupky v rozích, kvůli kterým by se deska musela vykrojit. MASZCZYK KM-55 (120 × 70 × 40 mm, GME 622-950) by desku pojal beze změny, ale je o polovinu širší než tištěná.
 - **Dva odpory 220 + 150 Ω** ([220 Ω](https://www.gme.cz/v/1486838/gym-cym-rmo-220r-5w-5-keramicky-rezistor), [150 Ω](https://www.gme.cz/v/1489799/gym-cym-rmo-150r-5w-5-keramicky-rezistor)): fungují, ale s 80 °C by potřebovaly krabičku z ASA. PETG měkne kolem 75–80 °C.
 - **Páčkové svorky místo desky:** jeden uzel má 5 a druhý 6 vodičů, vyšlo by to větší a méně pevné.
 - **LaskaKit Half Proto Breadboard:** sousední sloupce dělí jen asi 0,7 mm mědi, což je na 230 V málo.

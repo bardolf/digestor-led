@@ -119,61 +119,61 @@ class Sheet:
         print("uloženo", path)
 
 
-R, C, XT = "Device:R", "Device:C", "Connector:Screw_Terminal_01x02"
+R, C, FU, XT = "Device:R", "Device:C", "Device:Fuse", "Connector:Screw_Terminal_01x02"
 
 
 def rc_clen(s, x0, y_top, y_m, y_n):
-    """Čtyři odpory od L′ dolů k uzlu M, pod nimi kondenzátory a vybíjecí odpory k N."""
+    """Pojistka a čtyři odpory od L′ dolů k uzlu M, pod nimi kondenzátor a vybíjecí odpory k N."""
+    xr, xc, xb = x0 + 20, x0, x0 + 36          # sloupec pojistky a odporů, kondenzátoru, vybíjecích odporů
+    s.wire((xr, y_top), (xr, y_top + 3))
+    s.sym(FU, "F1", xr, y_top + 6, VAL["F1"], fp=FP["F1"])
     for i, ref in enumerate(["R4", "R3", "R2", "R1"]):
-        y = y_top + 6 + 8 * i
-        s.sym(R, ref, x0 + 36, y, VAL[ref], fp=FP[ref])
-        if i:
-            s.wire((x0 + 36, y - 5), (x0 + 36, y - 3))
-    s.wire((x0 + 36, y_top), (x0 + 36, y_top + 3))
-    s.wire((x0 + 36, y_top + 33), (x0 + 36, y_m))
-    s.wire((x0, y_m), (x0 + 52, y_m))
-    for i, ref in enumerate(["C1", "C2", "C3", "C4"]):
-        x = x0 + 12 * i
-        s.sym(C, ref, x, y_m + 8, VAL[ref], fp=FP[ref])
-        s.wire((x, y_m), (x, y_m + 5)); s.wire((x, y_m + 11), (x, y_n))
-    s.sym(R, "R6", x0 + 52, y_m + 4, VAL["R6"], fp=FP["R6"])
-    s.sym(R, "R5", x0 + 52, y_m + 12, VAL["R5"], fp=FP["R5"])
-    s.wire((x0 + 52, y_m), (x0 + 52, y_m + 1)); s.wire((x0 + 52, y_m + 7), (x0 + 52, y_m + 9)); s.wire((x0 + 52, y_m + 15), (x0 + 52, y_n))
-    s.junc((x0 + 12, y_m), (x0 + 24, y_m), (x0 + 36, y_m), (x0 + 12, y_n), (x0 + 24, y_n), (x0 + 36, y_n))
+        y = y_top + 14 + 8 * i
+        s.sym(R, ref, xr, y, VAL[ref], fp=FP[ref])
+        s.wire((xr, y - 5), (xr, y - 3))
+    s.wire((xr, y_top + 41), (xr, y_m))
+    s.wire((xc, y_m), (xb, y_m))
+    s.sym(C, "C1", xc, y_m + 8, VAL["C1"], fp=FP["C1"])
+    s.wire((xc, y_m), (xc, y_m + 5)); s.wire((xc, y_m + 11), (xc, y_n))
+    s.sym(R, "R6", xb, y_m + 4, VAL["R6"], fp=FP["R6"])
+    s.sym(R, "R5", xb, y_m + 12, VAL["R5"], fp=FP["R5"])
+    s.wire((xb, y_m), (xb, y_m + 1)); s.wire((xb, y_m + 7), (xb, y_m + 9)); s.wire((xb, y_m + 15), (xb, y_n))
+    s.junc((xr, y_m))
 
 
 # ---------- 1) RC člen ----------
 s = Sheet("rc-clen", "RC člen pro TLPS-12-6", ox=14)
 s.sym(XT, "X1", 30, 30, VAL["X1"], mirror=True, fp=FP["X1"], ref_at=(-4, -1), val_at=(-4, 1), just="right")
-s.sym(XT, "X2", 30, 90, VAL["X2"], mirror=True, fp=FP["X2"], ref_at=(-4, -1), val_at=(-4, 1), just="right")
+s.sym(XT, "X2", 30, 98, VAL["X2"], mirror=True, fp=FP["X2"], ref_at=(-4, -1), val_at=(-4, 1), just="right")
 s.text("1: L′ z desky digestoře (za triakem)", 6, 27)
 s.text("2: L zdroje TLPS-12-6", 6, 35)
-s.text("1: N z desky digestoře", 6, 87)
-s.text("2: N zdroje TLPS-12-6", 6, 95)
-s.wire((34, 30), (40, 30)); s.wire((34, 32), (40, 32)); s.wire((40, 30), (40, 32)); s.wire((40, 30), (86, 30)); s.junc((40, 30))
+s.text("1: N z desky digestoře", 6, 95)
+s.text("2: N zdroje TLPS-12-6", 6, 103)
+s.wire((34, 30), (40, 30)); s.wire((34, 32), (40, 32)); s.wire((40, 30), (40, 32)); s.wire((40, 30), (74, 30)); s.junc((40, 30))
 s.label("L'", 44, 30)
-rc_clen(s, 50, 30, 68, 84)
-s.label("M", 92, 68); s.label("RB", 102, 76)
-s.label("R34", 86, 40); s.label("R23", 86, 48); s.label("R12", 86, 56)
-s.wire((40, 84), (102, 84)); s.junc((50, 84))
-s.wire((40, 84), (40, 90)); s.wire((34, 90), (40, 90)); s.wire((34, 92), (40, 92)); s.wire((40, 90), (40, 92)); s.junc((40, 90))
-s.label("N", 44, 84)
-s.text("RC člen paralelně ke vstupu zdroje TLPS-12-6", 6, 12, 2.0, bold=True)
-s.text("R1–R4: 100 Ω 5 W cementové v sérii, 5 mm nad deskou. Ztráta ~2 W celkem, ~0,5 W na kus.", 6, 16)
-s.text("C1–C4: odrušovač 0,1 µF X2 275 V~, dohromady 400 nF.", 6, 18.5)
-s.text("R5, R6: vybíjecí 2× 470 kΩ 0,6 W, vybijí C1–C4 pod 34 V za ~1 s. Celé zapojení je na 230 V!", 6, 21)
+rc_clen(s, 54, 30, 76, 92)
+s.label("M", 80, 76); s.label("RB", 90, 84)
+s.label("LF", 74, 40); s.label("R34", 74, 48); s.label("R23", 74, 56); s.label("R12", 74, 64)
+s.wire((40, 92), (90, 92)); s.junc((54, 92))
+s.wire((40, 92), (40, 98)); s.wire((34, 98), (40, 98)); s.wire((34, 100), (40, 100)); s.wire((40, 98), (40, 100)); s.junc((40, 98))
+s.label("N", 44, 92)
+s.text("RC člen paralelně ke vstupu zdroje TLPS-12-6", 6, 10, 2.0, bold=True)
+s.text("F1: pojistka 5 × 20 mm T 200 mA / 250 V. Kdyby se C1 prorazil, topily by odpory 132 W, pojistka obvod přeruší.", 6, 14)
+s.text("R1–R4: 100 Ω 5 W cementové v sérii, 5 mm nad deskou. Ztráta ~2,8 W celkem, ~0,7 W na kus.", 6, 16.5)
+s.text("C1: odrušovač 0,47 µF X2 275 V~, rozteč 22,5 mm.", 6, 19)
+s.text("R5, R6: vybíjecí 2× 470 kΩ 0,6 W, vybijí C1 pod 34 V za ~1 s. Celé zapojení je na 230 V!", 6, 21.5)
 s.save()
 
 # ---------- 2) celý obvod ----------
 s = Sheet("zapojeni", "Digestoř Amica OKC 951S: LED osvětlení")
-L, N = 40, 94                # řady vodičů L a N
+L, N = 40, 102               # řady vodičů L a N
 s.port("L 230 V~", 20, L); s.port("N 230 V~", 20, N)
 # řídicí deska digestoře
-s.box(26, 18, 84, 100)
+s.box(26, 18, 84, 108)
 s.text("Řídicí deska digestoře", 28, 22, 1.8, bold=True)
 s.wire((20, L), (53, L))
 s.sym("Triac_Thyristor:TIC226", "Q1", 56, L, "triak", rot=90, pins=("1", "2", "3"), ref_at=(-8, 4), val_at=(-8, 6))
-s.wire((59, L), (174, L))
+s.wire((59, L), (158, L))
 s.wire((44, L), (44, 30), (46, 30))
 s.sym(R, "Rs", 49, 30, "?", rot=90, ref_at=(-1, -3), val_at=(-0.5, 3))
 s.wire((52, 30), (58, 30))
@@ -185,32 +185,32 @@ s.wire((58, 43), (58, 54))
 s.box(42, 54, 76, 66, dash=False)
 s.text("řízení: krátké pulzy do gate,", 43.5, 59)
 s.text("rozsvěcí a zhasíná 5 s", 43.5, 62.5)
-s.wire((20, N), (174, N))
+s.wire((20, N), (158, N))
 s.label("L'", 88, L)
 # RC člen
-s.box(92, 26, 164, 100)
+s.box(92, 26, 148, 108)
 s.text("RC člen (naše deska)", 94, 30, 1.8, bold=True)
-rc_clen(s, 98, L, 78, N)
-s.junc((134, L), (98, N), (150, N))
-s.label("M", 140, 78)
+rc_clen(s, 98, L, 86, N)
+s.junc((118, L), (98, N), (134, N))
+s.label("M", 124, 86)
 # zdroj
-s.box(174, 32, 198, 100, dash=False)
-s.text("LED zdroj", 176, 60, 1.8, bold=True)
-s.text("TLPS-12-6", 176, 64, 1.8, bold=True)
-s.text("230 V~ / 12 V DC", 176, 68)
-s.text("6 W", 176, 71)
-s.text("L", 175, L + 1, 1.4); s.text("N", 175, N + 1, 1.4)
-s.text("+", 195, 55, 1.6); s.text("–", 195, 81, 1.6)
+s.box(158, 32, 182, 108, dash=False)
+s.text("LED zdroj", 160, 64, 1.8, bold=True)
+s.text("TLPS-12-6", 160, 68, 1.8, bold=True)
+s.text("230 V~ / 12 V DC", 160, 72)
+s.text("6 W", 160, 75)
+s.text("L", 159, L + 1, 1.4); s.text("N", 159, N + 1, 1.4)
+s.text("+", 179, 59, 1.6); s.text("–", 179, 85, 1.6)
 # LED
-s.wire((198, 54), (218, 54)); s.wire((198, 80), (218, 80))
-for ref, x in (("D1", 206), ("D2", 218)):
-    s.sym("Device:LED", ref, x, 67, "LED G4", rot=90, ref_at=(2.5, -1), val_at=(2.5, 1))
-    s.wire((x, 54), (x, 64)); s.wire((x, 70), (x, 80))
-s.junc((206, 54), (206, 80))
-s.text("2× EMOS G4 1,9 W", 200, 84)
+s.wire((182, 58), (202, 58)); s.wire((182, 84), (202, 84))
+for ref, x in (("D1", 190), ("D2", 202)):
+    s.sym("Device:LED", ref, x, 71, "LED G4", rot=90, ref_at=(2.5, -1), val_at=(2.5, 1))
+    s.wire((x, 58), (x, 68)); s.wire((x, 74), (x, 84))
+s.junc((190, 58), (190, 84))
+s.text("2× EMOS G4 1,9 W", 184, 88)
 # vysvětlení
-s.text("Svítí: triak spíná krátkým pulzem na začátku každé půlvlny. Nabíjecí proud C1–C4 přes R1–R4 ho spolehlivě sepne.", 22, 108, 1.5)
-s.text("Zhasnuto: triak je rozpojený, ale Rs + Cs propouští pár mA. Cs a C1–C4 tvoří dělič: na zdroji zbude", 22, 112, 1.5)
-s.text("230 V · 100 / (100 + 400) = 46 V~, což je málo na to, aby zdroj naskočil. Naměřeno 46 V~.", 22, 115.5, 1.5)
-s.text("Cs je spočítaný z naměřeného napětí. Rs a typ triaku neznáme, výsledek děliče na nich prakticky nezávisí.", 22, 119.5, 1.5)
+s.text("Svítí: triak spíná krátkým pulzem na začátku každé půlvlny. Nabíjecí proud C1 přes R1–R4 ho spolehlivě sepne.", 22, 116, 1.5)
+s.text("Zhasnuto: triak je rozpojený, ale Rs + Cs propouští pár mA. Cs a C1 tvoří dělič: na zdroji zbude", 22, 120, 1.5)
+s.text("230 V · 100 / (100 + 470) = 40 V~, což je málo na to, aby zdroj naskočil. Se 400 nF bylo naměřeno 46 V~ a neblikalo.", 22, 123.5, 1.5)
+s.text("Cs je spočítaný z naměřeného napětí. Rs a typ triaku neznáme, výsledek děliče na nich prakticky nezávisí.", 22, 127.5, 1.5)
 s.save()

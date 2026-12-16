@@ -1,4 +1,4 @@
-// Krabička pro RC člen (4× 100 Ω 5 W, 4× 100 nF X2, 2× 470 kΩ, 2× svorkovnice 5 mm)
+// Krabička pro RC člen (4× 100 Ω 5 W, 470 nF X2, pojistka 5 × 20, 2× 470 kΩ, 2× svorkovnice 5 mm)
 // Materiál: PETG. Rozmístění součástek odpovídá ../kicad/layout.py.
 // Render: openscad -D 'part="telo"' -o krabicka-telo.stl krabicka.scad
 // part = "telo" | "viko" | "nahled" | "zavrena" | "kolize" | "kolize-viko" (kolize = průniky, mají být prázdné)
@@ -47,14 +47,16 @@ nub_h = 2;         // výška zubu
 res    = [10, 22, 10];          // odpor 5 W (š × d × v), naměřeno
 res_z  = 5;                     // výška odporu nad deskou
 res_c  = [14, 19, 24, 29];      // sloupce odporů
-res_r  = 6.5;                   // střed odporu (vývody v řadách 1 a 12)
-cap    = [6, 13, 12];           // odrušovač 100 nF X2, naměřeno
-cap_p  = [[5, 3], [8, 3], [5, 9], [8, 9]];   // středy kondenzátorů
+res_r  = 7.5;                   // střed odporu (vývody v řadách 2 a 13)
+cap    = [7, 26.5, 17];         // odrušovač 470 nF X2, rozteč 22,5 mm (rozměr s rezervou)
+cap_p  = [9, 6.5];              // střed kondenzátoru
+fuse   = [9.4, 24.4, 16];       // držák pojistky PTF78 s krytem BS232 (bez krytu 11,5 mm, výška krytu odhad)
+fuse_p = [5, 7.5];
 term_r = [5, 9];                // středy svorkovnic X2 (N) a X1 (L′)
-rb_p   = [[10, 3], [11, 5]];    // těla R5 a R6 (nastojato)
+rb_p   = [[11, 2], [11, 6]];    // těla R6 a R5 (nastojato)
 // vývody a ohyby spojů zespodu (viz LINKS v layout.py), pro kontrolu se sloupky
-spoje  = [[1,4],[1,6],[3,6],[8,7],[3,7],[3,1],[5,1],[8,1],[10,1],[5,5],[8,5],[10,5],[11,5],[10,11],[5,11],[8,11],[14,11],[14,12],
-          [10,3],[11,3],[14,1],[19,1],[19,12],[24,12],[24,1],[29,1],[1,8],[1,10],[3,10],[3,14],[29,14],[29,12]];
+spoje  = [[1,4],[1,6],[7,6],[7,11],[9,11],[11,11],[11,8],[1,8],[1,10],[3,10],[3,12],[5,12],[5,3],[5,0],[29,0],[29,2],
+          [9,2],[11,2],[14,2],[11,4],[11,6],[14,13],[19,13],[19,2],[24,2],[24,13],[29,13]];
 
 inner_x = board_x + clr + clr_left;
 inner_y = board_y + 2*clr;
@@ -164,10 +166,10 @@ module soucastky() {
     color("darkgoldenrod") deska();
     for (c = res_c) {
         color("white") translate([hx(c) - res[0]/2, hy(res_r) - res[1]/2, top + res_z]) cube(res);
-        color("silver") for (r = [1, 12]) translate([hx(c), hy(r), top]) cylinder(d = 0.8, h = res_z + res[2]/2);
+        color("silver") for (r = [2, 13]) translate([hx(c), hy(r), top]) cylinder(d = 0.8, h = res_z + res[2]/2);
     }
-    for (p = cap_p)
-        color("gold") translate([hx(p[0]) - cap[0]/2, hy(p[1]) - cap[1]/2, top]) cube(cap);
+    color("gold") translate([hx(cap_p[0]) - cap[0]/2, hy(cap_p[1]) - cap[1]/2, top]) cube(cap);
+    color("yellowgreen") translate([hx(fuse_p[0]) - fuse[0]/2, hy(fuse_p[1]) - fuse[1]/2, top]) cube(fuse);
     for (p = rb_p)
         color("tan") translate([hx(p[0]), hy(p[1]), top + 1]) cylinder(d = 2.5, h = 8);
     for (r = term_r)
@@ -197,5 +199,6 @@ else {
 echo(str("krabicka zvenku: ", outer_x, " x ", outer_y, " x ", outer_h + lid_t, " mm (s vikem)"));
 echo(str("odpor-stena Y: ", hy(res_r) - res[1]/2 - wall, " / ", outer_y - wall - hy(res_r) - res[1]/2, " mm"));
 echo(str("odpor-stena X: ", outer_x - wall - hx(res_c[3]) - res[0]/2, " mm; odpor-viko: ", outer_h - (top + res_z + res[2]), " mm"));
-echo(str("mezera mezi odpory: ", (res_c[1] - res_c[0])*g - res[0], " mm; kondenzator-odpor (X): ", hx(res_c[0]) - res[0]/2 - hx(8) - cap[0]/2, " mm"));
+echo(str("mezera mezi odpory: ", (res_c[1] - res_c[0])*g - res[0], " mm; kondenzator-odpor (X): ", hx(res_c[0]) - res[0]/2 - hx(cap_p[0]) - cap[0]/2, " mm"));
+echo(str("pojistka-viko: ", outer_h - (top + fuse[2]), " mm; kondenzator-viko: ", outer_h - (top + cap[2]), " mm; svorkovnice-pojistka: ", hx(fuse_p[0]) - fuse[0]/2 - (bx + 7.6), " mm; pojistka-kondenzator: ", hx(cap_p[0]) - cap[0]/2 - hx(fuse_p[0]) - fuse[0]/2, " mm"));
 echo(str("vystupek-deska (X): ", bx - 0.8 - (lid_x + boss_d/2), " mm; stena-svorkovnice: ", bx - 0.8 - wall, " mm"));
