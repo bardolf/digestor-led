@@ -25,7 +25,7 @@ clr_left = 10;     // vlevo víc místa, aby šly kabely ohnout do svorek
 wall     = 2.4;
 floor_t  = 2.4;
 standoff = 6;      // výška sloupků pod deskou
-above    = 30;     // nad deskou: odpor 10 mm nad deskou + 10 mm tělo + 10 mm vzduch
+above    = 20;     // nad deskou: odpor 5 mm nad deskou + 10 mm tělo + 5 mm vzduch
 lid_t    = 2.4;
 lip_h    = 3;      // osazení víka, které zapadne dovnitř
 lip_w    = 1.6;
@@ -45,7 +45,7 @@ nub_h = 2;         // výška zubu
 
 // --- součástky; polohy v děrách desky ---
 res    = [10, 22, 10];          // odpor 5 W (š × d × v), naměřeno
-res_z  = 10;                    // výška odporu nad deskou
+res_z  = 5;                     // výška odporu nad deskou
 res_c  = [14, 19, 24, 29];      // sloupce odporů
 res_r  = 6.5;                   // střed odporu (vývody v řadách 1 a 12)
 cap    = [6, 13, 12];           // odrušovač 100 nF X2, naměřeno
@@ -77,6 +77,7 @@ function cable_y() = [hy(4.5), hy(9.5)];  // naproti svorkovnicím: kabely: z de
 function lid_y() = [wall + boss_d/2, outer_y - wall - boss_d/2];
 function tab_y() = [outer_y/2 - 12, outer_y/2 + 12];
 lid_x = wall + boss_d/2;
+vent_h = outer_h - tab_h - 0.3 - 2.5 - (top + 2);   // štěrbiny končí 2,5 mm pod otvory pro jazýčky
 
 // ---------- tělo ----------
 module boss() {
@@ -113,7 +114,7 @@ module telo() {
         // větrání: pravá stěna pod deskou i nad ní
         for (i = [0:3]) {
             translate([outer_x - wall - 1, outer_y/2 - 16 + i*9.33, floor_t + 1]) cube([wall + 2, 4, standoff - 2]);
-            translate([outer_x - wall - 1, outer_y/2 - 16 + i*9.33, top + 2]) cube([wall + 2, 4, 14]);
+            translate([outer_x - wall - 1, outer_y/2 - 16 + i*9.33, top + 2]) cube([wall + 2, 4, vent_h]);
         }
         // větrání: delší stěny pod odpory (přívod vzduchu)
         for (i = [0:7], y = [-1, outer_y - wall - 1])

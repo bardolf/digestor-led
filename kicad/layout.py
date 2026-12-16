@@ -35,10 +35,10 @@ PARTS = [
     ("C4", "100n X2", _C,  (8, 11, "M"), (8, 7, "N"),    ""),
     ("R5", "470k",    _RB, (10, 3, "RB"), (10, 1, "N"),   "vybíjecí, nastojato"),
     ("R6", "470k",    _RB, (11, 5, "M"),    (11, 3, "RB"),   "vybíjecí, nastojato"),
-    ("R1", "100R 5W", _RP, (14, 1, "R12"), (14, 12, "M"),  "10 mm nad deskou"),
-    ("R2", "100R 5W", _RP, (19, 12, "R23"), (19, 1, "R12"), "10 mm nad deskou"),
-    ("R3", "100R 5W", _RP, (24, 1, "R34"), (24, 12, "R23"),  "10 mm nad deskou"),
-    ("R4", "100R 5W", _RP, (29, 12, "L'"), (29, 1, "R34"),  "10 mm nad deskou"),
+    ("R1", "100R 5W", _RP, (14, 1, "R12"), (14, 12, "M"),  "5 mm nad deskou"),
+    ("R2", "100R 5W", _RP, (19, 12, "R23"), (19, 1, "R12"), "5 mm nad deskou"),
+    ("R3", "100R 5W", _RP, (24, 1, "R34"), (24, 12, "R23"),  "5 mm nad deskou"),
+    ("R4", "100R 5W", _RP, (29, 12, "L'"), (29, 1, "R34"),  "5 mm nad deskou"),
 ]
 
 # spoje po spodní straně (holý drát / ohnutý vývod): uzel, body (c, r)

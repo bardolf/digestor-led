@@ -42,7 +42,7 @@ Místo UP830EP poslouží každá deska s **oddělenými** body 2,54 mm a aspoň
 
 ## Deska
 
-34 × 15 děr (86,4 × 38,1 mm). Zleva svorky, kondenzátory, vybíjecí odpory a výkonové odpory 10 mm nad deskou.
+34 × 15 děr (86,4 × 38,1 mm). Zleva svorky, kondenzátory, vybíjecí odpory a výkonové odpory 5 mm nad deskou.
 
 ![Osazená deska](kicad/render-3d.png)
 
@@ -79,7 +79,7 @@ Díry se číslují (sloupec, řada) od nuly, (0, 0) je vlevo dole při pohledu 
 2. Zapájet svorkovnice otvory pro vodiče ven z desky. Kdyby vývody nešly do děr, převrtat je na 1,3 mm.
 3. Mezi svorkami N a L′ odloupnout prázdné plošky (1, 7) a (2, 7), třeba zahřátím páječkou. Je tam plných 230 V.
 4. Zapájet kondenzátory a vybíjecí odpory, vývody ohnout podle obrázku zespodu a spojit.
-5. Odporům R1–R4 ohnout vývody na rozteč 27,9 mm (11 děr). Při pájení je podložit 10mm proužkem a ten pak vytáhnout.
+5. Odporům R1–R4 ohnout vývody na rozteč 27,9 mm (11 děr). Při pájení je podložit 5mm proužkem a ten pak vytáhnout.
 6. Propojit řetěz odporů a nakonec drát L′ po řadě 14.
 7. **Změřit ohmmetrem:** X1 → M asi 400 Ω, M → X2 asi 940 kΩ, X1 → X2 asi 940 kΩ. Nikde zkrat. Údaj v MΩ se chvíli ustaluje, měřák nabíjí kondenzátory.
 8. Po vyzkoušení očistit tavidlo a stranu pájení přelakovat izolačním lakem na plošné spoje. V digestoři je mastno a vlhko.
@@ -88,7 +88,7 @@ Projekt pro KiCad 10 je ve složce [`kicad/`](kicad/): schéma a deska `rc-clen`
 
 ## Krabička
 
-Zvenku **103 × 47 × 42 mm** včetně víka, z PETG. Soubory pro tisk: [`krabicka-telo.stl`](krabicka/krabicka-telo.stl) a [`krabicka-viko.stl`](krabicka/krabicka-viko.stl), parametrický model [`krabicka.scad`](krabicka/krabicka.scad). Po změně modelu vše přegeneruje `krabicka/build.sh`.
+Zvenku **103 × 47 × 32 mm** včetně víka, z PETG. Soubory pro tisk: [`krabicka-telo.stl`](krabicka/krabicka-telo.stl) a [`krabicka-viko.stl`](krabicka/krabicka-viko.stl), parametrický model [`krabicka.scad`](krabicka/krabicka.scad). Po změně modelu vše přegeneruje `krabicka/build.sh`.
 
 ![Krabička otevřená se součástkami a zavřená](krabicka/nahled.png)
 
@@ -98,7 +98,7 @@ Zvenku **103 × 47 × 42 mm** včetně víka, z PETG. Soubory pro tisk: [`krabic
 - **Víko** se na straně odporů zasune jazýčky do štěrbin ve stěně, u kabelů ho drží dva šrouby 3 × 10 mm.
 - **Větrání** je ve víku nad odpory a ve stěnách kolem nich, nezakrývat.
 
-Odpory mají k delším stěnám 9 a 11 mm, k víku 10 mm.
+Odpory mají k delším stěnám 9 a 11 mm, k víku 5 mm.
 
 ## Montáž do digestoře
 
@@ -107,7 +107,7 @@ Odpory mají k delším stěnám 9 a 11 mm, k víku 10 mm.
 3. **Výstup:** +12 V a − zdroje na dva dráty, které vedly ze SEC ke světlům. Na polaritě nezáleží, LED mají usměrňovač.
 4. Osadit LED. Piny neohýbat silou, vedou rovnou do destičky s elektronikou.
 5. Zdroj i krabičku upevnit, nejlépe na místo po trafu. Vše musí být kryté proti dotyku.
-6. Zapnout, vypnout a zkontrolovat, že LED neblikají. Pak nechat 30 minut svítit a po odpojení ze zásuvky ověřit, že krabička nikde neměkne.
+6. Zapnout, vypnout a zkontrolovat, že LED neblikají. Pak nechat 30 minut svítit a po odpojení ze zásuvky ověřit, že krabička nikde neměkne, hlavně víko nad odpory.
 
 ## Dobré vědět
 

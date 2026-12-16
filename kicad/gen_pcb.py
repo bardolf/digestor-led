@@ -15,7 +15,7 @@ from layout import COLS, ROWS, PITCH, BOARD_W, BOARD_H, MOUNT, NETS, PARTS, LINK
 HERE = os.path.dirname(os.path.abspath(__file__))
 FPDIR = "/usr/share/kicad/footprints"
 X0, Y0 = 100.0, 60.0                     # levý horní roh desky v souřadnicích KiCadu (mm)
-RES_LIFT = 10.0                          # výkonové odpory 10 mm nad deskou
+RES_LIFT = 5.0                           # výkonové odpory 5 mm nad deskou
 
 
 def mm(v):

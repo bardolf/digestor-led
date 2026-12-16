@@ -648,7 +648,7 @@
 (junction (at 68.58 114.3) (diameter 0) (color 0 0 0 0) (uuid "86c6306c-8573-574f-95e5-b5604f79bde1"))
 (label "N" (at 73.66 106.68 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "4ea4f40a-90ee-5947-b629-58497e0a3fa8"))
 (text "RC člen paralelně ke vstupu zdroje TLPS-12-6" (exclude_from_sim no) (at 25.4 15.24 0) (effects (font (size 2.0 2.0) (bold yes)) (justify left bottom)) (uuid "01696214-01c3-5d9f-9d58-64a5d6136284"))
-(text "R1–R4: 100 Ω 5 W cementové v sérii, 10 mm nad deskou. Ztráta ~2 W celkem, ~0,5 W na kus." (exclude_from_sim no) (at 25.4 20.32 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "b449aed6-bf1b-51e5-b93d-a02f88804ecc"))
+(text "R1–R4: 100 Ω 5 W cementové v sérii, 5 mm nad deskou. Ztráta ~2 W celkem, ~0,5 W na kus." (exclude_from_sim no) (at 25.4 20.32 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "b449aed6-bf1b-51e5-b93d-a02f88804ecc"))
 (text "C1–C4: odrušovač 0,1 µF X2 275 V~, dohromady 400 nF." (exclude_from_sim no) (at 25.4 23.495 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "5e274a5e-86f9-5106-8130-ee453a48d3c9"))
 (text "R5, R6: vybíjecí 2× 470 kΩ 0,6 W, vybijí C1–C4 pod 34 V za ~1 s. Celé zapojení je na 230 V!" (exclude_from_sim no) (at 25.4 26.67 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "c9795148-4166-5513-a86d-3d0d7c77db7f"))
 (sheet_instances (path "/" (page "1")))
