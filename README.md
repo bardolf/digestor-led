@@ -88,7 +88,9 @@ Projekt pro KiCad 10 je ve složce [`kicad/`](kicad/): schéma a deska `rc-clen`
 
 ## Krabička
 
-Zvenku **103 × 47 × 42 mm** včetně víka, z PETG. Soubory pro tisk: [`krabicka-telo.stl`](krabicka/krabicka-telo.stl) a [`krabicka-viko.stl`](krabicka/krabicka-viko.stl), parametrický model [`krabicka.scad`](krabicka/krabicka.scad).
+Zvenku **103 × 47 × 42 mm** včetně víka, z PETG. Soubory pro tisk: [`krabicka-telo.stl`](krabicka/krabicka-telo.stl) a [`krabicka-viko.stl`](krabicka/krabicka-viko.stl), parametrický model [`krabicka.scad`](krabicka/krabicka.scad). Po změně modelu vše přegeneruje `krabicka/build.sh`.
+
+![Krabička otevřená se součástkami a zavřená](krabicka/nahled.png)
 
 - **Tisk:** tělo dnem dolů, víko vnější plochou dolů, bez podpěr, 3–4 perimetry, výplň asi 25 %.
 - **Deska** se spustí shora na čtyři sloupky a přišroubuje šrouby 3 × 8 mm.

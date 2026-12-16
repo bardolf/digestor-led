@@ -1,9 +1,12 @@
 // Krabička pro RC člen (4× 100 Ω 5 W, 4× 100 nF X2, 2× 470 kΩ, 2× svorkovnice 5 mm)
 // Materiál: PETG. Rozmístění součástek odpovídá ../kicad/layout.py.
 // Render: openscad -D 'part="telo"' -o krabicka-telo.stl krabicka.scad
-// part = "telo" | "viko" | "nahled" | "kolize" (kolize = průnik součástek s krabičkou, má být prázdný)
+// part = "telo" | "viko" | "nahled" | "zavrena" | "kolize" | "kolize-viko" (kolize = průniky, mají být prázdné)
+// Vše najednou (STL, kontrola, náhled do README): ./build.sh
 
 part = "nahled";
+barva = "#6f8fb5";        // jen pro náhled
+barva_vika = "#8aa8cc";
 
 g = 2.54;          // rozteč děr univerzální desky
 
@@ -182,10 +185,11 @@ else if (part == "kolize") intersection() {
     translate([0, 0, 0.05]) soucastky();
 }
 else if (part == "kolize-viko") intersection() { telo(); translate([0, 0, 0.05]) viko_nasazene(); }
+else if (part == "zavrena") { color(barva) telo(); color(barva_vika) viko_nasazene(); }
 else {
-    telo();
+    color(barva) telo();
     soucastky();
-    translate([0, 0, 26]) viko_nasazene();
+    translate([0, 0, 40]) color(barva_vika) viko_nasazene();
 }
 
 // kontrola odstupů
