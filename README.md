@@ -21,7 +21,7 @@ Na řídicí desce je přes triak **snubber asi 100 nF**. Vychází to ze dvou m
 
 - **Po vypnutí** snubber propouští pár mA a zdroj by z nich nabíhal a blikal. Se 400 nF na vstupu mu zbude jen 46 V~, a to mu na start nestačí. Kapacita musí být aspoň 4× větší než snubber.
 - **Po zapnutí** potřebuje triak proud hned, jak dostane pulz do gate, jinak se zase zavře. Zdroj sám bere proud jen kolem vrcholu sinusovky, kondenzátory ho dodají okamžitě.
-- **Odpory** omezí špičku proudu triakem na asi 1 A. Ztrátu určuje kapacita, ne odpor: trvale asi **2 W**, tedy 0,5 W na každý ze čtyř odporů. Povrch bude mít odhadem 50–60 °C, což kondenzátorům (do 110 °C) ani PETG nevadí.
+- **Odpory** omezí špičku proudu, kterým se kondenzátory přebíjejí přes triak, na 0,8 A (při zhasínání 1,3 A). Ztrátu určuje kapacita, ne odpor: trvale asi **2 W**, tedy 0,5 W na každý ze čtyř odporů. Povrch bude mít odhadem 50–60 °C, což kondenzátorům (do 110 °C) ani PETG nevadí.
 
 Interaktivní simulace bez RC členu a s ním: [`rc-triak.html`](rc-triak.html), online <https://claude.ai/artifact/DWTekKRZ6fz2Qa57h8zobM>.
 
@@ -33,9 +33,10 @@ Interaktivní simulace bez RC členu a s ním: [`rc-triak.html`](rc-triak.html),
 | Ztráta trafa / zdroje | asi 3–4 W | asi 1 W |
 | RC člen (R1–R4) | – | asi 2,1 W |
 | Vybíjecí odpory (R5, R6) | – | 0,08 W |
-| **Celkem** | **asi 43 W** | **asi 7 W** |
+| Snubber na desce digestoře | téměř 0 | asi 0,45 W |
+| **Celkem** | **asi 43 W** | **asi 7,5 W** |
 
-O 84 % méně, při hodině svícení denně zhruba 13 kWh ročně. Ztráty trafa a zdroje jsou odhad (u zdroje s účinností 80 %), ztráta RC členu je ze simulace.
+O 83 % méně, při hodině svícení denně zhruba 13 kWh ročně. Ztráty trafa a zdroje jsou odhad (u zdroje s účinností 80 %), ztráta RC členu a snubberu je ze simulace.
 
 ## Součástky
 
@@ -121,14 +122,52 @@ Odpory mají k delším stěnám 9 a 11 mm, k víku 5 mm.
 5. Zdroj i krabičku upevnit, nejlépe na místo po trafu. Vše musí být kryté proti dotyku.
 6. Zapnout, vypnout a zkontrolovat, že LED neblikají. Pak nechat 30 minut svítit a po odpojení ze zásuvky ověřit, že krabička nikde neměkne, hlavně víko nad odpory.
 
+## Proudy a napětí v obvodu
+
+Spočítáno stejným modelem, jaký je v [`rc-triak.html`](rc-triak.html), pro finální hodnoty součástek. Kontrola: součet ztrát souhlasí s příkonem ze sítě na 0,2 % a ve zhasnutém stavu vychází na vstupu zdroje 45 V~, naměřeno bylo 46 V~. Hodnoty jsou **efektivní / špička**, sloupec Zhasíná je nejvyšší špička během těch 5 s.
+
+### Proud ve větvích
+
+| Větev | Svítí | Zhasíná | Zhasnuto |
+|---|---|---|---|
+| Přívod ze sítě | 88 mA / 0,76 A | 6,1 A | 5,8 / 8 mA |
+| Triak | 111 mA / 1,4 A | 6,6 A | 0 |
+| Snubber R<sub>s</sub> + C<sub>s</sub> | 31 mA / 0,63 A | 1,1 A | 5,8 / 8 mA |
+| RC člen (R1–R4, C1–C4 dohromady) | 74 mA / 0,76 A | 1,3 A | 5,7 / 8 mA |
+| Vstup zdroje | 45 mA / 0,17 A | 5,5 A | 0,9 / 3 mA |
+| Vybíjecí odpory R5, R6 | 0,3 mA | 0,3 mA | 0,05 mA |
+| Výstup 12 V do obou LED | 0,32 A | 0,32 A | 0 |
+
+- **Svítí:** deska sepne triak, kondenzátory se přebijí a hned potom si vezme proud zdroj. Proto jsou špičky mnohonásobně vyšší než efektivní hodnota.
+- **Zhasíná:** těch 5–6 A jsou krátké nabíjecí pulzy zdroje na úplném konci zhasínání. Nejdou přes RC člen a závisí na vnitřku zdroje, který je v modelu jen odhadnutý.
+- **Zhasnuto:** triak nevede. Jediná cesta je přes snubber a RC člen v sérii: 230 V · 2π · 50 Hz · 80 nF = 5,8 mA.
+
+### Napětí a ztráty na součástkách
+
+| Součástka | Napětí, když svítí | Nejvyšší špička* | Ztráta, když svítí | Co snese |
+|---|---|---|---|---|
+| R1–R4, každý | 7 / 76 V | 140 V | 0,54 W, při zhasínání až 1,3 W | 5 W, 350 V |
+| C1–C4, každý | 272 / 325 V, 18 mA | 358 V | zanedbatelná | 275 V~, tedy 389 V špička |
+| R5, R6, každý | 136 / 162 V | 179 V | 0,04 W | 0,6 W, 250 V |
+| Vstup zdroje | 273 / 325 V | 358 V | 4,8 W včetně LED | stejná špička jako přímo na síti |
+| Triak | 107 / 300 V | 560 V | pod 0,1 W (odhad) | 600 V a 25 A, je-li to BT136-600 |
+| C<sub>s</sub> na desce | 107 / 296 V | 560 V | zanedbatelná | neznámé |
+| R<sub>s</sub> na desce | 15 / 296 V | 560 V | **0,45 W**, při zhasínání až 1,3 W | neznámé |
+
+\* Při zhasínání a síti o 10 % vyšší.
+
+- **Ztráta v R1–R4** vyjde i ručně: kondenzátory se přebíjejí 100× za sekundu o asi 330 V, tedy 100 · ½ · 400 nF · (330 V)² ≈ 2,2 W.
+- **Naše součástky** mají rezervu všechny. Nejmenší je u kondenzátorů, 8 % při síti o 10 % vyšší.
+- **Snubber na desce digestoře zatěžujeme víc než halogeny.** Nabíjí se teď v každé půlvlně na 300 V a při sepnutí se vybije do R<sub>s</sub>. Ztráta 0,45 W závisí jen na C<sub>s</sub>, ne na hodnotě R<sub>s</sub>. S halogeny byla téměř nulová. Až bude deska otevřená, zkontrolovat, že **R<sub>s</sub> je aspoň na 1 W** a C<sub>s</sub> je třídy X2 nebo aspoň na 630 V.
+
 ## Dobré vědět
 
 - **Před každým zásahem** vypnout jistič a na svorkách změřit napětí. Vybíjecí odpory srazí 325 V pod 34 V asi za sekundu.
 - **Zhasínání trvá 5 s:** LED svítí naplno a pak zhasnou. Plynule ztmavnout nemůžou, zdroj není stmívatelný.
 - **Trvale ztlumené světlo nepoužívat.** Kdyby ho digestoř uměla, odpory by dostávaly asi 5 W místo 2 W.
 - **Vrátí-li se po letech blikání ve vypnutém stavu**, zestárly kondenzátory a ztratily kapacitu. Vyměnit C1–C4.
-- **Kondenzátory na 275 V~ stačí.** Údaj je efektivní hodnota střídavého napětí, ve špičce to je 389 V. Na kondenzátorech je nejvýš špička sítě, 325 V (při síti o 10 % vyšší 358 V). Skok až 515 V při sepnutí triaku je rozdíl mezi sítí a nabitým kondenzátorem a zachytí ho odpory, na každý připadne asi 130 V.
-- **Triak je při zhasínání víc namáhaný:** kondenzátory drží napětí minulé půlvlny, takže krátce blokuje asi 515 V místo 325 V (při síti o 10 % vyšší 567 V, spočítáno simulací). To je pod 600 V, které mají nejslabší běžné typy jako BT136-600. Typ našeho triaku není ověřený. Deska je nejspíš EAE 3TV4/G/3B/WNF, náhradní díl Amica 1012778.
+- **Kondenzátory na 275 V~ stačí.** Údaj je efektivní hodnota střídavého napětí, ve špičce to je 389 V. Na kondenzátorech je nejvýš špička sítě, 325 V (při síti o 10 % vyšší 358 V). Skok až 510 V při sepnutí triaku je rozdíl mezi sítí a nabitým kondenzátorem a zachytí ho odpory, na každý připadne asi 130 V.
+- **Triak je při zhasínání víc namáhaný:** kondenzátory drží napětí minulé půlvlny, takže krátce blokuje asi 510 V místo 325 V (při síti o 10 % vyšší 560 V, spočítáno simulací). To je pod 600 V, které mají nejslabší běžné typy jako BT136-600. Typ našeho triaku není ověřený. Deska je nejspíš EAE 3TV4/G/3B/WNF, náhradní díl Amica 1012778.
 - **Kdyby zlobila tlačítka nebo motor**, RC člen odpojit, může desku rušit.
 
 Jak jsme k řešení došli a co se zavrhlo, je v [HISTORIE.md](HISTORIE.md).
