@@ -112,3 +112,11 @@ TLPS −  ─────┴─────────────────�
 - Zkouška s 390 nF místo 4× 100 nF (odpory 220 + 150 Ω): po vypnutí 46 V~, stejně jako se 4× 100 nF, LED neblikají. Z toho C13 = 390 · 46 / (230 − 46) ≈ 98 nF.
 - Rezerva je ale stejně tenká jako se 4× 100 nF: při síti o 10 % vyšší by zdroj dostal ve špičce asi 72 V a mohl by naskakovat. Proto finálně C1 390 nF a k němu paralelně C2 100 nF, dohromady 490 nF a po vypnutí asi 38 V~. Ztráta v odporech vzroste z 2,8 na 2,9 W.
 - Kvůli C2 by se dlouhá deska prodloužila na 37 × 15 děr a krabička na 111 mm. Místo v digestoři ale dovolí nejvýš 90 mm na délku a 70 mm na šířku, proto je deska přeskládaná na 28 × 22 děr: odpory naležato pod sebou, C2 nad C1. Krabička vyšla 88 × 67 × 32 mm.
+
+## Po montáži (18. 12. 2026)
+
+- Krabička je hotová, zavřená a namontovaná v digestoři.
+- Zhasnutá světla jednou blikala, nanejvýš pár desítek sekund. V kuchyni přitom nic neběželo, ani motor, ani varná deska. Zatím se to nezopakovalo.
+- Z jednoho případu se příčina určit nedá. Napětí po vypnutí je 38 V~ (při síti 253 V asi 42 V~), tedy pod hranicí 46–56 V~, kde zdroj při zkouškách naskakoval. V úvahu přichází delší rušení ze sítě (třeba telegram HDO), občas povolený kontakt v RC členu nebo pulzy z řídicí desky digestoře.
+- **Další 100 nF paralelně (590 nF) zavrženo.** Po vypnutí by bylo 33 V~, ale triak by při zhasínání a síti o 10 % vyšší dostal ve špičce 601 V (BTA12-600BW snese 600 V) a ztráta v odporech by vzrostla o 31 %. Na rušení ze sítě ani na povolený kontakt by navíc nepomohl.
+- **Když se to zopakuje:** zapsat čas a jestli předtím svítila světla. Po zhasnutí změřit napětí na vstupu zdroje. Kolem 38 V~ znamená, že RC člen je v pořádku, a pak postavit obvod se zpožděným zapnutím LED na straně 12 V (oddíl výše). Výrazně víc znamená povolený spoj nebo vadnou pojistku v krabičce.
