@@ -33,7 +33,7 @@ Zavrhnuto:
 
 Co z toho vyšlo:
 
-- **Snubber na desce má asi 100 nF.** Z dělení napětí vychází 97 nF (56 V na 300 nF) a 100 nF (46 V na 400 nF).
+- **Kondenzátor přes triak na desce má asi 100 nF.** Z dělení napětí vychází 97 nF (56 V na 300 nF) a 100 nF (46 V na 400 nF). Po otevření desky 18. 12. se potvrdilo: je to C13 100 nF X2 přes triak a cívku L2.
 - **Zdroj naskakuje mezi 46 a 56 V~**, tedy při 65–80 V ve špičce. Rezerva se 4 kondenzátory je malá, proto finálně 470 nF.
 - **Deska budí gate krátkými pulzy.** Po zapnutí napětí na kondenzátorech přeleze 300 V, protože triak zhasíná u vrcholu sinusovky a kondenzátory drží ±325 V. Kdyby deska gate držela, měřák by ukázal 230 V.
 - **Teplota odporů** po 10 minutách: 220 Ω asi 81 °C, 150 Ω asi 69 °C, dál už nerostla. Proto finálně čtyři stejné odpory, každý s čtvrtinou ztráty.
@@ -98,3 +98,10 @@ TLPS −  ─────┴─────────────────�
 - Stačí ho zapájet na kousek univerzální desky, zaizolovat bužírkou a vložit do malé krabičky. Je celý na bezpečných 12 V.
 - Funguje i bez RC. Svítí-li zdroj bez RC stabilně a vadí jen záblesky, stačí tento obvod a RC odpadá i s jeho ztrátou.
 - Pokud LED při zapnutí naběhnou příliš pomalu, zmenšit C1.
+
+## Otevřená deska digestoře (18. 12. 2026)
+
+- Na desce EAE-3T je triak BTA12-600BW, optotriak MOC3052, u triaku C13 100 nF / 275 V X2 a cívka L2 4,6 mH / 0,76 A. Zespodu SMD odpor 102 (1 kΩ, 1206).
+- Odpor 1 kΩ vypadal jako odpor snubberu, který by teď byl přetížený (simulace: 0,5 W trvale v pouzdře na 0,25 W). Po vypájení ale svod ve vypnutém stavu zůstal: bez RC členu LED blikala, s 300 nF blikala po vypnutí, se 400 nF byla v pořádku. Teplota odporů 220 + 150 Ω vyšla stejně jako 15. 12.
+- Prozvonění ukázalo, že odpor 1 kΩ je mezi G a A1 triaku (odpor gatu) a C13 vede z A2 na vzdálený konec cívky L2. Snubber s odporem na desce není, C13 je odrušovací filtr přes triak i cívku. Odpor patří zpátky.
+- Odpor 1 kΩ připájen zpět. Na desce mezi G a A1 měří 65 Ω, protože je paralelně s vnitřním přechodem gate–A1 triaku (desítky Ω). Triak přeměřen, je v pořádku.
