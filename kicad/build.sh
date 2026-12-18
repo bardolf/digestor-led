@@ -29,12 +29,13 @@ PY
 echo "kontrola desky v pořádku"
 
 # schémata
-for n in zapojeni rc-clen; do
+for n in zapojeni rc-clen deska-digestore; do
   kicad-cli sch export svg --exclude-drawing-sheet --no-background-color -o "$TMP" $n.kicad_sch >/dev/null
   rsvg-convert -b white -d 200 -p 200 "$TMP/$n.svg" -o "$TMP/$n.png"
 done
 magick "$TMP/zapojeni.png" -trim +repage -bordercolor white -border 30 -strip zapojeni.png
 magick "$TMP/rc-clen.png" -trim +repage -bordercolor white -border 30 -strip schema.png
+magick "$TMP/deska-digestore.png" -trim +repage -bordercolor white -border 30 -strip deska-digestore.png
 
 # plánky s čísly děr (shora, zespodu zrcadlově), tmavý potisk na bílém pozadí
 mkdir -p "$KICAD_CONFIG_HOME/10.0/colors"

@@ -2,6 +2,7 @@
 
   rc-clen.kicad_sch    RC člen, svázaný s deskou rc-clen.kicad_pcb (hodnoty a footprinty z layout.py)
   zapojeni.kicad_sch   celý obvod: světelná část řídicí desky (triak, C13, L2, MOC3052), RC člen, zdroj, LED
+  deska-digestore.kicad_sch   světelná část řídicí desky digestoře EAE-3T podrobně, s popisem
 
 Spuštění: python3 gen_sch.py
 """
@@ -84,9 +85,11 @@ class Sheet:
         x += self.ox
         self.items.append(f'(label "{name}" (at {f(x)} {f(y)} 0) {eff(justify="left bottom")} (uuid "{self.uid("l", name, x, y)}"))')
 
-    def port(self, name, x, y):
+    def port(self, name, x, y, right=False):
+        """Vývod listu; right=True míří doprava (popisek vpravo od drátu)."""
         x += self.ox
-        self.items.append(f'(global_label "{name}" (shape input) (at {f(x)} {f(y)} 180) {eff(1.6, justify="right")} (uuid "{self.uid("g", name)}"))')
+        ang, j = (0, "left") if right else (180, "right")
+        self.items.append(f'(global_label "{name}" (shape input) (at {f(x)} {f(y)} {ang}) {eff(1.6, justify=j)} (uuid "{self.uid("g", name)}"))')
 
     def text(self, s, x, y, size=1.27, bold=False):
         x += self.ox
@@ -227,4 +230,57 @@ s.text("Svítí: triak spíná krátkým pulzem na začátku každé půlvlny. N
 s.text("Zhasnuto: triak je rozpojený, ale C13 (přes triak a cívku L2) propouští pár mA. C13 a C1 + C2 tvoří dělič: na zdroji zbude", 22, 120, 1.5)
 s.text("230 V · 98 / (98 + 490) = 38 V~, což je málo na to, aby zdroj naskočil. Se samotným C1 (390 nF) bylo naměřeno 46 V~ a neblikalo.", 22, 123.5, 1.5)
 s.text("Triak, C13, L2 a Rg na desce EAE-3T ověřeny ohmmetrem. Rm (SMD odpory s kódem 111) jen podle fotky, hodnota neověřená.", 22, 127.5, 1.5)
+s.save()
+
+# ---------- 3) řídicí deska digestoře, světelná část ----------
+s = Sheet("deska-digestore", "Řídicí deska digestoře EAE-3T: spínání světel", ox=16)
+L, N = 40, 88
+s.box(18, 12, 104, 96)
+s.text("Řídicí deska digestoře EAE-3T", 20, 16.5, 1.8, bold=True)
+s.text("světelná část, ověřeno ohmmetrem 18. 12. 2026", 20, 19.5)
+s.port("svorka 230V (L)", 8, L); s.port("svorka N", 8, N)
+s.wire((8, L), (53, L))
+s.junc((32, L), (46, L))
+# triak a cívka v cestě proudu
+s.sym("Triac_Thyristor:TIC226", "TRC1", 56, L, "BTA12-600BW", rot=90, pins=("1", "2", "3"), ref_at=(-3, -6), val_at=(-3, -4))
+s.text("A2", 50.5, L - 1, 1.2); s.text("A1", 59.5, L - 1, 1.2); s.text("G", 58.7, L + 5, 1.2)
+s.wire((59, L), (72, L)); s.junc((65, L))
+s.sym("Device:L", "L2", 75, L, "4,6 mH / 0,76 A", rot=90, ref_at=(-1.5, 3), val_at=(-5, 4.8))
+s.wire((78, L), (120, L)); s.junc((92, L))
+# C13 přes triak i cívku
+s.wire((32, L), (32, 26), (59, 26))
+s.sym(C, "C13", 62, 26, "100 nF / 275 V X2", rot=90, ref_at=(-3.5, -3), val_at=(1.5, -3))
+s.wire((65, 26), (92, 26), (92, L))
+# Rm k optotriaku, Rg na gate
+s.sym(R, "Rm", 46, 55, "SMD 111", ref_at=(-1.5, -0.5), val_at=(-1.5, 1.5), just="right")
+s.wire((46, L), (46, 52)); s.wire((46, 58), (46, 70))
+s.sym(R, "Rg", 65, 55, "1 kΩ (SMD 102)", ref_at=(1.5, -0.5), val_at=(1.5, 1.5))
+s.wire((65, L), (65, 52)); s.wire((65, 58), (65, 63), (58, 63)); s.junc((58, 63))
+s.wire((58, L + 3), (58, 74), (46, 74))
+s.sym("Relay_SolidState:MOC3010M", "U3", 40, 72, "MOC3052", pins=("1", "2", "3", "4", "5", "6"), ref_at=(-4, -6), val_at=(-4, -4.5))
+s.box(20, 66, 30, 78, dash=False)
+s.text("MCU", 22, 71, 1.4, bold=True); s.text("TQFP-32", 21.2, 74.5, 1.1)
+s.wire((34, 70), (30, 70)); s.wire((34, 74), (30, 74))
+s.wire((8, N), (120, N))
+s.text("Z", 105, L - 1.5, 1.6, bold=True)
+# zátěž
+s.box(120, 54, 160, 80, dash=False)
+s.text("světla", 122, 59, 1.8, bold=True)
+s.text("RC člen 4× 100 Ω + 490 nF", 122, 64)
+s.text("zdroj TLPS-12-6, 2× LED G4", 122, 67.5)
+s.text("(dřív trafo SHARK60", 122, 72); s.text("a 2× halogen 20 W)", 122, 75)
+s.wire((120, L), (140, L), (140, 54)); s.wire((120, N), (140, N), (140, 80))
+# popis
+y = 104
+for t in (
+    "TRC1 BTA12-600BW: 600 V, 12 A, typ snubberless. Pouzdro TO-220 zepředu (popisem k sobě, nožičky dolů) zleva A1, A2, G.",
+    "U3 MOC3052: optotriak bez spínání v nule. Mikrokontrolér jím dává do gate krátké pulzy v nastaveném úhlu půlvlny,",
+    "   rozsvícení i zhasnutí trvá 5 s (fázové řízení). Rm omezuje proud pulzu, Rg drží gate na A1, aby triak nesepnul od rušení.",
+    "   Na osazené desce ukáže ohmmetr mezi G a A1 jen asi 65 Ω: paralelně k Rg je přechod gate–A1 uvnitř triaku.",
+    "C13 a L2 tvoří odrušovací filtr stmívače, odpor v sérii s C13 není. Při sepnutí triaku se C13 vybije přes L2,",
+    "   ta omezí proud asi na 1,4 A. Zhasnuto: triak nevede, ale přes C13 teče asi 6 mA. Proto má RC člen 490 nF.",
+    "Rm: dva SMD odpory s kódem 111 (110 Ω), zakreslené jen podle fotky. Ostatní spoje ověřeny ohmmetrem.",
+):
+    s.text(t, 8, y, 1.5)
+    y += 3.5
 s.save()

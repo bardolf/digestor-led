@@ -181,19 +181,11 @@ Spočítáno stejným modelem, jaký je v [`rc-triak.html`](rc-triak.html), pro 
 
 Deska **EAE-3T** (EAE Elektronik). Světla spíná triak **BTA12-600BW** (600 V, 12 A, typ „snubberless“), řízený optotriakem **MOC3052** (bez spínání v nule, tedy fázové řízení). Zapojení světelné části je dohledané z fotek a ověřené ohmmetrem 18. 12. 2026, kromě odporu R<sub>m</sub>:
 
-```
-svorka 230V (L) ──┬───────────┬── A2 ┤TRC1 BTA12-600BW├ A1 ──┬── L2 4,6 mH / 0,76 A ──┬── svorka Z → L′ (RC člen, zdroj)
-                  │           │                              │                        │
-                  │      Rm (SMD 111)                   Rg 1 kΩ (SMD 102)             │
-                  │           │                              │                        │
-                  │     MOC3052 vývod 6        G ────────────┘                        │
-                  │           MOC3052 vývod 4 ── G                                    │
-                  └───────────────────── C13 100 nF / 275 V X2 ───────────────────────┘
-```
+![Řídicí deska digestoře EAE-3T, světelná část](kicad/deska-digestore.png)
 
-- **C13 vede přes triak i cívku L2.** Je to odrušovací filtr stmívače, ne snubber s odporem. Při sepnutí se C13 vybíjí přes cívku, která proud omezí. Ve vypnutém stavu jím teče svod, kvůli kterému potřebuje náš C1 aspoň 400 nF.
+- **C13 vede přes triak i cívku L2.** Je to odrušovací filtr stmívače, ne snubber s odporem. Při sepnutí se C13 vybíjí přes cívku, která proud omezí. Ve vypnutém stavu jím teče svod, kvůli kterému potřebují naše C1 a C2 dohromady aspoň 400 nF.
 - **R<sub>g</sub> 1 kΩ mezi G a A1** drží gate proti nechtěnému sepnutí rušením. Pájecí ploška u cívky je A1, druhý krajní vývod triaku je G, prostřední A2.
-- **Zkouška bez R<sub>g</sub>** (18. 12., odpor dočasně vypájený v domnění, že patří ke snubberu): bez RC členu LED bliká, s 300 nF bliká po vypnutí, se 400 nF je v pořádku a teplota odporů je stejná jako 15. 12. Vypájení svod nezměnilo, R<sub>g</sub> patří zpátky.
+- **Zkouška bez R<sub>g</sub>** (18. 12., odpor dočasně vypájený v domnění, že patří ke snubberu): bez RC členu LED bliká, s 300 nF bliká po vypnutí, se 400 nF je v pořádku a teplota odporů je stejná jako 15. 12. Vypájení svod nezměnilo, R<sub>g</sub> je zase připájený a triak přeměřený.
 - Celé schéma i s deskou digestoře: [`kicad/zapojeni.png`](kicad/zapojeni.png).
 
 ## Dobré vědět

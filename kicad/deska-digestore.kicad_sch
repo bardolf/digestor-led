@@ -1,0 +1,1135 @@
+(kicad_sch (version 20260306) (generator "eeschema") (generator_version "10.0")
+(uuid "945ae255-7399-59d8-93a3-387ccc2df335")
+(paper "A4")
+(title_block (title "Řídicí deska digestoře EAE-3T: spínání světel") (company "digestor-led"))
+(lib_symbols
+(symbol "Triac_Thyristor:TIC226" (pin_numbers (hide yes))
+		(pin_names
+			(offset 0)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "Q"
+			(at 5.08 1.905 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "TIC226"
+			(at 5.08 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Package_TO_SOT_THT:TO-220-3_Vertical"
+			(at 5.08 -1.905 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+					(italic yes)
+				)
+				(justify left)
+			)
+		)
+		(property "Datasheet" "http://pdf.datasheetcatalog.com/datasheet/PowerInnovations/mXuqxvy.pdf"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Description" "8A RMS, 400-800V Off-State Voltage, Triac, TO-220"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "Triac"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "TO?220*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "TIC226_0_1"
+			(polyline
+				(pts
+					(xy -2.54 1.27) (xy 2.54 1.27)
+				)
+				(stroke
+					(width 0.2032)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -2.54 1.27) (xy -1.27 -1.27) (xy 0 1.27)
+				)
+				(stroke
+					(width 0.2032)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -2.54 -1.27) (xy 2.54 -1.27)
+				)
+				(stroke
+					(width 0.2032)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -1.27 -2.54) (xy -0.635 -1.27)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0 -1.27) (xy 1.27 1.27) (xy 2.54 -1.27)
+				)
+				(stroke
+					(width 0.2032)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "TIC226_1_1"
+			(pin passive line
+				(at 0 -3.81 90)
+				(length 2.54)
+				(name "A1"
+					(effects
+						(font
+							(size 0.635 0.635)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 3.81 270)
+				(length 2.54)
+				(name "A2"
+					(effects
+						(font
+							(size 0.635 0.635)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin input line
+				(at -3.81 -2.54 0)
+				(length 2.54)
+				(name "G"
+					(effects
+						(font
+							(size 0.635 0.635)
+						)
+					)
+				)
+				(number "3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+(symbol "Device:L"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 1.016)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "L"
+			(at -1.27 0 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "L"
+			(at 1.905 0 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Inductor"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "inductor choke coil reactor magnetic"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "Choke_* *Coil* Inductor_* L_*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "L_0_1"
+			(arc
+				(start 0 2.54)
+				(mid 0.6323 1.905)
+				(end 0 1.27)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(arc
+				(start 0 1.27)
+				(mid 0.6323 0.635)
+				(end 0 0)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(arc
+				(start 0 0)
+				(mid 0.6323 -0.635)
+				(end 0 -1.27)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(arc
+				(start 0 -1.27)
+				(mid 0.6323 -1.905)
+				(end 0 -2.54)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "L_1_1"
+			(pin passive line
+				(at 0 3.81 270)
+				(length 1.27)
+				(name "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -3.81 90)
+				(length 1.27)
+				(name "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+(symbol "Device:C"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0.254)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "C"
+			(at 0.635 2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "C"
+			(at 0.635 -2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 0.9652 -3.81 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "cap capacitor"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "C_*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "C_0_1"
+			(polyline
+				(pts
+					(xy -2.032 0.762) (xy 2.032 0.762)
+				)
+				(stroke
+					(width 0.508)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -2.032 -0.762) (xy 2.032 -0.762)
+				)
+				(stroke
+					(width 0.508)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "C_1_1"
+			(pin passive line
+				(at 0 3.81 270)
+				(length 2.794)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -3.81 90)
+				(length 2.794)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+(symbol "Device:R"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "R"
+			(at 2.032 0 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "R"
+			(at 0 0 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at -1.778 0 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "R res resistor"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "R_*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "R_0_1"
+			(rectangle
+				(start -1.016 -2.54)
+				(end 1.016 2.54)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "R_1_1"
+			(pin passive line
+				(at 0 3.81 270)
+				(length 1.27)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -3.81 90)
+				(length 1.27)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+(symbol "Relay_SolidState:MOC3010M"
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "U"
+			(at -5.334 4.826 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "MOC3010M"
+			(at 0 5.08 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at -5.08 -5.08 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+					(italic yes)
+				)
+				(justify left)
+			)
+		)
+		(property "Datasheet" "https://www.onsemi.com/pub/Collateral/MOC3023M-D.PDF"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Description" "Random Phase Opto-Triac, Vdrm 250V, Ift 15mA, DIP6"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "Opto-Triac Opto Triac Random Phase"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "DIP*W7.62mm* SMDIP*W9.53mm* DIP*W10.16mm*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "MOC3010M_0_1"
+			(rectangle
+				(start -5.08 3.81)
+				(end 5.08 -3.81)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+			(polyline
+				(pts
+					(xy -5.08 2.54) (xy -2.54 2.54) (xy -2.54 -2.54) (xy -5.08 -2.54)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -3.175 -0.635) (xy -1.905 -0.635)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -2.54 -0.635) (xy -3.175 0.635) (xy -1.905 0.635) (xy -2.54 -0.635)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -1.143 0.508) (xy 0.127 0.508) (xy -0.254 0.381) (xy -0.254 0.635) (xy 0.127 0.508)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -1.143 -0.508) (xy 0.127 -0.508) (xy -0.254 -0.635) (xy -0.254 -0.381) (xy 0.127 -0.508)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0.889 -0.635) (xy 3.683 -0.635) (xy 3.048 0.635) (xy 2.413 -0.635)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 1.524 -0.635) (xy 1.524 0.635)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 2.286 0.635) (xy 2.286 2.54) (xy 5.08 2.54)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 2.286 -0.635) (xy 2.286 -2.54) (xy 5.08 -2.54)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 3.048 0.635) (xy 3.048 -0.635)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 3.683 0.635) (xy 0.889 0.635) (xy 1.524 -0.635) (xy 2.159 0.635)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "MOC3010M_1_1"
+			(pin passive line
+				(at -7.62 2.54 0)
+				(length 2.54)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -7.62 -2.54 0)
+				(length 2.54)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin no_connect line
+				(at -5.08 0 0)
+				(length 2.54)
+				(hide yes)
+				(name "NC"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 7.62 -2.54 180)
+				(length 2.54)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "4"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin no_connect line
+				(at 5.08 0 180)
+				(length 2.54)
+				(hide yes)
+				(name "NC"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "5"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 7.62 2.54 180)
+				(length 2.54)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "6"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+)
+(rectangle (start 43.18 15.24) (end 152.4 121.92) (stroke (width 0.25) (type dash)) (fill (type none)) (uuid "5ddf7e6a-2231-56fb-ab11-b3bae3a12746"))
+(text "Řídicí deska digestoře EAE-3T" (exclude_from_sim no) (at 45.72 20.955 0) (effects (font (size 1.8 1.8) (bold yes)) (justify left bottom)) (uuid "ffbdb55e-9955-5c2b-8fd2-3aa6946210e6"))
+(text "světelná část, ověřeno ohmmetrem 18. 12. 2026" (exclude_from_sim no) (at 45.72 24.765 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "5b0d8354-0671-5dc7-8678-f50f4087ef8e"))
+(global_label "svorka 230V (L)" (shape input) (at 30.48 50.8 180) (effects (font (size 1.6 1.6)) (justify right)) (uuid "b4d64e3e-5dda-5a07-8bb6-be3d752a2370"))
+(global_label "svorka N" (shape input) (at 30.48 111.76 180) (effects (font (size 1.6 1.6)) (justify right)) (uuid "04a9c095-9ea1-56b1-830c-d0eff549ed6f"))
+(wire (pts (xy 30.48 50.8) (xy 87.63 50.8)) (stroke (width 0) (type default)) (uuid "382d9d59-bf93-517f-9e42-3ff31f68573a"))
+(junction (at 60.96 50.8) (diameter 0) (color 0 0 0 0) (uuid "cd94062f-82e4-594d-997c-a957a9cec222"))
+(junction (at 78.74 50.8) (diameter 0) (color 0 0 0 0) (uuid "7d0a7665-f1bd-58c8-ab2b-8ef694600570"))
+(symbol (lib_id "Triac_Thyristor:TIC226") (at 91.44 50.8 90) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no)
+  (uuid "72027a22-1e7e-591d-a94a-182762231ff2")
+  (property "Reference" "TRC1" (at 87.63 43.18 90) (effects (font (size 1.27 1.27)) (justify right)))
+  (property "Value" "BTA12-600BW" (at 87.63 45.72 90) (effects (font (size 1.27 1.27)) (justify right)))
+  (property "Footprint" "" (at 91.44 50.8 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "Datasheet" "" (at 91.44 50.8 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (pin "1" (uuid "465da4a4-aaad-5a18-bb99-4033e44c73c4")) (pin "2" (uuid "c709a778-411c-52dc-92de-d8090b1db023")) (pin "3" (uuid "aed4438a-a32b-5245-b3a0-d9fa268289d8"))
+  (instances (project "deska-digestore" (path "/945ae255-7399-59d8-93a3-387ccc2df335" (reference "TRC1") (unit 1)))))
+(text "A2" (exclude_from_sim no) (at 84.455 49.53 0) (effects (font (size 1.2 1.2)) (justify left bottom)) (uuid "f1dc889e-85e0-50d7-865f-053e9e9880e2"))
+(text "A1" (exclude_from_sim no) (at 95.885 49.53 0) (effects (font (size 1.2 1.2)) (justify left bottom)) (uuid "5738f419-c329-56c4-82d5-cdaec1f452c6"))
+(text "G" (exclude_from_sim no) (at 94.869 57.15 0) (effects (font (size 1.2 1.2)) (justify left bottom)) (uuid "288cea29-e346-54b4-afc6-8e4f755945c2"))
+(wire (pts (xy 95.25 50.8) (xy 111.76 50.8)) (stroke (width 0) (type default)) (uuid "ee22e089-73b4-5491-89dd-8d7f9c4fa6fd"))
+(junction (at 102.87 50.8) (diameter 0) (color 0 0 0 0) (uuid "fe3265ee-1612-5633-88b7-28a962f94023"))
+(symbol (lib_id "Device:L") (at 115.57 50.8 90) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no)
+  (uuid "d32547b8-2360-5525-b0d3-0428db834b16")
+  (property "Reference" "L2" (at 113.665 54.61 90) (effects (font (size 1.27 1.27)) (justify right)))
+  (property "Value" "4,6 mH / 0,76 A" (at 109.22 56.896 90) (effects (font (size 1.27 1.27)) (justify right)))
+  (property "Footprint" "" (at 115.57 50.8 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "Datasheet" "" (at 115.57 50.8 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (pin "1" (uuid "95081cf1-f661-5305-9a86-e44cb40b0ce2")) (pin "2" (uuid "3a54614e-a056-5a28-b903-6172f151745e"))
+  (instances (project "deska-digestore" (path "/945ae255-7399-59d8-93a3-387ccc2df335" (reference "L2") (unit 1)))))
+(wire (pts (xy 119.38 50.8) (xy 172.72 50.8)) (stroke (width 0) (type default)) (uuid "fd52edeb-fe44-5e5d-9774-86bfabc93b2c"))
+(junction (at 137.16 50.8) (diameter 0) (color 0 0 0 0) (uuid "21e69ea0-c651-5c8b-a717-e083dc7c5aae"))
+(wire (pts (xy 60.96 50.8) (xy 60.96 33.02)) (stroke (width 0) (type default)) (uuid "e0c7f427-a8f8-5fd2-94a9-730eed58f086"))
+(wire (pts (xy 60.96 33.02) (xy 95.25 33.02)) (stroke (width 0) (type default)) (uuid "c071c462-a629-5599-8248-a8379c6f96f4"))
+(symbol (lib_id "Device:C") (at 99.06 33.02 90) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no)
+  (uuid "b6c7ce6c-48c3-5a04-a490-1c25449d486f")
+  (property "Reference" "C13" (at 94.615 29.21 90) (effects (font (size 1.27 1.27)) (justify right)))
+  (property "Value" "100 nF / 275 V X2" (at 100.965 29.21 90) (effects (font (size 1.27 1.27)) (justify right)))
+  (property "Footprint" "" (at 99.06 33.02 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "Datasheet" "" (at 99.06 33.02 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (pin "1" (uuid "14c7f29b-d99b-50e2-8a56-090b29626f1a")) (pin "2" (uuid "cb079f5a-3a5c-5334-b275-524970dfcd12"))
+  (instances (project "deska-digestore" (path "/945ae255-7399-59d8-93a3-387ccc2df335" (reference "C13") (unit 1)))))
+(wire (pts (xy 102.87 33.02) (xy 137.16 33.02)) (stroke (width 0) (type default)) (uuid "777cd92c-1099-5cad-9013-2e00f66340e5"))
+(wire (pts (xy 137.16 33.02) (xy 137.16 50.8)) (stroke (width 0) (type default)) (uuid "9d5c4ae6-3e49-534f-92d2-e83a35a0b0ff"))
+(symbol (lib_id "Device:R") (at 78.74 69.85 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no)
+  (uuid "c5736d61-c0b8-55c0-b3ae-0a3770e12735")
+  (property "Reference" "Rm" (at 76.835 69.215 0) (effects (font (size 1.27 1.27)) (justify right)))
+  (property "Value" "SMD 111" (at 76.835 71.755 0) (effects (font (size 1.27 1.27)) (justify right)))
+  (property "Footprint" "" (at 78.74 69.85 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "Datasheet" "" (at 78.74 69.85 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (pin "1" (uuid "e06c9c9b-1345-541f-bc62-51e63b0fdff4")) (pin "2" (uuid "e5515e05-a98f-5ef0-a7f4-d9e8178b6469"))
+  (instances (project "deska-digestore" (path "/945ae255-7399-59d8-93a3-387ccc2df335" (reference "Rm") (unit 1)))))
+(wire (pts (xy 78.74 50.8) (xy 78.74 66.04)) (stroke (width 0) (type default)) (uuid "6230730f-8032-532f-8eaf-cd36008d63e6"))
+(wire (pts (xy 78.74 73.66) (xy 78.74 88.9)) (stroke (width 0) (type default)) (uuid "108bed3f-4fb7-5230-8385-d0733ac091af"))
+(symbol (lib_id "Device:R") (at 102.87 69.85 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no)
+  (uuid "c5ed0276-c6fe-5e63-af75-c268512b9edc")
+  (property "Reference" "Rg" (at 104.775 69.215 0) (effects (font (size 1.27 1.27)) (justify left)))
+  (property "Value" "1 kΩ (SMD 102)" (at 104.775 71.755 0) (effects (font (size 1.27 1.27)) (justify left)))
+  (property "Footprint" "" (at 102.87 69.85 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "Datasheet" "" (at 102.87 69.85 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (pin "1" (uuid "b692fb75-a85f-5a4c-85e2-23ffdcb882e5")) (pin "2" (uuid "1df6bae3-09f4-5422-87a5-6ed51cc4e3b2"))
+  (instances (project "deska-digestore" (path "/945ae255-7399-59d8-93a3-387ccc2df335" (reference "Rg") (unit 1)))))
+(wire (pts (xy 102.87 50.8) (xy 102.87 66.04)) (stroke (width 0) (type default)) (uuid "b9ba0b7a-c007-5bd0-8da2-c748a368b7f5"))
+(wire (pts (xy 102.87 73.66) (xy 102.87 80.01)) (stroke (width 0) (type default)) (uuid "3243f6cb-72fb-532b-93ff-4fda74a3717a"))
+(wire (pts (xy 102.87 80.01) (xy 93.98 80.01)) (stroke (width 0) (type default)) (uuid "8887f83e-bb01-5196-8273-26746aa908f4"))
+(junction (at 93.98 80.01) (diameter 0) (color 0 0 0 0) (uuid "14ab9a2a-3a96-5efd-bca6-ead841537ca5"))
+(wire (pts (xy 93.98 54.61) (xy 93.98 93.98)) (stroke (width 0) (type default)) (uuid "1f3d0619-a145-52a8-a03c-baaf8b9e8a27"))
+(wire (pts (xy 93.98 93.98) (xy 78.74 93.98)) (stroke (width 0) (type default)) (uuid "bdf296a1-d45a-50ed-b9b8-f492c7d24e3b"))
+(symbol (lib_id "Relay_SolidState:MOC3010M") (at 71.12 91.44 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no)
+  (uuid "26ae74bb-b543-5926-b862-be5d176f1a86")
+  (property "Reference" "U3" (at 66.04 83.82 0) (effects (font (size 1.27 1.27)) (justify left)))
+  (property "Value" "MOC3052" (at 66.04 85.725 0) (effects (font (size 1.27 1.27)) (justify left)))
+  (property "Footprint" "" (at 71.12 91.44 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "Datasheet" "" (at 71.12 91.44 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (pin "1" (uuid "e39178d8-c1d2-5dc3-bb61-56b0d08ccaed")) (pin "2" (uuid "5b5e3925-e3ea-5f46-a5e2-566a176752d6")) (pin "3" (uuid "19c8807c-35ed-5efd-88b2-31ed153e1f31")) (pin "4" (uuid "d8d8d02e-03d6-5ba8-9d07-afde8c40c1f8")) (pin "5" (uuid "aece84f2-6ac5-5d38-9ce5-80695f4e728b")) (pin "6" (uuid "740a8c6f-e812-5f81-9ceb-788861fa84ca"))
+  (instances (project "deska-digestore" (path "/945ae255-7399-59d8-93a3-387ccc2df335" (reference "U3") (unit 1)))))
+(rectangle (start 45.72 83.82) (end 58.42 99.06) (stroke (width 0.25) (type solid)) (fill (type none)) (uuid "ae75c062-1d1a-5574-952a-b97b66e43cfc"))
+(text "MCU" (exclude_from_sim no) (at 48.26 90.17 0) (effects (font (size 1.4 1.4) (bold yes)) (justify left bottom)) (uuid "a617f7d0-bcf5-5fa2-9d20-516e08fffa7d"))
+(text "TQFP-32" (exclude_from_sim no) (at 47.244 94.615 0) (effects (font (size 1.1 1.1)) (justify left bottom)) (uuid "f4c199a3-1165-5c05-b07a-cbb3f4ea7298"))
+(wire (pts (xy 63.5 88.9) (xy 58.42 88.9)) (stroke (width 0) (type default)) (uuid "0797eddd-f8b5-577d-94a2-57df5aa675fc"))
+(wire (pts (xy 63.5 93.98) (xy 58.42 93.98)) (stroke (width 0) (type default)) (uuid "fe204c9e-f94c-5fda-baf6-0d7041ad9b09"))
+(wire (pts (xy 30.48 111.76) (xy 172.72 111.76)) (stroke (width 0) (type default)) (uuid "49c833c0-8007-5650-914b-2cc66fa3145e"))
+(text "Z" (exclude_from_sim no) (at 153.67 48.895 0) (effects (font (size 1.6 1.6) (bold yes)) (justify left bottom)) (uuid "08ba77be-ff37-577a-8aa2-0345e5222b73"))
+(rectangle (start 172.72 68.58) (end 223.52 101.6) (stroke (width 0.25) (type solid)) (fill (type none)) (uuid "09a0874d-f406-5b69-92df-d805b319f31d"))
+(text "světla" (exclude_from_sim no) (at 175.26 74.93 0) (effects (font (size 1.8 1.8) (bold yes)) (justify left bottom)) (uuid "6ee2cdad-bd39-50e2-839c-f430180711c2"))
+(text "RC člen 4× 100 Ω + 490 nF" (exclude_from_sim no) (at 175.26 81.28 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "35cc119e-a59e-5241-9d92-9c4c642f4c87"))
+(text "zdroj TLPS-12-6, 2× LED G4" (exclude_from_sim no) (at 175.26 85.725 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "c2b2531d-7236-56d6-8676-532d7594cba3"))
+(text "(dřív trafo SHARK60" (exclude_from_sim no) (at 175.26 91.44 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "8816b24b-d075-5491-b701-3f5e436c44ed"))
+(text "a 2× halogen 20 W)" (exclude_from_sim no) (at 175.26 95.25 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "81994acf-8956-5b94-8b56-5e08187aa014"))
+(wire (pts (xy 172.72 50.8) (xy 198.12 50.8)) (stroke (width 0) (type default)) (uuid "a79212b1-e53b-5330-8f99-ec8417e70733"))
+(wire (pts (xy 198.12 50.8) (xy 198.12 68.58)) (stroke (width 0) (type default)) (uuid "08820d73-913f-5414-b951-b34834ba1e87"))
+(wire (pts (xy 172.72 111.76) (xy 198.12 111.76)) (stroke (width 0) (type default)) (uuid "94ed120a-c290-57b4-9a11-af321e965980"))
+(wire (pts (xy 198.12 111.76) (xy 198.12 101.6)) (stroke (width 0) (type default)) (uuid "307eaeb8-d678-51d1-97b2-282b9e98c039"))
+(text "TRC1 BTA12-600BW: 600 V, 12 A, typ snubberless. Pouzdro TO-220 zepředu (popisem k sobě, nožičky dolů) zleva A1, A2, G." (exclude_from_sim no) (at 30.48 132.08 0) (effects (font (size 1.5 1.5)) (justify left bottom)) (uuid "eb408046-6e5b-5b8f-b5d7-b891afb7cdbe"))
+(text "U3 MOC3052: optotriak bez spínání v nule. Mikrokontrolér jím dává do gate krátké pulzy v nastaveném úhlu půlvlny," (exclude_from_sim no) (at 30.48 136.525 0) (effects (font (size 1.5 1.5)) (justify left bottom)) (uuid "7fd2a6c2-de43-5a22-aa6b-1b90ed4ed3d1"))
+(text "   rozsvícení i zhasnutí trvá 5 s (fázové řízení). Rm omezuje proud pulzu, Rg drží gate na A1, aby triak nesepnul od rušení." (exclude_from_sim no) (at 30.48 140.97 0) (effects (font (size 1.5 1.5)) (justify left bottom)) (uuid "7ba0d7d6-3ccf-5031-8f19-8d771294b6a2"))
+(text "   Na osazené desce ukáže ohmmetr mezi G a A1 jen asi 65 Ω: paralelně k Rg je přechod gate–A1 uvnitř triaku." (exclude_from_sim no) (at 30.48 145.415 0) (effects (font (size 1.5 1.5)) (justify left bottom)) (uuid "58df39a9-4660-5ce1-8db8-e09167426fe4"))
+(text "C13 a L2 tvoří odrušovací filtr stmívače, odpor v sérii s C13 není. Při sepnutí triaku se C13 vybije přes L2," (exclude_from_sim no) (at 30.48 149.86 0) (effects (font (size 1.5 1.5)) (justify left bottom)) (uuid "b3147989-dd7c-542f-bbaa-6ea2445eed4d"))
+(text "   ta omezí proud asi na 1,4 A. Zhasnuto: triak nevede, ale přes C13 teče asi 6 mA. Proto má RC člen 490 nF." (exclude_from_sim no) (at 30.48 154.305 0) (effects (font (size 1.5 1.5)) (justify left bottom)) (uuid "a0b3126c-c1f0-5ebc-868c-26997093b606"))
+(text "Rm: dva SMD odpory s kódem 111 (110 Ω), zakreslené jen podle fotky. Ostatní spoje ověřeny ohmmetrem." (exclude_from_sim no) (at 30.48 158.75 0) (effects (font (size 1.5 1.5)) (justify left bottom)) (uuid "822dd3d0-f3fe-54f1-b7db-de708916a285"))
+(sheet_instances (path "/" (page "1")))
+(embedded_fonts no)
+)
