@@ -8,6 +8,8 @@
 
 Vyzkoušeno s odpory 220 + 150 Ω, 15. 12. 2026 se 4× 100 nF a 18. 12. se samotným C1 (390 nF): LED svítí stabilně, po vypnutí neblikají. Finální sestava (490 nF, 4× 100 Ω) má proti blikání větší rezervu, odpory 4× 100 Ω se vyzkouší až na finální desce.
 
+![Hotový RC člen v krabičce z černého PETG](foto/deska-v-krabicce.jpg)
+
 ![Schéma celého zapojení](kicad/zapojeni.png)
 
 ## Proč RC člen
@@ -66,6 +68,10 @@ Místo UP830EP poslouží každá deska s **oddělenými** body 2,54 mm a aspoň
 28 × 22 děr (71,1 × 55,9 mm), aby se krabička vešla do 90 × 70 mm. Vlevo svorky, pojistka, C1, vybíjecí odpory a nad nimi C2, vpravo čtyři výkonové odpory naležato pod sebou, 5 mm nad deskou.
 
 ![Osazená deska](kicad/render-3d.png)
+
+Hotová deska shora a zespodu. Na fotkách je otočená o 180° proti plánkům: shora jsou svorkovnice vpravo, zespodu vlevo.
+
+<p><img src="foto/deska-shora.jpg" width="49%" alt="Hotová deska shora"> <img src="foto/deska-zespodu.jpg" width="49%" alt="Hotová deska zespodu, spoje z holého drátu"></p>
 
 Díry se číslují (sloupec, řada) **od jedničky, sloupec zleva a řada shora**, při pohledu na stranu součástek (bez mědi) se svorkovnicemi vlevo. Díra (1, 1) je vlevo nahoře. Černé kruhy jsou čtyři díry pro šrouby: vrtají se přímo do děr **(2, 2), (27, 2), (2, 21) a (27, 21)**.
 
