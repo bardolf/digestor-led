@@ -55,7 +55,7 @@ O 81 % méně, při hodině svícení denně zhruba 13 kWh ročně. Ztráty traf
 | R5, R6 | 470 kΩ 0,6 W, vybíjecí | [GME 110-137](https://www.gme.cz/v/1493083/gym-cym-rm-470k-06w-1-0207-metalizovany-rezistor), minimální odběr 5 ks | 2 |
 | X1, X2 | svorkovnice do DPS 2pól, 5 mm, 250 V | [GME 821-017](https://www.gme.cz/v/1496622/ptr-ak500-2ds-50-v-grey-svorkovnice-2pol-roztec-5mm-175a-250v-vstup-90-sroub) | 2 |
 | deska | **RADEMACHER UP830EP**, 160 × 100 mm, cuprextit, oddělené body 2,54 mm, díry 1 mm | [GME 661-054](https://www.gme.cz/v/1508180/rademacher-up830ep-univerzalni-spoj-160x100mm) | 1 |
-| šrouby | samořezné 3 × 8 mm (deska, hlava do Ø 6 mm) a 3 × 10 mm (víko) | | 4 + 2 |
+| vruty | Ø 2,85 mm, pod deskou smí vyčnívat nejvýš 7 mm (naše 6,2 mm), hlava do Ø 9 mm; 4 na desku, 2 na víko | máme | 6 |
 
 **Kondenzátory před pájením přeměřit:** dohromady mají mít 450–520 nF. C1 s označením 474M má toleranci ±20 %, náš kus má jen 390 nF (druhý 375 nF), proto k němu paralelně C2. Pod 400 nF můžou LED po vypnutí blikat, nad 520 nF víc hřejí odpory a triak má menší napěťovou rezervu.
 
@@ -67,7 +67,7 @@ Místo UP830EP poslouží každá deska s **oddělenými** body 2,54 mm a aspoň
 
 ![Osazená deska](kicad/render-3d.png)
 
-Díry se číslují (sloupec, řada) od nuly, (0, 0) je vlevo dole při pohledu shora. Černé kruhy jsou čtyři díry pro šrouby: vrtají se přímo do děr **(1, 1), (26, 1), (1, 20) a (26, 20)**.
+Díry se číslují (sloupec, řada) **od jedničky, sloupec zleva a řada shora**, při pohledu na stranu součástek (bez mědi) se svorkovnicemi vlevo. Díra (1, 1) je vlevo nahoře. Černé kruhy jsou čtyři díry pro šrouby: vrtají se přímo do děr **(2, 2), (27, 2), (2, 21) a (27, 21)**.
 
 **Shora**, strana součástek:
 
@@ -79,31 +79,31 @@ Díry se číslují (sloupec, řada) od nuly, (0, 0) je vlevo dole při pohledu 
 
 | Součástka | Díry |
 |---|---|
-| X2 (N) | (1, 4) a (1, 6) |
-| X1 (L′) | (1, 8) a (1, 10) |
-| F1, držák pojistky | (5, 12) a (5, 3) |
-| C1 | (9, 3) a (9, 12) |
-| C2 naležato podél řady | (7, 15) a (11, 15) |
-| R5 nastojato | (12, 3)–(12, 5), tělo v (12, 5) |
-| R6 nastojato | (12, 7)–(12, 9), tělo v (12, 9) |
-| R4, R3, R2, R1 naležato | řady 3, 8, 13, 18 (odspodu), vždy sloupce 14 a 25 |
+| X2 (N) | (2, 16) a (2, 18) |
+| X1 (L′) | (2, 12) a (2, 14) |
+| F1, držák pojistky | (6, 10) a (6, 19) |
+| C1 | (10, 10) a (10, 19) |
+| C2 nastojato, natočený podél řady 7 | (8, 7) a (12, 7) |
+| R6 nastojato | (13, 13)–(13, 15), tělo v (13, 13) |
+| R5 nastojato | (13, 17)–(13, 19), tělo v (13, 17) |
+| R1, R2, R3, R4 naležato | řady 4, 9, 14, 19 (shora), vždy sloupce 15 a 26 |
 
 | Uzel | Spoje zespodu |
 |---|---|
-| L′ | (1, 8)–(1, 10)–(3, 10)–(3, 12)–(5, 12) |
-| LF (L′ za pojistkou) | (5, 3)–(5, 1)–(14, 1)–(14, 3) |
-| N | (1, 4)–(1, 6)–(7, 6)–(7, 3)–(12, 3); (7, 6)–(7, 15) |
-| M | (9, 12)–(12, 12); (12, 9)–(12, 18)–(14, 18); (11, 15)–(12, 15) |
-| mezi odpory | (25, 3)–(25, 8); (14, 8)–(14, 13); (25, 13)–(25, 18); (12, 5)–(12, 7) |
+| L′ | (2, 14)–(2, 12)–(4, 12)–(4, 10)–(6, 10) |
+| LF (L′ za pojistkou) | (6, 19)–(6, 21)–(15, 21)–(15, 19) |
+| N | (2, 18)–(2, 16)–(8, 16)–(8, 19)–(13, 19) a odbočka (8, 16)–(8, 7) |
+| M | (10, 10)–(13, 10); (13, 13)–(13, 4)–(15, 4); (12, 7)–(13, 7) |
+| mezi odpory | (26, 4)–(26, 9); (15, 9)–(15, 14); (26, 14)–(26, 19); (13, 15)–(13, 17) |
 
 ### Postup
 
-1. Desku nařezat na 28 × 22 děr. Díry (1, 1), (26, 1), (1, 20) a (26, 20) převrtat na Ø 3,2 mm a desku vyzkoušet v krabičce. Díry pro držák pojistky (5, 3) a (5, 12) převrtat na 1,5 mm.
+1. Desku nařezat na 28 × 22 děr: řezat skrz další řadu děr za nimi nebo mezi řadami, ne skrz krajní díry, jinak se montážní díry vylomí. Díry (2, 2), (27, 2), (2, 21) a (27, 21) převrtat na Ø 3,2 mm (stačí až 3,5 mm) a desku vyzkoušet v krabičce. Díry pro držák pojistky (6, 10) a (6, 19) převrtat na 1,5 mm.
 2. Zapájet svorkovnice otvory pro vodiče ven z desky. Kdyby vývody nešly do děr, převrtat je na 1,3 mm.
-3. Mezi svorkami N a L′ odloupnout prázdné plošky (1, 7) a (2, 7), třeba zahřátím páječkou. Je tam plných 230 V.
+3. Mezi svorkami N a L′ odloupnout prázdné plošky (2, 15) a (3, 15), třeba zahřátím páječkou. Je tam plných 230 V.
 4. Zapájet držák pojistky, C1, C2 a vybíjecí odpory. Držák i C1 mají rozteč o 0,3 mm menší než 9 děr, C2 o 0,2 mm menší než 4 díry, vývody stačí lehce přihnout. Vývody ohnout podle obrázku zespodu a spojit.
 5. Odporům R1–R4 ohnout vývody na rozteč 27,9 mm (11 děr). Při pájení je podložit 5mm proužkem a ten pak vytáhnout.
-6. Propojit řetěz odporů a nakonec drát LF po řadě 1.
+6. Propojit řetěz odporů a nakonec drát LF po řadě 21.
 7. Vložit pojistku, nasadit kryt a **změřit ohmmetrem:** X1 → M asi 400 Ω, M → X2 asi 940 kΩ, X1 → X2 asi 940 kΩ. Nikde zkrat. Bez pojistky musí být X1 → M rozpojené. Údaj v MΩ se chvíli ustaluje, měřák nabíjí kondenzátor.
 8. Po vyzkoušení očistit tavidlo a stranu pájení přelakovat izolačním lakem na plošné spoje. V digestoři je mastno a vlhko.
 
@@ -116,9 +116,9 @@ Zvenku **88 × 67 × 32 mm** včetně víka, z PETG. Soubory pro tisk: [`krabick
 ![Krabička otevřená se součástkami a zavřená](krabicka/nahled.png)
 
 - **Tisk:** tělo dnem dolů, víko vnější plochou dolů, bez podpěr, 3–4 perimetry, výplň asi 25 %.
-- **Deska** se spustí shora na čtyři sloupky a přišroubuje šrouby 3 × 8 mm.
+- **Deska** se spustí shora na čtyři sloupky a přišroubuje vruty Ø 2,85 mm. Předvrt ve sloupcích má 2,3 mm a je hluboký 7 mm; kdyby vrut šel ztuha, převrtat ho na 2,5 mm.
 - **Kabely** vedou dvěma otvory Ø 7 mm ve stěně u svorek. Na každý dát zevnitř stahovací pásku, aby nešel vytrhnout.
-- **Víko** se na straně odporů zasune jazýčky do štěrbin ve stěně, u kabelů ho drží dva šrouby 3 × 10 mm.
+- **Víko** se na straně odporů zasune jazýčky do štěrbin ve stěně, u kabelů ho drží dva stejné vruty.
 - **Větrání** je ve víku nad odpory a ve stěnách kolem nich, nezakrývat.
 
 Odpory mají k delším stěnám 7 mm, k pravé stěně 11 mm a k víku 5 mm. Nad C1 zbývají 3 mm, nad C2 asi 8 mm, nad krytem pojistky asi 4 mm (výška krytu je odhad, po koupi přeměřit). Pojistka se mění po sundání víka.

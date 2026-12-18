@@ -23,8 +23,8 @@ def mm(v):
 
 
 def hole(c, r):
-    """Střed díry (c, r) v mm, KiCad má osu Y dolů."""
-    return X0 + PITCH / 2 + c * PITCH, Y0 + BOARD_H - PITCH / 2 - r * PITCH
+    """Střed díry (c, r) v mm; číslování od 1 zleva a shora, KiCad má osu Y také dolů."""
+    return X0 + PITCH / 2 + (c - 1) * PITCH, Y0 + PITCH / 2 + (r - 1) * PITCH
 
 
 def vec(x, y):
@@ -143,8 +143,8 @@ def main():
     perf.SetReference("PB1"); perf.Reference().SetVisible(False); perf.SetValue("univerzální deska")
     perf.Value().SetVisible(False)
     perf.SetPosition(vec(X0, Y0))
-    for c in range(COLS):
-        for r in range(ROWS):
+    for c in range(1, COLS + 1):
+        for r in range(1, ROWS + 1):
             x, y = hole(c, r)
             if any(math.hypot(x - ux, y - uy) < 1.3 for ux, uy in used):
                 continue
@@ -184,12 +184,12 @@ def main():
         t.SetMirrored(mirror)
         board.Add(t)
     for layer, mir in ((pcbnew.F_SilkS, False), (pcbnew.B_SilkS, True)):
-        for c in range(COLS):
+        for c in range(1, COLS + 1):
             for y in (Y0 + BOARD_H + 1.6, Y0 - 1.6):
-                text(str(c), hole(c, 0)[0], y, layer, 1.0, mir, c % 5 == 0)
-        for r in range(ROWS):
+                text(str(c), hole(c, 1)[0], y, layer, 1.0, mir, c % 5 == 0)
+        for r in range(1, ROWS + 1):
             for x in (X0 - 1.8, X0 + BOARD_W + 1.8):
-                text(str(r), x, hole(0, r)[1], layer, 1.0, mir, r % 5 == 0)
+                text(str(r), x, hole(1, r)[1], layer, 1.0, mir, r % 5 == 0)
     for layer, mir, items in ((pcbnew.F_SilkS, False, TEXT_TOP), (pcbnew.B_SilkS, True, TEXT_BOTTOM)):
         for s, c, r, size in items:
             text(s, *hole(c, r), layer, size, mir, True)

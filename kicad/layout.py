@@ -1,6 +1,7 @@
 """Rozmístění RC členu na univerzální desce (jediný zdroj pravdy).
 
-Díry se číslují od 0: sloupec c zleva, řada r zdola (pohled shora, levý okraj je u stěny s kabely).
+Díry se číslují (sloupec, řada) od 1, sloupec zleva a řada shora, při pohledu na stranu součástek
+(bez mědi) se svorkovnicemi vlevo. Díra (1, 1) je vlevo nahoře.
 Deska 28 × 22 děr, rozteč 2,54 mm, krabička nejvýš 90 mm dlouhá a 70 mm široká.
 Vlevo svorky, pojistka, C1, vybíjecí odpory a nad nimi C2, vpravo čtyři výkonové odpory naležato pod sebou.
 """
@@ -8,7 +9,7 @@ Vlevo svorky, pojistka, C1, vybíjecí odpory a nad nimi C2, vpravo čtyři výk
 COLS, ROWS, PITCH = 28, 22, 2.54
 BOARD_W, BOARD_H = COLS * PITCH, ROWS * PITCH      # 71,12 × 55,88 mm
 # montážní díry přesně v dírách rastru, převrtat na Ø 3,2 mm (hlava šroubu do Ø 6 mm)
-MOUNT = [(1, 1), (26, 1), (1, 20), (26, 20)]
+MOUNT = [(2, 2), (27, 2), (2, 21), (27, 21)]
 
 # uzly: název -> popis
 NETS = {
@@ -31,45 +32,45 @@ _RP = "Resistor_THT:R_Axial_Power_L25.0mm_W9.0mm_P27.94mm"
 
 # součástky: ref, hodnota, footprint (knihovna:jméno), vývod 1 (c, r, uzel), vývod 2 (c, r, uzel), poznámka
 PARTS = [
-    ("X2", "N",       _X,  (1, 4, "N"),     (1, 6, "N"),     "svorkovnice 2pól 5 mm: N z desky digestoře + N zdroje"),
-    ("X1", "L'",      _X,  (1, 8, "L'"),    (1, 10, "L'"),   "svorkovnice 2pól 5 mm: L′ z desky digestoře + L zdroje"),
-    ("F1", "T200mA",  _F,  (5, 12, "L'"),   (5, 3, "LF"),    "pojistka 5 × 20 mm v držáku s krytem, díry převrtat na 1,5 mm"),
-    ("C1", "390n X2", _C,  (9, 12, "M"),    (9, 3, "N"),     "odrušovač X2 275 V~ s označením 474M (0,47 µF), náš kus má 390 nF, rozteč 22,5 mm"),
-    ("C2", "100n X2", _C2, (11, 15, "M"),   (7, 15, "N"),    "odrušovač 0,1 µF X2 275 V~, rozteč 10 mm, paralelně k C1, dohromady 490 nF"),
-    ("R6", "470k",    _RB, (12, 9, "M"),    (12, 7, "RB"),   "vybíjecí, nastojato"),
-    ("R5", "470k",    _RB, (12, 5, "RB"),   (12, 3, "N"),    "vybíjecí, nastojato"),
-    ("R1", "100R 5W", _RP, (25, 18, "R12"), (14, 18, "M"),   "naležato, 5 mm nad deskou"),
-    ("R2", "100R 5W", _RP, (14, 13, "R23"), (25, 13, "R12"), "naležato, 5 mm nad deskou"),
-    ("R3", "100R 5W", _RP, (25, 8, "R34"),  (14, 8, "R23"),  "naležato, 5 mm nad deskou"),
-    ("R4", "100R 5W", _RP, (14, 3, "LF"),   (25, 3, "R34"),  "naležato, 5 mm nad deskou"),
+    ("X2", "N",       _X,  (2, 18, "N"),    (2, 16, "N"),    "svorkovnice 2pól 5 mm: N z desky digestoře + N zdroje"),
+    ("X1", "L'",      _X,  (2, 14, "L'"),   (2, 12, "L'"),   "svorkovnice 2pól 5 mm: L′ z desky digestoře + L zdroje"),
+    ("F1", "T200mA",  _F,  (6, 10, "L'"),   (6, 19, "LF"),   "pojistka 5 × 20 mm v držáku s krytem, díry převrtat na 1,5 mm"),
+    ("C1", "390n X2", _C,  (10, 10, "M"),   (10, 19, "N"),   "odrušovač X2 275 V~ s označením 474M (0,47 µF), náš kus má 390 nF, rozteč 22,5 mm"),
+    ("C2", "100n X2", _C2, (12, 7, "M"),    (8, 7, "N"),     "odrušovač 0,1 µF X2 275 V~, rozteč 10 mm, paralelně k C1, dohromady 490 nF"),
+    ("R6", "470k",    _RB, (13, 13, "M"),   (13, 15, "RB"),  "vybíjecí, nastojato"),
+    ("R5", "470k",    _RB, (13, 17, "RB"),  (13, 19, "N"),   "vybíjecí, nastojato"),
+    ("R1", "100R 5W", _RP, (26, 4, "R12"),  (15, 4, "M"),    "naležato, 5 mm nad deskou"),
+    ("R2", "100R 5W", _RP, (15, 9, "R23"),  (26, 9, "R12"),  "naležato, 5 mm nad deskou"),
+    ("R3", "100R 5W", _RP, (26, 14, "R34"), (15, 14, "R23"), "naležato, 5 mm nad deskou"),
+    ("R4", "100R 5W", _RP, (15, 19, "LF"),  (26, 19, "R34"), "naležato, 5 mm nad deskou"),
 ]
 
 # spoje po spodní straně (holý drát / ohnutý vývod): uzel, body (c, r)
 LINKS = [
-    ("L'",  [(1, 8), (1, 10)]),
-    ("L'",  [(1, 10), (3, 10), (3, 12), (5, 12)]),
-    ("LF",  [(5, 3), (5, 1), (14, 1), (14, 3)]),
-    ("N",   [(1, 4), (1, 6), (7, 6), (7, 3), (12, 3)]),
-    ("N",   [(7, 6), (7, 15)]),
-    ("M",   [(9, 12), (12, 12)]),
-    ("M",   [(12, 9), (12, 18), (14, 18)]),
-    ("M",   [(11, 15), (12, 15)]),
-    ("RB",  [(12, 5), (12, 7)]),
-    ("R12", [(25, 13), (25, 18)]),
-    ("R23", [(14, 8), (14, 13)]),
-    ("R34", [(25, 3), (25, 8)]),
+    ("L'",  [(2, 14), (2, 12)]),
+    ("L'",  [(2, 12), (4, 12), (4, 10), (6, 10)]),
+    ("LF",  [(6, 19), (6, 21), (15, 21), (15, 19)]),
+    ("N",   [(2, 18), (2, 16), (8, 16), (8, 19), (13, 19)]),
+    ("N",   [(8, 16), (8, 7)]),
+    ("M",   [(10, 10), (13, 10)]),
+    ("M",   [(13, 13), (13, 4), (15, 4)]),
+    ("M",   [(12, 7), (13, 7)]),
+    ("RB",  [(13, 17), (13, 15)]),
+    ("R12", [(26, 9), (26, 4)]),
+    ("R23", [(15, 14), (15, 9)]),
+    ("R34", [(26, 19), (26, 14)]),
 ]
 
 # popisky na potisku: text, sloupec, řada, velikost (mm)
 TEXT_TOP = [
-    ("N", 3.5, 1.5, 1.9), ("L'", 3, 13, 2.2), ("F1", 5.2, 13.5, 1.8), ("C1", 9, 1.3, 1.9), ("C2", 9, 17.4, 1.9),
-    ("R5", 13.4, 4.2, 1.5), ("R6", 13.4, 10.6, 1.5),
-    ("R1", 19.5, 18, 1.9), ("R2", 19.5, 13, 1.9), ("R3", 19.5, 8, 1.9), ("R4", 19.5, 3, 1.9),
+    ("N", 4.5, 20.5, 1.9), ("L'", 4, 9, 2.2), ("F1", 6.2, 8.5, 1.8), ("C1", 10, 20.7, 1.9), ("C2", 10, 4.6, 1.9),
+    ("R5", 14.4, 17.8, 1.5), ("R6", 14.4, 11.4, 1.5),
+    ("R1", 20.5, 4, 1.9), ("R2", 20.5, 9, 1.9), ("R3", 20.5, 14, 1.9), ("R4", 20.5, 19, 1.9),
 ]
 TEXT_BOTTOM = [
-    ("N", 2, 4.9, 2.4), ("L'", 2, 8.6, 2.4), ("N", 8.3, 9, 2.4), ("LF", 10, 0.1, 2.4), ("M", 13.2, 16.6, 2.2),
-    ("F1", 5, 4.5, 1.8), ("F1", 5, 10.5, 1.8), ("C1", 9, 4.5, 1.8), ("C1", 9, 10.5, 1.8), ("C2", 7, 16.6, 1.6), ("C2", 11, 16.6, 1.6),
-    ("R5", 10.6, 4.6, 1.6), ("R6", 10.6, 8, 1.6),
-    ("R1", 16.3, 19.3, 2.0), ("R2", 16.3, 14.3, 2.0), ("R3", 16.3, 9.3, 2.0), ("R4", 16.3, 4.3, 2.0),
-    ("R1", 22.7, 19.3, 2.0), ("R2", 22.7, 14.3, 2.0), ("R3", 22.7, 9.3, 2.0), ("R4", 22.7, 4.3, 2.0),
+    ("N", 3, 17.1, 2.4), ("L'", 3, 13.4, 2.4), ("N", 9.3, 13, 2.4), ("LF", 11, 21.9, 2.4), ("M", 14.2, 5.4, 2.2),
+    ("F1", 6, 17.5, 1.8), ("F1", 6, 11.5, 1.8), ("C1", 10, 17.5, 1.8), ("C1", 10, 11.5, 1.8), ("C2", 8, 5.4, 1.6), ("C2", 12, 5.4, 1.6),
+    ("R5", 11.6, 17.4, 1.6), ("R6", 11.6, 14, 1.6),
+    ("R1", 17.3, 2.7, 2.0), ("R2", 17.3, 7.7, 2.0), ("R3", 17.3, 12.7, 2.0), ("R4", 17.3, 17.7, 2.0),
+    ("R1", 23.7, 2.7, 2.0), ("R2", 23.7, 7.7, 2.0), ("R3", 23.7, 12.7, 2.0), ("R4", 23.7, 17.7, 2.0),
 ]
