@@ -86,7 +86,7 @@ Díry se číslují (sloupec, řada) **od jedničky, sloupec zleva a řada shora
 | C2 nastojato, natočený podél řady 7 | (8, 7) a (12, 7) |
 | R6 nastojato | (13, 13)–(13, 15), tělo v (13, 13) |
 | R5 nastojato | (13, 17)–(13, 19), tělo v (13, 17) |
-| R1, R2, R3, R4 naležato | řady 4, 9, 14, 19 (shora), vždy sloupce 15 a 26 |
+| R1, R2, R3, R4 naležato | řady 4, 9, 14, 19 (shora), vždy sloupce 15 a 25 |
 
 | Uzel | Spoje zespodu |
 |---|---|
@@ -94,7 +94,7 @@ Díry se číslují (sloupec, řada) **od jedničky, sloupec zleva a řada shora
 | LF (L′ za pojistkou) | (6, 19)–(6, 21)–(15, 21)–(15, 19) |
 | N | (2, 18)–(2, 16)–(8, 16)–(8, 19)–(13, 19) a odbočka (8, 16)–(8, 7) |
 | M | (10, 10)–(13, 10); (13, 13)–(13, 4)–(15, 4); (12, 7)–(13, 7) |
-| mezi odpory | (26, 4)–(26, 9); (15, 9)–(15, 14); (26, 14)–(26, 19); (13, 15)–(13, 17) |
+| mezi odpory | (25, 4)–(25, 9); (15, 9)–(15, 14); (25, 14)–(25, 19); (13, 15)–(13, 17) |
 
 ### Postup
 
@@ -102,7 +102,7 @@ Díry se číslují (sloupec, řada) **od jedničky, sloupec zleva a řada shora
 2. Zapájet svorkovnice otvory pro vodiče ven z desky. Kdyby vývody nešly do děr, převrtat je na 1,3 mm.
 3. Mezi svorkami N a L′ odloupnout prázdné plošky (2, 15) a (3, 15), třeba zahřátím páječkou. Je tam plných 230 V.
 4. Zapájet držák pojistky, C1, C2 a vybíjecí odpory. Držák i C1 mají rozteč o 0,3 mm menší než 9 děr, C2 o 0,2 mm menší než 4 díry, vývody stačí lehce přihnout. Vývody ohnout podle obrázku zespodu a spojit.
-5. Odporům R1–R4 ohnout vývody na rozteč 27,9 mm (11 děr). Při pájení je podložit 5mm proužkem a ten pak vytáhnout.
+5. Odporům R1–R4 ohnout vývody na rozteč 25,4 mm (10 děr). Při pájení je podložit 5mm proužkem a ten pak vytáhnout.
 6. Propojit řetěz odporů a nakonec drát LF po řadě 21.
 7. Vložit pojistku, nasadit kryt a **změřit ohmmetrem:** X1 → M asi 400 Ω, M → X2 asi 940 kΩ, X1 → X2 asi 940 kΩ. Nikde zkrat. Bez pojistky musí být X1 → M rozpojené. Údaj v MΩ se chvíli ustaluje, měřák nabíjí kondenzátor.
 8. Po vyzkoušení očistit tavidlo a stranu pájení přelakovat izolačním lakem na plošné spoje. V digestoři je mastno a vlhko.
@@ -121,7 +121,7 @@ Zvenku **88 × 67 × 32 mm** včetně víka, z PETG. Soubory pro tisk: [`krabick
 - **Víko** se na straně odporů zasune jazýčky do štěrbin ve stěně, u kabelů ho drží dva stejné vruty.
 - **Větrání** je ve víku nad odpory a ve stěnách kolem nich, nezakrývat.
 
-Odpory mají k delším stěnám 7 mm, k pravé stěně 11 mm a k víku 5 mm. Nad C1 zbývají 3 mm, nad C2 asi 8 mm, nad krytem pojistky asi 4 mm (výška krytu je odhad, po koupi přeměřit). Pojistka se mění po sundání víka.
+Odpory mají k delším stěnám 7 mm, k pravé stěně 13 mm a k víku 5 mm. Nad C1 zbývají 3 mm, nad C2 asi 8 mm, nad krytem pojistky asi 4 mm (výška krytu je odhad, po koupi přeměřit). Pojistka se mění po sundání víka.
 
 ## Montáž do digestoře
 

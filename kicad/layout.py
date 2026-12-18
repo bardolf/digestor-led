@@ -28,7 +28,7 @@ _F = "Fuse:Fuseholder_Cylinder-5x20mm_Stelvio-Kontek_PTF78_Horizontal_Open"
 _C = "Capacitor_THT:C_Rect_L26.5mm_W7.0mm_P22.50mm_MKS4"
 _C2 = "Capacitor_THT:C_Rect_L13.0mm_W6.0mm_P10.00mm_FKS3_FKP3_MKS4"
 _RB = "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P5.08mm_Vertical"
-_RP = "Resistor_THT:R_Axial_Power_L25.0mm_W9.0mm_P27.94mm"
+_RP = "Resistor_THT:R_Axial_Power_L20.0mm_W6.4mm_P25.40mm"   # rozteč 10 děr; skutečný odpor 22 × 10 × 10 mm
 
 # součástky: ref, hodnota, footprint (knihovna:jméno), vývod 1 (c, r, uzel), vývod 2 (c, r, uzel), poznámka
 PARTS = [
@@ -39,10 +39,10 @@ PARTS = [
     ("C2", "100n X2", _C2, (12, 7, "M"),    (8, 7, "N"),     "odrušovač 0,1 µF X2 275 V~, rozteč 10 mm, paralelně k C1, dohromady 490 nF"),
     ("R6", "470k",    _RB, (13, 13, "M"),   (13, 15, "RB"),  "vybíjecí, nastojato"),
     ("R5", "470k",    _RB, (13, 17, "RB"),  (13, 19, "N"),   "vybíjecí, nastojato"),
-    ("R1", "100R 5W", _RP, (26, 4, "R12"),  (15, 4, "M"),    "naležato, 5 mm nad deskou"),
-    ("R2", "100R 5W", _RP, (15, 9, "R23"),  (26, 9, "R12"),  "naležato, 5 mm nad deskou"),
-    ("R3", "100R 5W", _RP, (26, 14, "R34"), (15, 14, "R23"), "naležato, 5 mm nad deskou"),
-    ("R4", "100R 5W", _RP, (15, 19, "LF"),  (26, 19, "R34"), "naležato, 5 mm nad deskou"),
+    ("R1", "100R 5W", _RP, (25, 4, "R12"),  (15, 4, "M"),    "naležato, 5 mm nad deskou"),
+    ("R2", "100R 5W", _RP, (15, 9, "R23"),  (25, 9, "R12"),  "naležato, 5 mm nad deskou"),
+    ("R3", "100R 5W", _RP, (25, 14, "R34"), (15, 14, "R23"), "naležato, 5 mm nad deskou"),
+    ("R4", "100R 5W", _RP, (15, 19, "LF"),  (25, 19, "R34"), "naležato, 5 mm nad deskou"),
 ]
 
 # spoje po spodní straně (holý drát / ohnutý vývod): uzel, body (c, r)
@@ -56,21 +56,21 @@ LINKS = [
     ("M",   [(13, 13), (13, 4), (15, 4)]),
     ("M",   [(12, 7), (13, 7)]),
     ("RB",  [(13, 17), (13, 15)]),
-    ("R12", [(26, 9), (26, 4)]),
+    ("R12", [(25, 9), (25, 4)]),
     ("R23", [(15, 14), (15, 9)]),
-    ("R34", [(26, 19), (26, 14)]),
+    ("R34", [(25, 19), (25, 14)]),
 ]
 
 # popisky na potisku: text, sloupec, řada, velikost (mm)
 TEXT_TOP = [
     ("N", 4.5, 20.5, 1.9), ("L'", 4, 9, 2.2), ("F1", 6.2, 8.5, 1.8), ("C1", 10, 20.7, 1.9), ("C2", 10, 4.6, 1.9),
     ("R5", 14.4, 17.8, 1.5), ("R6", 14.4, 11.4, 1.5),
-    ("R1", 20.5, 4, 1.9), ("R2", 20.5, 9, 1.9), ("R3", 20.5, 14, 1.9), ("R4", 20.5, 19, 1.9),
+    ("R1", 20, 4, 1.9), ("R2", 20, 9, 1.9), ("R3", 20, 14, 1.9), ("R4", 20, 19, 1.9),
 ]
 TEXT_BOTTOM = [
     ("N", 3, 17.1, 2.4), ("L'", 3, 13.4, 2.4), ("N", 9.3, 13, 2.4), ("LF", 11, 21.9, 2.4), ("M", 14.2, 5.4, 2.2),
     ("F1", 6, 17.5, 1.8), ("F1", 6, 11.5, 1.8), ("C1", 10, 17.5, 1.8), ("C1", 10, 11.5, 1.8), ("C2", 8, 5.4, 1.6), ("C2", 12, 5.4, 1.6),
     ("R5", 11.6, 17.4, 1.6), ("R6", 11.6, 14, 1.6),
     ("R1", 17.3, 2.7, 2.0), ("R2", 17.3, 7.7, 2.0), ("R3", 17.3, 12.7, 2.0), ("R4", 17.3, 17.7, 2.0),
-    ("R1", 23.7, 2.7, 2.0), ("R2", 23.7, 7.7, 2.0), ("R3", 23.7, 12.7, 2.0), ("R4", 23.7, 17.7, 2.0),
+    ("R1", 22.7, 2.7, 2.0), ("R2", 22.7, 7.7, 2.0), ("R3", 22.7, 12.7, 2.0), ("R4", 22.7, 17.7, 2.0),
 ]

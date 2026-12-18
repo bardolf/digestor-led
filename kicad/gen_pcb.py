@@ -197,14 +197,19 @@ def main():
     out = os.path.join(HERE, "rc-clen.kicad_pcb")
     board.SetFileName(out)
     pcbnew.SaveBoard(out, board)
-    # zvednutí 3D modelů výkonových odporů (přes API se offset neuloží spolehlivě)
+    # 3D modely výkonových odporů (přes API se offset neuloží spolehlivě): knihovna má pro rozteč 25,4 mm
+    # jen štíhlý odpor 20 × 6,4 mm, tak se použije model 25 × 9 mm zkrácený na 25,4 mm (tělo ~22,7 mm
+    # jako skutečný odpor 22 × 10 × 10 mm) a zvedne se 5 mm nad desku
     txt = open(out, encoding="utf-8").read()
-    key = 'Resistor_THT.3dshapes/R_Axial_Power_L25.0mm_W9.0mm_P27.94mm.step"\n\t\t\t(offset\n\t\t\t\t(xyz 0 0 0)'
+    key = ('Resistor_THT.3dshapes/R_Axial_Power_L20.0mm_W6.4mm_P25.40mm.step"\n\t\t\t(offset\n\t\t\t\t(xyz 0 0 0)'
+           '\n\t\t\t)\n\t\t\t(scale\n\t\t\t\t(xyz 1 1 1)')
+    new = ('Resistor_THT.3dshapes/R_Axial_Power_L25.0mm_W9.0mm_P27.94mm.step"\n\t\t\t(offset\n\t\t\t\t'
+           f'(xyz 0 0 {RES_LIFT:g})\n\t\t\t)\n\t\t\t(scale\n\t\t\t\t(xyz {25.4 / 27.94:.6f} 1 1)')
     n = txt.count(key)
-    txt = txt.replace(key, key.replace("(xyz 0 0 0)", f"(xyz 0 0 {RES_LIFT:g})"))
+    txt = txt.replace(key, new)
     open(out, "w", encoding="utf-8").write(txt)
     if n != 4:
-        print(f"pozor: zvednuto {n} modelů odporů místo 4")
+        print(f"pozor: upraveno {n} modelů odporů místo 4")
     print("uloženo", out, "děr obsazeno:", len(occ))
 
 
