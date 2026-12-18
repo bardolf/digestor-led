@@ -37,6 +37,8 @@ clear3   = 3.4;    // průchozí díra ve víku pro vrut Ø 2,85 mm
 boss_d   = 7;      // výstupek pro šroub víka (v rozích u stěny s kabely, mimo desku)
 boss_l   = 12;     // délka výstupku (vrut jde asi 5 mm hluboko)
 cable_d  = 7;      // průchodky kabelů
+label_s  = 6;      // výška písmen L a N na stěně u průchodek
+label_d  = 0.8;    // hloubka rytí
 
 // jazýčky víka, zapadnou do štěrbin v pravé stěně
 tab_w = 8;         // šířka
@@ -79,7 +81,8 @@ $fn = 40;
 function hx(i) = bx + g/2 + (i - 1)*g;            // střed díry ve sloupci i (zleva, od 1)
 function hy(j) = by + board_y - g/2 - (j - 1)*g;  // střed díry v řadě j (shora, od 1)
 function board_holes() = [for (m = mount) [hx(m[0]), hy(m[1])]];
-function cable_y() = [hy(17.5), hy(12.5)];  // naproti svorkovnicím: kabely: z desky digestoře / do TLPS
+function cable_y() = [hy(17.5), hy(12.5)];  // naproti svorkovnicím X2 (N) a X1 (L′), každým otvorem dva vodiče téhož uzlu
+cable_lbl = ["N", "L"];
 function lid_y() = [wall + boss_d/2, outer_y - wall - boss_d/2];
 function tab_y() = [outer_y/2 - 12, outer_y/2 + 12];
 lid_x = wall + boss_d/2;
@@ -114,6 +117,10 @@ module telo() {
         // průchodky kabelů v levé stěně (u svorkovnic)
         for (y = cable_y())
             translate([-1, y, top + 6]) rotate([0, 90, 0]) cylinder(d = cable_d, h = wall + 2);
+        // nad průchodkami vyryté L a N (čte se zvenku, písmo nahoru)
+        for (i = [0:1])
+            multmatrix([[0, 0, -1, label_d], [-1, 0, 0, cable_y()[i]], [0, 1, 0, top + 6 + cable_d/2 + 2.5 + label_s/2], [0, 0, 0, 1]])
+                linear_extrude(label_d + 1) text(cable_lbl[i], size = label_s, font = "Liberation Sans:style=Bold", halign = "center", valign = "center");
         // štěrbiny pro jazýčky víka
         for (y = tab_y())
             translate([outer_x - wall - 1, y - tab_w/2 - 0.4, outer_h - tab_h - 0.3]) cube([wall + 2, tab_w + 0.8, nub_h + 1.8]);

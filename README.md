@@ -117,7 +117,7 @@ Zvenku **88 × 67 × 32 mm** včetně víka, z PETG. Soubory pro tisk: [`krabick
 
 - **Tisk:** tělo dnem dolů, víko vnější plochou dolů, bez podpěr, 3–4 perimetry, výplň asi 25 %.
 - **Deska** se spustí shora na čtyři sloupky a přišroubuje vruty Ø 2,85 mm. Předvrt ve sloupcích má 2,3 mm a je hluboký 7 mm; kdyby vrut šel ztuha, převrtat ho na 2,5 mm.
-- **Kabely** vedou dvěma otvory Ø 7 mm ve stěně u svorek. Na každý dát zevnitř stahovací pásku, aby nešel vytrhnout.
+- **Kabely** vedou dvěma otvory Ø 7 mm ve stěně u svorek, nad nimi jsou vyrytá písmena **L** a **N**. Otvor L je naproti svorkovnici X1, otvor N naproti X2. Nejpřehlednější je vést otvorem L oba vodiče L (L′ z desky digestoře a L zdroje) a otvorem N oba N; plášť kabelu zdroje se pak odizoluje kousek před krabičkou. Na každou dvojici dát zevnitř stahovací pásku, aby nešla vytrhnout.
 - **Víko** se na straně odporů zasune jazýčky do štěrbin ve stěně, u kabelů ho drží dva stejné vruty.
 - **Větrání** je ve víku nad odpory a ve stěnách kolem nich, nezakrývat.
 
@@ -126,7 +126,7 @@ Odpory mají k delším stěnám 7 mm, k pravé stěně 11 mm a k víku 5 mm. Na
 ## Montáž do digestoře
 
 1. **Odpojit digestoř ze zásuvky** nebo vypnout jistič. Vyfotit zapojení trafa SHARK60 a odpojit ho.
-2. **Vstup:** do X1 drát L′ z řídicí desky a L zdroje, do X2 drát N z desky a N zdroje. Dráty z desky jsou ty dva, které vedly do PRI trafa. Když nejde poznat, který je který, nevadí, RC člen i zdroj fungují v obou směrech.
+2. **Vstup:** do X1 drát L′ z řídicí desky a L zdroje, do X2 drát N z desky a N zdroje. Dráty z desky jsou ty dva, které vedly do PRI trafa. Když nejde poznat, který je který, nevadí, RC člen i zdroj fungují v obou směrech. Jen nikdy nesmí oba dráty z desky skončit ve stejné svorkovnici, to by byl zkrat.
 3. **Výstup:** +12 V a − zdroje na dva dráty, které vedly ze SEC ke světlům. Na polaritě nezáleží, LED mají usměrňovač.
 4. Osadit LED. Piny neohýbat silou, vedou rovnou do destičky s elektronikou.
 5. Zdroj i krabičku upevnit, nejlépe na místo po trafu. Vše musí být kryté proti dotyku.
