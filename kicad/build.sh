@@ -54,8 +54,8 @@ plan plan-zespodu B.Cu,B.Silkscreen,Edge.Cuts --mirror
 
 # 3D pohledy
 render() { kicad-cli pcb render --quality high --background opaque "$@" rc-clen.kicad_pcb >/dev/null; }
-render -o render-3d.png --rotate '-50,0,20' --perspective -w 1600 -h 900 --zoom 1.35
-render -o render-zespodu.png --side bottom -w 1800 -h 860 --zoom 1.6
+render -o render-3d.png --rotate '-50,0,20' --perspective -w 1600 -h 1000 --zoom 1.0
+render -o render-zespodu.png --side bottom -w 1400 -h 1120 --zoom 1.15
 
 # obrázky do interaktivní stránky
 python3 embed_html.py

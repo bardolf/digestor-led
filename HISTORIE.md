@@ -105,3 +105,10 @@ TLPS −  ─────┴─────────────────�
 - Odpor 1 kΩ vypadal jako odpor snubberu, který by teď byl přetížený (simulace: 0,5 W trvale v pouzdře na 0,25 W). Po vypájení ale svod ve vypnutém stavu zůstal: bez RC členu LED blikala, s 300 nF blikala po vypnutí, se 400 nF byla v pořádku. Teplota odporů 220 + 150 Ω vyšla stejně jako 15. 12.
 - Prozvonění ukázalo, že odpor 1 kΩ je mezi G a A1 triaku (odpor gatu) a C13 vede z A2 na vzdálený konec cívky L2. Snubber s odporem na desce není, C13 je odrušovací filtr přes triak i cívku. Odpor patří zpátky.
 - Odpor 1 kΩ připájen zpět. Na desce mezi G a A1 měří 65 Ω, protože je paralelně s vnitřním přechodem gate–A1 triaku (desítky Ω). Triak přeměřen, je v pořádku.
+
+## Kondenzátor 470 nF má jen 390 nF (18. 12. 2026)
+
+- Koupené odrušovače MKP62 275 V~ X2 s označením 474M (470 nF ±20 %) mají naměřeno 390 a 375 nF, tedy na spodní hraně tolerance.
+- Zkouška s 390 nF místo 4× 100 nF (odpory 220 + 150 Ω): po vypnutí 46 V~, stejně jako se 4× 100 nF, LED neblikají. Z toho C13 = 390 · 46 / (230 − 46) ≈ 98 nF.
+- Rezerva je ale stejně tenká jako se 4× 100 nF: při síti o 10 % vyšší by zdroj dostal ve špičce asi 72 V a mohl by naskakovat. Proto finálně C1 390 nF a k němu paralelně C2 100 nF, dohromady 490 nF a po vypnutí asi 38 V~. Ztráta v odporech vzroste z 2,8 na 2,9 W.
+- Kvůli C2 by se dlouhá deska prodloužila na 37 × 15 děr a krabička na 111 mm. Místo v digestoři ale dovolí nejvýš 90 mm na délku a 70 mm na šířku, proto je deska přeskládaná na 28 × 22 děr: odpory naležato pod sebou, C2 nad C1. Krabička vyšla 88 × 67 × 32 mm.

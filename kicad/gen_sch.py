@@ -123,7 +123,7 @@ R, C, FU, XT = "Device:R", "Device:C", "Device:Fuse", "Connector:Screw_Terminal_
 
 
 def rc_clen(s, x0, y_top, y_m, y_n):
-    """Pojistka a čtyři odpory od L′ dolů k uzlu M, pod nimi kondenzátor a vybíjecí odpory k N."""
+    """Pojistka a čtyři odpory od L′ dolů k uzlu M, pod nimi kondenzátory C1, C2 a vybíjecí odpory k N."""
     xr, xc, xb = x0 + 20, x0, x0 + 36          # sloupec pojistky a odporů, kondenzátoru, vybíjecích odporů
     s.wire((xr, y_top), (xr, y_top + 3))
     s.sym(FU, "F1", xr, y_top + 6, VAL["F1"], fp=FP["F1"])
@@ -135,6 +135,9 @@ def rc_clen(s, x0, y_top, y_m, y_n):
     s.wire((xc, y_m), (xb, y_m))
     s.sym(C, "C1", xc, y_m + 8, VAL["C1"], fp=FP["C1"])
     s.wire((xc, y_m), (xc, y_m + 5)); s.wire((xc, y_m + 11), (xc, y_n))
+    s.sym(C, "C2", xc + 14, y_m + 8, VAL["C2"], fp=FP["C2"])
+    s.wire((xc + 14, y_m), (xc + 14, y_m + 5)); s.wire((xc + 14, y_m + 11), (xc + 14, y_n))
+    s.junc((xc + 14, y_m), (xc + 14, y_n))
     s.sym(R, "R6", xb, y_m + 4, VAL["R6"], fp=FP["R6"])
     s.sym(R, "R5", xb, y_m + 12, VAL["R5"], fp=FP["R5"])
     s.wire((xb, y_m), (xb, y_m + 1)); s.wire((xb, y_m + 7), (xb, y_m + 9)); s.wire((xb, y_m + 15), (xb, y_n))
@@ -158,10 +161,10 @@ s.wire((40, 92), (90, 92)); s.junc((54, 92))
 s.wire((40, 92), (40, 98)); s.wire((34, 98), (40, 98)); s.wire((34, 100), (40, 100)); s.wire((40, 98), (40, 100)); s.junc((40, 98))
 s.label("N", 44, 92)
 s.text("RC člen paralelně ke vstupu zdroje TLPS-12-6", 6, 10, 2.0, bold=True)
-s.text("F1: pojistka 5 × 20 mm T 200 mA / 250 V. Kdyby se C1 prorazil, topily by odpory 132 W, pojistka obvod přeruší.", 6, 14)
-s.text("R1–R4: 100 Ω 5 W cementové v sérii, 5 mm nad deskou. Ztráta ~2,8 W celkem, ~0,7 W na kus.", 6, 16.5)
-s.text("C1: odrušovač 0,47 µF X2 275 V~, rozteč 22,5 mm.", 6, 19)
-s.text("R5, R6: vybíjecí 2× 470 kΩ 0,6 W, vybijí C1 pod 34 V za ~1 s. Celé zapojení je na 230 V!", 6, 21.5)
+s.text("F1: pojistka 5 × 20 mm T 200 mA / 250 V. Kdyby se C1 nebo C2 prorazil, topily by odpory 132 W, pojistka obvod přeruší.", 6, 14)
+s.text("R1–R4: 100 Ω 5 W cementové v sérii, 5 mm nad deskou. Ztráta ~2,9 W celkem, ~0,73 W na kus.", 6, 16.5)
+s.text("C1 + C2: odrušovače X2 275 V~ paralelně, 390 nF (474M, rozteč 22,5 mm) + 100 nF (rozteč 10 mm) = 490 nF.", 6, 19)
+s.text("R5, R6: vybíjecí 2× 470 kΩ 0,6 W, vybijí C1 a C2 pod 34 V za ~1 s. Celé zapojení je na 230 V!", 6, 21.5)
 s.save()
 
 # ---------- 2) celý obvod ----------
@@ -220,8 +223,8 @@ for ref, x in (("D1", 190), ("D2", 202)):
 s.junc((190, 58), (190, 84))
 s.text("2× EMOS G4 1,9 W", 184, 88)
 # vysvětlení
-s.text("Svítí: triak spíná krátkým pulzem na začátku každé půlvlny. Nabíjecí proud C1 přes R1–R4 ho spolehlivě sepne.", 22, 116, 1.5)
-s.text("Zhasnuto: triak je rozpojený, ale C13 (přes triak a cívku L2) propouští pár mA. C13 a C1 tvoří dělič: na zdroji zbude", 22, 120, 1.5)
-s.text("230 V · 100 / (100 + 470) = 40 V~, což je málo na to, aby zdroj naskočil. Se 400 nF bylo naměřeno 46 V~ a neblikalo.", 22, 123.5, 1.5)
+s.text("Svítí: triak spíná krátkým pulzem na začátku každé půlvlny. Nabíjecí proud C1 a C2 přes R1–R4 ho spolehlivě sepne.", 22, 116, 1.5)
+s.text("Zhasnuto: triak je rozpojený, ale C13 (přes triak a cívku L2) propouští pár mA. C13 a C1 + C2 tvoří dělič: na zdroji zbude", 22, 120, 1.5)
+s.text("230 V · 98 / (98 + 490) = 38 V~, což je málo na to, aby zdroj naskočil. Se samotným C1 (390 nF) bylo naměřeno 46 V~ a neblikalo.", 22, 123.5, 1.5)
 s.text("Triak, C13, L2 a Rg na desce EAE-3T ověřeny ohmmetrem. Rm (SMD odpory s kódem 111) jen podle fotky, hodnota neověřená.", 22, 127.5, 1.5)
 s.save()
